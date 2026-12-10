@@ -289,6 +289,9 @@ class PeriodDetailView(TemplateView):
         context = self.get_context_data()
         context["two_round"] = self._two_round_context(data=data)
         context["ballot_blocks"] = self.get_ballot_blocks(data=data)
+        context["just_voted"] = "voted" in self.request.GET
+        base_url = reverse("periods:period_detail", kwargs={"slug": self.get_period().slug})
+        context["encourage_link"] = base_url
         return context
 
     # -- GET ------------------------------------------------------------

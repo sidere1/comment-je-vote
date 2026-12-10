@@ -22,6 +22,18 @@
   </ul>
 {% endif %}
 
+{% if just_voted %}
+  <aside class="encourage-panel" aria-label="{% trans 'Encourager une autre personne' %}">
+    <p class="encourage-text">
+      <strong>{% trans "Merci pour votre vote !" %}</strong><br>
+      {% trans "Encouragez une autre personne à participer à cette expérience." %}
+    </p>
+    <div class="encourage-actions">
+      <a class="primary-action" href="{{ encourage_link }}">{% trans "Partager le lien de participation" %}</a>
+    </div>
+  </aside>
+{% endif %}
+
 {% if period.is_accepting_new_ballots %}
   {% if two_round.enabled %}
     {% with tr=two_round %}
