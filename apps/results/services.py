@@ -19,20 +19,18 @@ configuration fingerprint and therefore always yields a distinct run.
 
 from __future__ import annotations
 
-from typing import List, Optional
-
 from django.db import transaction
 from django.utils import timezone
 
 import counting
 from apps.ballots.models import MethodCode, StageCode
 from apps.ballots.translation import (
+    APPROVAL,
     CONDORCET,
     IRV,
-    PLURALITY,
-    APPROVAL,
-    SCORE,
     MAJORITY_JUDGMENT,
+    PLURALITY,
+    SCORE,
     TWO_ROUND,
     TranslationResult,
     translate,
@@ -47,10 +45,9 @@ from apps.results.fingerprints import (
     input_fingerprint,
     sha256_text,
 )
-from apps.results.serializers import serialise_result
 from apps.results.models import CalculationRun
-
-from counting import (  # noqa: F401  (re-exported for the dispatcher)
+from apps.results.serializers import serialise_result
+from counting import (
     approval_count,
     condorcet_count,
     irv_count,
@@ -219,3 +216,38 @@ def publish_calculation_run(run: CalculationRun) -> CalculationRun:
         run.published_at = timezone.now()
         run.save(update_fields=["is_published", "published_at", "updated_at"])
     return run
+
+
+def current_two_round_qualifiers(period):
+    """Live (non-persisting) two-round progress for the UI.
+
+    Returns ``(qualifiers, first_round_winner, qualification_blocked)``
+    derived from the stored first-round ballots without creating a
+    ``CalculationRun``. ``qualifiers`` is the ordered tuple of qualifying
+    candidate IDs (empty when undetermined); ``first_round_winner`` is the
+    candidate who secured an absolute first-round majority, if any; and
+    ``qualification_blocked`` flags an unresolvable qualification tie.
+    """
+    from apps.ballots.translation import translate as _translate
+    from apps.counting.validation import normalise_configuration
+
+    round_1 = _translate(period, TWO_ROUND, StageCode.ROUND_1)
+    first_ballots = list(round_1.ballots)
+    if not first_ballots:
+        return (), None, False
+
+    obj = MethodConfiguration.objects.filter(
+        period=period, method_code=TWO_ROUND
+    ).first()
+    config = normalise_configuration(TWO_ROUND, obj.configuration if obj else {})
+    result = two_round_count(
+        first_ballots,
+        None,
+        candidates=list(round_1.candidates),
+        qualifying_places=config.get("qualifying_places", 2),
+    )
+    return (
+        result.second_round_candidates,
+        result.first_round_winner,
+        result.qualification_blocked,
+    )

@@ -1,11 +1,10 @@
 """Voting-period public views.
 
 The public site lives mostly under the ``periods`` namespace: homepage,
-one page per voting period that lets a visitor cast votes across the
-enabled single-stage methods, and a results page.
-
-Two-round (a two-stage method) currently has no public ballot form; it
-still appears in results once enough first-round ballots exist.
+one page per voting period that lets a visitor cast votes, and a results
+page. A period page presents the two-round method first (round 1, then —
+once the first-round threshold is met — a second round between the top two
+qualifiers), followed by the enabled single-stage methods.
 """
 
 from django.contrib import messages
@@ -21,18 +20,25 @@ from apps.ballots.forms import (
     MajorityJudgmentBallotForm,
     PluralityBallotForm,
     ScoreBallotForm,
+    TwoRoundBallotForm,
 )
+from apps.ballots.models import Ballot, StageCode
 from apps.ballots.services import (
     BallotAlreadySubmitted,
     BallotSubmissionsClosed,
     submit_ballot,
 )
-from apps.participants.services import obtain_participant
+from apps.ballots.validation import BallotValidationError
+from apps.participants.services import current_participant, obtain_participant
 from apps.periods.models import VotingPeriod
-from apps.results.services import run_count
 from apps.results.publication import (
     enabled_method_codes,
     method_is_ready_for_publication,
+    valid_ballot_count,
+)
+from apps.results.services import (
+    current_two_round_qualifiers,
+    run_count,
 )
 
 
@@ -100,7 +106,8 @@ def _build_ballot_form(method_code, candidates, config, data=None):
 
 
 class PeriodDetailView(TemplateView):
-    """One voting period: candidate list + a ballot form per method."""
+    """One voting period: a two-round section followed by the alternative
+    single-stage method ballots."""
 
     template_name = "periods/period_detail.html"
 
@@ -126,6 +133,9 @@ class PeriodDetailView(TemplateView):
         enabled = set(enabled_method_codes(self.get_period()))
         return [code for code in _SINGLE_STAGE_METHODS if code in enabled]
 
+    def two_round_enabled(self) -> bool:
+        return "two_round" in enabled_method_codes(self.get_period())
+
     def get_ballot_blocks(self, data=None):
         period = self.get_period()
         candidates = list(self.get_candidates())
@@ -138,60 +148,197 @@ class PeriodDetailView(TemplateView):
             )
         return blocks
 
+    # -- shared context -------------------------------------------------
+    def _submitted(self, period, participant, stage) -> bool:
+        if participant is None:
+            return False
+        return Ballot.objects.filter(
+            period=period,
+            participant=participant,
+            method_code="two_round",
+            stage_code=stage,
+        ).exists()
+
+    def _two_round_context(self, data=None):
+        """Compute the state needed to render the two-round section."""
+        period = self.get_period()
+        candidates = list(self.get_candidates())
+        participant = current_participant(period, self.request)
+
+        ctx = {
+            "enabled": self.two_round_enabled(),
+            "round_1_done": self._submitted(period, participant, StageCode.ROUND_1),
+            "round_1_form": None,
+            "round_2_open": False,
+            "round_2_done": False,
+            "round_2_form": None,
+            "status": None,
+            "first_round_winner": None,
+            "qualifiers": [],
+            "first_round_valid": valid_ballot_count(
+                period, "two_round", StageCode.ROUND_1
+            ),
+            "first_round_threshold": period.first_round_threshold,
+        }
+        if not ctx["enabled"]:
+            return ctx
+
+        # The visitor can still cast (or re-fill) a first-round ballot if the
+        # period is open and they have not already done so in this stage.
+        if not ctx["round_1_done"]:
+            ctx["round_1_form"] = TwoRoundBallotForm(
+                data=data, candidates=candidates, method_code="two_round"
+            )
+
+        first_valid = ctx["first_round_valid"]
+        if first_valid < ctx["first_round_threshold"]:
+            ctx["status"] = "round2_waiting"
+            return ctx
+
+        qualifiers, first_winner, blocked = current_two_round_qualifiers(period)
+        by_id = {str(c.id): c for c in candidates}
+        qualifier_candidates = [
+            by_id[q] for q in qualifiers if q in by_id
+        ]
+        ctx["first_round_winner"] = (
+            by_id.get(first_winner) if first_winner else None
+        )
+        ctx["qualifiers"] = qualifier_candidates
+
+        if first_winner is not None:
+            ctx["status"] = "elected_round1"
+            return ctx
+        if blocked or len(qualifier_candidates) != 2:
+            ctx["status"] = "round2_blocked"
+            return ctx
+
+        ctx["round_2_open"] = True
+        ctx["round_2_done"] = self._submitted(
+            period, participant, StageCode.ROUND_2
+        )
+        ctx["status"] = "round2_open"
+        if not ctx["round_2_done"]:
+            ctx["round_2_form"] = TwoRoundBallotForm(
+                data=data, candidates=qualifier_candidates, method_code="two_round"
+            )
+        return ctx
+
+    def _page_context(self, data=None):
+        context = self.get_context_data()
+        context["two_round"] = self._two_round_context(data=data)
+        context["ballot_blocks"] = self.get_ballot_blocks(data=data)
+        return context
+
     # -- GET ------------------------------------------------------------
     def get(self, request, *args, **kwargs):
-        context = self.get_context_data(**kwargs)
-        context["ballot_blocks"] = self.get_ballot_blocks()
-        return self.render_to_response(context)
+        return self.render_to_response(self._page_context())
 
     # -- POST -----------------------------------------------------------
     def post(self, request, *args, **kwargs):
         period = self.get_period()
         method_code = request.POST.get("method", "")
+        if method_code == "two_round":
+            return self._post_two_round(request, period)
         if method_code not in _SAFE_METHOD_CODES:
-            # Unknown method: re-render the page without voting.
-            context = self.get_context_data(**kwargs)
-            context["ballot_blocks"] = self.get_ballot_blocks()
-            return self.render_to_response(context)
+            return self.render_to_response(self._page_context())
+        return self._post_single(request, period, method_code)
 
+    def _redirect_ok(self, period):
+        return HttpResponseRedirect(self.get_success_url(period))
+
+    def _submit(self, request, period, method_code, stage, payload):
+        participant = obtain_participant(period, request)
+        return submit_ballot(
+            period,
+            participant,
+            method_code,
+            stage,
+            payload,
+            idempotency_key=self._idempotency_key(request),
+        )
+
+    def _post_single(self, request, period, method_code):
         config = _config_for(period, method_code)
         form = _build_ballot_form(
             method_code, list(self.get_candidates()), config, data=request.POST
         )
         if form.is_valid():
-            participant = obtain_participant(period, request)
             try:
-                ballot, created = submit_ballot(
-                    period,
-                    participant,
-                    method_code,
-                    "single",
-                    form.to_payload(),
-                    idempotency_key=self._idempotency_key(request),
+                self._submit(
+                    request, period, method_code, "single", form.to_payload()
                 )
             except BallotAlreadySubmitted:
                 messages.info(request, _("Vous avez déjà voté pour cette méthode."))
             except BallotSubmissionsClosed:
                 messages.error(request, _("La période n'accepte plus de votes."))
-            except Exception as exc:
-                from apps.ballots.validation import BallotValidationError
-
-                if isinstance(exc, BallotValidationError):
-                    form.payload_error(exc)
-                else:
-                    raise
+            except BallotValidationError as exc:
+                form.payload_error(exc)
             else:
                 messages.success(request, _("Votre vote a bien été enregistré."))
-                return HttpResponseRedirect(self.get_success_url(period))
-
-        context = self.get_context_data(**kwargs)
-        blocks = self.get_ballot_blocks(data=request.POST)
-        # Swap in the submitted form so its errors are visible.
-        for block in blocks:
+                return self._redirect_ok(period)
+        context = self._page_context(data=request.POST)
+        for block in context["ballot_blocks"]:
             if block["method_code"] == method_code:
                 block["form"] = form
-        context["ballot_blocks"] = blocks
         return self.render_to_response(context)
+
+    def _post_two_round(self, request, period):
+        stage = request.POST.get("stage", "")
+        if stage == StageCode.ROUND_1:
+            form = TwoRoundBallotForm(
+                data=request.POST,
+                candidates=list(self.get_candidates()),
+                method_code="two_round",
+            )
+        elif stage == StageCode.ROUND_2:
+            qualifiers, first_winner, _blocked = current_two_round_qualifiers(period)
+            if (
+                valid_ballot_count(period, "two_round", StageCode.ROUND_1)
+                < period.first_round_threshold
+                or first_winner is not None
+            ):
+                messages.error(request, _("Le second tour n'est pas encore ouvert."))
+                return self._redirect_ok(period)
+            by_id = {str(c.id): c for c in self.get_candidates()}
+            qualifier_candidates = [by_id[q] for q in qualifiers if q in by_id]
+            if len(qualifier_candidates) != 2:
+                messages.error(request, _("Le second tour n'est pas encore ouvert."))
+                return self._redirect_ok(period)
+            form = TwoRoundBallotForm(
+                data=request.POST,
+                candidates=qualifier_candidates,
+                method_code="two_round",
+            )
+        else:
+            return self.render_to_response(self._page_context())
+
+        if not form.is_valid():
+            context = self._page_context(data=request.POST)
+            ctx = context["two_round"]
+            if stage == StageCode.ROUND_1 and not ctx["round_1_done"]:
+                ctx["round_1_form"] = form
+            elif stage == StageCode.ROUND_2 and ctx["round_2_open"] and not ctx["round_2_done"]:
+                ctx["round_2_form"] = form
+            return self.render_to_response(context)
+
+        try:
+            self._submit(request, period, "two_round", stage, form.to_payload())
+        except BallotAlreadySubmitted:
+            messages.info(request, _("Vous avez déjà voté à ce tour."))
+        except BallotSubmissionsClosed:
+            messages.error(request, _("La période n'accepte plus de votes."))
+        except BallotValidationError as exc:
+            form.payload_error(exc)
+            context = self._page_context(data=request.POST)
+            ctx = context["two_round"]
+            if stage == StageCode.ROUND_1 and not ctx["round_1_done"]:
+                ctx["round_1_form"] = form
+            elif stage == StageCode.ROUND_2 and ctx["round_2_open"] and not ctx["round_2_done"]:
+                ctx["round_2_form"] = form
+            return self.render_to_response(context)
+        else:
+            messages.success(request, _("Votre vote a bien été enregistré."))
+            return self._redirect_ok(period)
 
     def _idempotency_key(self, request) -> str | None:
         key = request.POST.get("idempotency_key")
@@ -225,24 +372,83 @@ class PeriodResultsView(TemplateView):
 
 def _summarise_method(period, method_code, run, name_map, labels):
     outcome = (run.result_payload or {}).get("outcome") or {}
+    if method_code == "two_round":
+        base = _summarise_two_round(run, outcome, name_map)
+    else:
+        base = _summarise_single(run, outcome, name_map)
+    base["method_code"] = method_code
+    base["label"] = labels.get(method_code, method_code)
+    base["ready"] = method_is_ready_for_publication(period, method_code)
+    base["run"] = run
+    return base
+
+
+def _names(name_map, candidate_ids):
+    return [name_map.get(str(i), str(i)) for i in (candidate_ids or [])]
+
+
+def _summarise_single(run, outcome, name_map):
     winner_id = outcome.get("winner")
     counts = outcome.get("counts") or []
-    summary_counts = [
-        {
-            "name": name_map.get(str(c["candidate"])),
-            "count": c.get("count"),
-            "percentage": c.get("percentage"),
-        }
-        for c in counts
-    ]
     return {
-        "method_code": method_code,
-        "label": labels.get(method_code, method_code),
-        "ready": method_is_ready_for_publication(period, method_code),
-        "run": run,
+        "two_round": False,
         "winner_name": name_map.get(str(winner_id)) if winner_id else None,
         "valid_ballots": outcome.get("valid_ballots"),
         "blank_ballots": outcome.get("blank_ballots"),
         "total_ballots": outcome.get("total_ballots"),
-        "counts": summary_counts,
+        "counts": [
+            {
+                "name": name_map.get(str(c["candidate"])),
+                "count": c.get("count"),
+                "percentage": c.get("percentage"),
+            }
+            for c in counts
+        ],
+    }
+
+
+def _summarise_two_round(run, outcome, name_map):
+    """Extract the two-round fields from a stored two-round payload."""
+    first = outcome.get("first_candidates") or []
+    second = outcome.get("second_candidates")
+    first_winner = outcome.get("first_round_winner")
+    winner_id = outcome.get("winner")
+    second_winner = outcome.get("second_round_winner")
+    return {
+        "two_round": True,
+        "winner_name": name_map.get(str(winner_id)) if winner_id else None,
+        "first_round_winner": (
+            name_map.get(str(first_winner)) if first_winner else None
+        ),
+        "second_round_winner": (
+            name_map.get(str(second_winner)) if second_winner else None
+        ),
+        "qualifiers": _names(
+            name_map, outcome.get("second_round_candidates")
+        ),
+        "qualification_blocked": bool(outcome.get("qualification_blocked")),
+        "second_round_tie": bool(outcome.get("second_round_tie")),
+        "participation_change": outcome.get("participation_change"),
+        "first_total": outcome.get("first_total"),
+        "second_total": outcome.get("second_total"),
+        "first_candidates": [
+            {
+                "name": name_map.get(str(c["candidate"])),
+                "count": c.get("count"),
+                "percentage": c.get("percentage"),
+            }
+            for c in first
+        ],
+        "second_candidates": (
+            [
+                {
+                    "name": name_map.get(str(c["candidate"])),
+                    "count": c.get("count"),
+                    "percentage": c.get("percentage"),
+                }
+                for c in second
+            ]
+            if second
+            else None
+        ),
     }

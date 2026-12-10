@@ -23,7 +23,68 @@
     <article class="result-card {% if not result.ready %}result-pending{% endif %}">
       <h2>{{ result.label }}</h2>
 
-      {% if result.ready %}
+      {% if result.ready and result.two_round %}
+        {% if result.winner_name %}
+          <p class="winner">
+            {% trans "Vainqueur :" %} <strong>{{ result.winner_name }}</strong>
+          </p>
+        {% endif %}
+
+        {% if result.first_round_winner %}
+          <p class="winner">
+            {% blocktrans with name=result.first_round_winner %}
+              {{ name }} est élu(e) dès le premier tour (majorité absolue).
+            {% endblocktrans %}
+          </p>
+        {% endif %}
+
+        <h3>{% trans "Premier tour" %}</h3>
+        {% if result.qualification_blocked %}
+          <p class="pending-note">{% trans "Qualification bloquée : égalité non départagée." %}</p>
+        {% endif %}
+        <ol class="result-ranking" start="1">
+          {% for row in result.first_candidates %}
+            <li class="result-row">
+              <span class="result-row-name">{{ row.name }}</span>
+              <span class="result-row-count">{{ row.count }}</span>
+              {% if row.percentage is not None %}
+                <span class="result-row-pct">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+
+        {% if result.second_candidates %}
+          <h3>{% trans "Second tour" %}</h3>
+          <p class="hint">
+            {% trans "Qualifiés :" %}
+            {% for name in result.qualifiers %}{{ name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+          </p>
+          {% if result.second_round_tie %}
+            <p class="pending-note">{% trans "Égalité au second tour : aucun vainqueur." %}</p>
+          {% endif %}
+          <ol class="result-ranking" start="1">
+            {% for row in result.second_candidates %}
+              <li class="result-row">
+                <span class="result-row-name">{{ row.name }}</span>
+                <span class="result-row-count">{{ row.count }}</span>
+                {% if row.percentage is not None %}
+                  <span class="result-row-pct">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+
+        {% if result.participation_change is not None %}
+          <dl class="result-stats">
+            <div><dt>{% trans "Participation 1er tour" %}</dt><dd>{{ result.first_total }}</dd></div>
+            <div><dt>{% trans "Participation 2e tour" %}</dt><dd>{{ result.second_total }}</dd></div>
+            <div><dt>{% trans "Écart de participation" %}</dt>
+              <dd>{{ result.participation_change|stringformat:"+d" }}</dd></div>
+          </dl>
+        {% endif %}
+      {% elif result.ready %}
         {% if result.winner_name %}
           <p class="winner">
             {% trans "Vainqueur :" %} <strong>{{ result.winner_name }}</strong>

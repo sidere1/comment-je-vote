@@ -23,7 +23,94 @@
 {% endif %}
 
 {% if period.is_accepting_new_ballots %}
-  <section class="vote-blocks" aria-label="{% trans 'Modes de scrutin' %}">
+  {% if two_round.enabled %}
+    {% with tr=two_round %}
+    <section class="vote-block two-round-block" aria-labelledby="two-round-title">
+      <h2 id="two-round-title">{% trans "Scrutin à deux tours" %}</h2>
+      <p class="hint">
+        {% trans "Premier tour : choisissez un candidat. Le second tour s'ouvre dès que le nombre de votes valides est suffisant." %}
+      </p>
+
+      {# --- First round --- #}
+      {% if tr.round_1_done %}
+        <p class="done-note">{% trans "Vous avez voté au premier tour." %}</p>
+      {% elif tr.round_1_form %}
+        {% if tr.round_1_form.non_field_errors %}
+          <div class="form-errors" role="alert">
+            {% for error in tr.round_1_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+        <form method="post" action="{% url 'periods:period_detail' period.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="method" value="two_round">
+          <input type="hidden" name="stage" value="round_1">
+          <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
+          <fieldset>
+            {% for field in tr.round_1_form %}
+              <div class="form-field {% if field.errors %}field-error{% endif %}">
+                {% if field.errors %}{{ field.errors }}{% endif %}
+                {{ field.label_tag }}{{ field }}
+                {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
+              </div>
+            {% endfor %}
+          </fieldset>
+          <button type="submit" class="primary-action">{% trans "Voter au premier tour" %}</button>
+        </form>
+      {% endif %}
+
+      {# --- Second-round state --- #}
+      {% if tr.status == "round2_waiting" %}
+        <p class="pending-note">
+          {% blocktrans with have=tr.first_round_valid need=tr.first_round_threshold %}
+            Second tour pas encore ouvert : {{ have }}/{{ need }} votes valides au premier tour.
+          {% endblocktrans %}
+        </p>
+      {% elif tr.status == "elected_round1" %}
+        <p class="winner-note">
+          {% blocktrans with name=tr.first_round_winner.display_name %}
+            {{ name }} est élu(e) dès le premier tour (majorité absolue). Il n'y a pas de second tour.
+          {% endblocktrans %}
+        </p>
+      {% elif tr.status == "round2_blocked" %}
+        <p class="pending-note">
+          {% trans "Le second tour attend le départage d'une égalité pour la qualification." %}
+        </p>
+      {% elif tr.status == "round2_open" %}
+        <h3>{% trans "Second tour" %}</h3>
+        {% if tr.round_2_done %}
+          <p class="done-note">{% trans "Vous avez voté au second tour." %}</p>
+        {% elif tr.round_2_form %}
+          {% if tr.round_2_form.non_field_errors %}
+            <div class="form-errors" role="alert">
+              {% for error in tr.round_2_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+          {% endif %}
+          <p class="hint">
+            {% trans "Le second tour oppose les deux candidats en tête du premier tour." %}
+          </p>
+          <form method="post" action="{% url 'periods:period_detail' period.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="method" value="two_round">
+            <input type="hidden" name="stage" value="round_2">
+            <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
+            <fieldset>
+              {% for field in tr.round_2_form %}
+                <div class="form-field {% if field.errors %}field-error{% endif %}">
+                  {% if field.errors %}{{ field.errors }}{% endif %}
+                  {{ field.label_tag }}{{ field }}
+                  {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
+                </div>
+              {% endfor %}
+            </fieldset>
+            <button type="submit" class="primary-action">{% trans "Voter au second tour" %}</button>
+          </form>
+        {% endif %}
+      {% endif %}
+    </section>
+    {% endwith %}
+  {% endif %}
+
+  <section class="vote-blocks" aria-label="{% trans 'Modes de scrutin alternatifs' %}">
     {% for block in ballot_blocks %}
       <div class="vote-block" aria-labelledby="method-{{ block.method_code }}-title">
         <h2 id="method-{{ block.method_code }}-title">{{ block.label }}</h2>

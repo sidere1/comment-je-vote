@@ -60,6 +60,35 @@ class PluralityBallotForm(forms.Form):
         self.add_error("choices", exc.message)
 
 
+class TwoRoundBallotForm(_CandidateBallotFormMixin, forms.Form):
+    """A single-choice two-round ballot.
+
+    Unlike plurality there is **no blank option** (functional reference);
+    a participant either picks exactly one candidate or does not
+    participate in that round.
+    """
+
+    choices = forms.ChoiceField(
+        widget=forms.RadioSelect,
+        label=_("Votre choix"),
+        error_messages={"required": _("Sélectionnez un candidat.")},
+    )
+
+    def __init__(self, *args, candidates=None, method_code=None, **kwargs):
+        super().__init__(
+            *args, candidates=candidates, method_code=method_code, **kwargs
+        )
+        self.fields["choices"].choices = [
+            (str(c.id), c.display_name) for c in self._candidates
+        ]
+
+    def to_payload(self) -> dict:
+        return {"selected": self.cleaned_data["choices"]}
+
+    def payload_error(self, exc: BallotValidationError) -> None:
+        self.add_error("choices", exc.message)
+
+
 class ApprovalBallotForm(_CandidateBallotFormMixin, forms.Form):
     """Approve any number of candidates; none approved is an explicit blank."""
 
