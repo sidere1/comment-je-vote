@@ -335,6 +335,17 @@
   {% endfor %}
 </section>
 
+<section class="result-card download-card" aria-labelledby="download-title">
+  <h2 id="download-title">{% trans "Télécharger les résultats agrégés" %}</h2>
+  <p class="hint">
+    {% trans "Un aperçu agrégé (vainqueur et effectifs par mode de scrutin), sans aucune donnée individuelle ni bulletins." %}
+  </p>
+  <p class="download-links">
+    <a class="button" href="{% url 'periods:period_results_download' period.slug %}?format=csv">{% trans "Télécharger en CSV" %}</a>
+    <a class="button" href="{% url 'periods:period_results_download' period.slug %}?format=json">{% trans "Télécharger en JSON" %}</a>
+  </p>
+</section>
+
 <section class="result-card condorcet-card" aria-labelledby="condorcet-title">
   <h2 id="condorcet-title">{% trans "Analyse Condorcet" %}</h2>
   <p class="hint">

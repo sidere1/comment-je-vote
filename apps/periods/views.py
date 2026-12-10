@@ -564,6 +564,28 @@ class PeriodResultsView(TemplateView):
 
 
 
+class PeriodResultsDownloadView(TemplateView):
+    """Serve aggregated, non-identifying results as CSV or JSON (E7).
+
+    Downloads only aggregate, already-published outcomes (winner + candidate
+    counts per method). No per-voter response, ballot, or participant data
+    is ever included. 404 when nothing has been published yet.
+    """
+
+    def get(self, request, *args, **kwargs):
+        from django.shortcuts import get_object_or_404 as go404
+        from apps.results.public_downloads import download_results
+
+        period = go404(VotingPeriod, slug=self.kwargs["slug"])
+        export_format = request.GET.get("format", "csv").lower()
+        if export_format not in ("csv", "json"):
+            export_format = "csv"
+        # Ensure a current published run exists before downloading.
+        from apps.results.services import refresh_period
+        refresh_period(period, publish=True)
+        return download_results(period, export_format)
+
+
 def _condorcet_summary(period, name_map):
     """Derive a Condorcet analysis from the IRV (ranked) ballots.
 

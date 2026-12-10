@@ -9,6 +9,7 @@ from .views import (
     MethodDetailView,
     MethodologyView,
     PeriodDetailView,
+    PeriodResultsDownloadView,
     PeriodResultsView,
     PrivacyView,
 )
@@ -28,4 +29,9 @@ urlpatterns = [
     path("confidentialite/", PrivacyView.as_view(), name="privacy"),
     path("<slug:slug>/", PeriodDetailView.as_view(), name="period_detail"),
     path("<slug:slug>/results/", PeriodResultsView.as_view(), name="period_results"),
+    path(
+        "<slug:slug>/results/download/",
+        PeriodResultsDownloadView.as_view(),
+        name="period_results_download",
+    ),
 ]
