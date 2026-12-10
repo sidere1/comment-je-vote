@@ -34,8 +34,8 @@ Blank vs incomplete:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, fields, asdict
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from dataclasses import dataclass, field, asdict
+from typing import Any, Callable, Dict, List, Sequence
 
 from apps.ballots.models import Ballot, StageCode
 
@@ -250,11 +250,11 @@ def _two_round(ballots_qs, universe, method_code, stage_code) -> TranslationResu
         if ballot.is_blank:
             stats["incomplete"] += 1
             continue
-        ranked = sorted(
-            (e for e in entries if e.rank is not None), key=lambda e: e.rank
-        )
-        if ranked:
-            ballots.append(str(ranked[0].period_candidate_id))
+        # Two-round is a single-choice ballot; the selected candidate is the
+        # vote (matching ``validation._two_round`` which stores ``selected``).
+        selected = [e for e in entries if e.selected]
+        if len(selected) == 1:
+            ballots.append(str(selected[0].period_candidate_id))
             stats["valid"] += 1
         else:
             stats["incomplete"] += 1

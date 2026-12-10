@@ -56,7 +56,7 @@ def test_plurality_incomplete_is_distinct_from_blank():
 @pytest.mark.django_db
 def test_approval_translation_and_blank():
     period = make_period("approval-t")
-    a, b, c = (
+    a, _b, c = (
         make_candidate(period, "A"),
         make_candidate(period, "B"),
         make_candidate(period, "C"),
@@ -114,7 +114,7 @@ def test_score_blank_is_empty_mapping():
 @pytest.mark.django_db
 def test_two_round_has_no_blank_option():
     period = make_period("two-round-t")
-    a, b = make_candidate(period, "A"), make_candidate(period, "B")
+    a, _b = make_candidate(period, "A"), make_candidate(period, "B")
     p_ok = make_participant(period)
     p_blank = make_participant(period)
     submit(period, p_ok, "two_round", stage_code="round_1", entries=[{"pc": a, "rank": 1, "selected": True}])
@@ -124,6 +124,24 @@ def test_two_round_has_no_blank_option():
     # The blank ballot is excluded entirely (not appended), counted incomplete.
     assert tr.ballots == [str(a.id)]
     assert tr.stats == {"explicit_blank": 0, "valid": 1, "incomplete": 1, "invalid": 0}
+
+
+@pytest.mark.django_db
+def test_two_round_via_service_uses_selected_field():
+    """A two-round ballot submitted through the real service path (which
+    stores ``selected`` via validation, not ``rank``) must translate to a
+    valid vote for that candidate."""
+    period = make_period("two-round-svc")
+    period.status = "open"
+    period.save()
+    a = make_candidate(period, "A")
+    p = make_participant(period)
+    from apps.ballots.services import submit_ballot
+
+    submit_ballot(period, p, "two_round", "round_1", {"selected": str(a.id)})
+    tr = translate(period, "two_round", "round_1")
+    assert tr.ballots == [str(a.id)]
+    assert tr.stats["valid"] == 1
 
 
 @pytest.mark.django_db
