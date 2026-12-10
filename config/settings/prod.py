@@ -7,7 +7,7 @@ off. Never run the dev settings in production.
 import os
 
 from .base import *  # noqa: F401,F403
-from .base import MIDDLEWARE
+from .base import MIDDLEWARE, STORAGES
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() == "true"
 
@@ -34,3 +34,9 @@ if "django.contrib.sessions.middleware.SessionMiddleware" in MIDDLEWARE:
 
 # Restrict content security where compatible with the minimal frontend.
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+
+# Opt production into WhiteNoise manifest + hashed-filename static storage so
+# collectstatic emits cache-busted, gzip/brotli-compressed immutable assets.
+STORAGES["staticfiles"] = {
+    "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+}
