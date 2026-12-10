@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ method.label }}{% endblock %}
+
+{% block content %}
+<div class="period-header">
+  <p class="breadcrumb">
+    <a href="{% url 'periods:home' %}">&larr; {% trans "Accueil" %}</a>
+    &middot; <a href="{% url 'periods:methodology' %}">{% trans "Modes de scrutin" %}</a>
+  </p>
+  <h1>{{ method.label }}</h1>
+</div>
+
+{% if partial_allowed %}
+  <p class="hint">
+    {% trans "Il n'est pas nécessaire de renseigner tous les candidats. Vous pouvez passer certains candidats et poursuivre rapidement votre vote." %}
+  </p>
+{% endif %}
+
+<section class="method-sections" aria-label="{% trans 'Explication de la méthode' %}">
+  {% for section in section_items %}
+    <h2>{{ section.title }}</h2>
+    {% if section.kind == "list" %}
+      <ul class="method-list">
+        {% for item in section.items %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    {% else %}
+      <p>{{ section.text }}</p>
+    {% endif %}
+  {% endfor %}
+</section>
+
+<nav class="method-nav" aria-label="{% trans 'Autres modes de scrutin' %}">
+  <h2>{% trans "Les autres modes de scrutin" %}</h2>
+  <ul>
+    {% for code, label in all_methods %}
+      <li><a href="{% url 'periods:method_detail' code %}">{{ label }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endblock %}

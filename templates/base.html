@@ -5,14 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Comment je vote ?{% endblock %}</title>
   {% load static %}
+  {% load i18n %}
+  {% load periods_tags %}
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 <body>
   <header class="site-header">
     <nav class="site-nav" aria-label="navigation">
+      <ul class="site-links">
+        <li><a href="{% url 'periods:home' %}">{% trans "Accueil" %}</a></li>
+        <li><a href="{% url 'periods:about' %}">{% trans "À propos" %}</a></li>
+        <li><a href="{% url 'periods:methodology' %}">{% trans "Méthodologie" %}</a></li>
+        <li><a href="{% url 'periods:privacy' %}">{% trans "Confidentialité" %}</a></li>
+      </ul>
       <ul class="lang-switcher">
         {% for code, lang_name in LANGUAGES %}
-          <li><a href="#" hreflang="{{ code }}" lang="{{ code }}">{{ lang_name }}</a></li>
+          <li>
+            {% if code == LANGUAGE_CODE %}
+              <span class="lang-active">{{ lang_name }}</span>
+            {% else %}
+              <a href="{{ request.path|translate_url:code }}" hreflang="{{ code }}" lang="{{ code }}">{{ lang_name }}</a>
+            {% endif %}
+          </li>
         {% endfor %}
       </ul>
     </nav>

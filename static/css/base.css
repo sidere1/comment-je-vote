@@ -9,3 +9,40 @@
 
 body { font-family: Inter, system-ui, sans-serif; background: var(--off-white); color: var(--navy); margin: 0; }
 h1, h2, h3 { font-family: Manrope, Inter, sans-serif; }
+
+/* Layout containers */
+main { max-width: 900px; margin: 0 auto; padding: 0 1rem 2rem; }
+header.site-header { background: var(--navy); color: #fff; padding: .5rem 1rem; }
+nav.site-nav { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; flex-wrap: wrap; }
+.site-nav a { color: #fff; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.lang-active { color: var(--teal); font-weight: 600; }
+
+.hero { padding: 1.5rem 0; }
+.hero h1 { font-size: 2rem; margin-bottom: .25rem; }
+.subtitle { color: var(--slate); font-size: 1.1rem; margin-top: 0; }
+.info-intro p { line-height: 1.5; }
+.breadcrumb { font-size: .9rem; }
+.badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; }
+.badge-open { background: var(--teal); color: #fff; }
+.badge-closed { background: var(--light-grey); color: var(--slate); }
+
+/* Blocks / cards */
+.vote-block, .result-card, .info-section, .method-sections, .method-nav { background: #fff; border: 1px solid var(--light-grey); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.hint, .done-note, .pending-note, .winner-note { color: var(--slate); }
+.done-note, .winner-note { color: var(--teal); font-weight: 600; }
+.method-link a { color: var(--teal); }
+.primary-action { background: var(--teal); color: #fff; border: none; padding: .6rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+a.primary-action { display: inline-block; text-decoration: none; }
+.form-field { margin-bottom: .75rem; }
+.form-field ul.errorlist, .field-error { color: #b00020; list-style: none; padding: 0; margin: 0 0 .25rem; }
+fieldset { border: none; padding: 0; margin: 0; }
+.results-link { margin-top: 1rem; }
+.method-list { padding-left: 1.25rem; line-height: 1.5; }
+.privacy-quote { font-style: italic; color: var(--slate); }
+.info-section h2 { margin-top: .25rem; }
+table.condorcet-matrix { border-collapse: collapse; width: 100%; }
+table.condorcet-matrix th, table.condorcet-matrix td { border: 1px solid var(--light-grey); padding: .4rem .6rem; text-align: left; }
+.result-ranking { padding-left: 1.5rem; }
+.result-row-name { font-weight: 500; }

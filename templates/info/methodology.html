@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Méthodologie" %}{% endblock %}
+
+{% block content %}
+<div class="period-header">
+  <p class="breadcrumb"><a href="{% url 'periods:home' %}">&larr; {% trans "Accueil" %}</a></p>
+  <h1>{% trans "Méthodologie" %}</h1>
+</div>
+
+<section class="info-section">
+  <h2>{% trans "Présentation des modes de scrutin" %}</h2>
+  <p>
+    {% blocktrans %}
+      Chaque mode de scrutin est présenté de manière homogène : principe,
+      fonctionnement du vote, règle de dépouillement, principaux avantages
+      et principales limites.
+    {% endblocktrans %}
+    {% trans "Chaque méthode dispose d'une" %}
+    <a href="{% url 'periods:method_detail' 'plurality' %}">{% trans "page d'explication dédiée" %}</a>.
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Mêmes participants, plusieurs méthodes" %}</h2>
+  <p>
+    {% blocktrans %}
+      Les mêmes participants peuvent voter selon plusieurs modes de
+      scrutin pour la même élection. C'est ce qui permet de comparer, à
+      partir des mêmes préférences exprimées, comment des règles de
+      dépouillement différentes produisent des résultats différents.
+    {% endblocktrans %}
+  </p>
+  <p>
+    {% blocktrans %}
+      Les méthodes ne recueillent pas toutes le même type d'information :
+      certaines demandent un choix, d'autres des approbations, un
+      classement, des notes ou des mentions. Les différences de résultats
+      reflètent donc à la fois les règles de dépouillement et la manière
+      dont les participants expriment leurs préférences.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Ordre des méthodes" %}</h2>
+  <p>
+    {% blocktrans %}
+      L'ordre de présentation des méthodes alternatives est randomisé afin
+      de limiter les effets d'ordre. La randomisation réduit ces effets
+      mais ne peut pas éliminer tous les effets de l'interface ou du
+      contexte de vote.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Dépouillement et publication" %}</h2>
+  <p>
+    {% blocktrans %}
+      Les bulletins sont dépouillés selon des règles déterministes propres à
+      chaque méthode. Les résultats ne sont publiés qu'à partir d'un seuil de
+      participation défini. Les dénominateurs et les bulletins pris en compte
+      sont indiqués pour chaque résultat.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Données et reproductibilité" %}</h2>
+  <p>
+    {% blocktrans %}
+      Les bulletins originaux sont conservés de manière à permettre la
+      reproduction des résultats. Les algorithmes sont déterministes, documentés
+      et testés sur des cas de référence, notamment les ex æquo et les bulletins
+      incomplets.
+    {% endblocktrans %}
+  </p>
+</section>
+{% endblock %}

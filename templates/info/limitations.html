@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Limites de l'expérimentation" %}{% endblock %}
+
+{% block content %}
+<div class="period-header">
+  <p class="breadcrumb"><a href="{% url 'periods:home' %}">&larr; {% trans "Accueil" %}</a></p>
+  <h1>{% trans "Limites de l'expérimentation" %}</h1>
+</div>
+
+<section class="info-section">
+  <p>
+    {% blocktrans %}
+      Les résultats de cette expérience sont influencés par plusieurs
+      facteurs propres à un échantillon volontaire en ligne : le recrutement,
+      l'auto-sélection des participants, le nombre de participants, le moment
+      de participation et les effets de présentation ou d'ordre.
+    {% endblocktrans %}
+  </p>
+  <p>
+    {% blocktrans %}
+      L'échantillon n'est pas représentatif de la population française. Les
+      résultats ne constituent ni un sondage représentatif ni une prévision de
+      l'élection de 2027.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Differences entre méthodes" %}</h2>
+  <p>
+    {% blocktrans %}
+      Les méthodes ne recueillent pas toutes le même type d'information.
+      Certaines demandent un choix unique, d'autres des approbations, un
+      classement, des notes ou des mentions. Les différences de résultats
+      reflètent donc à la fois les règles de dépouillement et la manière dont
+      les participants expriment leurs préférences. Ces résultats ne doivent
+      pas être présentés comme directement équivalents.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Vote stratégique" %}</h2>
+  <p>
+    {% blocktrans %}
+      Selon la méthode, un participant peut être incité à exprimer autre chose
+      que sa préférence sincère afin d'améliorer le résultat qu'il souhaite
+      obtenir. Ce vote stratégique (ou vote tactique) est le premier élément
+      présenté dans les limites de chaque méthode.
+    {% endblocktrans %}
+  </p>
+</section>
+{% endblock %}

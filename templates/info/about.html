@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "À propos de l'expérience" %}{% endblock %}
+
+{% block content %}
+<div class="period-header">
+  <p class="breadcrumb"><a href="{% url 'periods:home' %}">&larr; {% trans "Accueil" %}</a></p>
+  <h1>{% trans "À propos de l'expérience" %}</h1>
+</div>
+
+<section class="info-section">
+  <h2>{% trans "Pourquoi cette expérience ?" %}</h2>
+  <p>
+    {% blocktrans %}
+      Ce projet est une démarche pédagogique qui vise à expliquer différents
+      modes de scrutin, leur fonctionnement et leurs limites. Il ne cherche
+      pas à déterminer le meilleur candidat ni à établir quel mode de
+      scrutin serait objectivement supérieur.
+    {% endblocktrans %}
+  </p>
+  <p>
+    {% blocktrans %}
+      Le site s'appuie sur le contexte de l'élection présidentielle
+      française de 2027 pour permettre aux participants d'exprimer leurs
+      préférences selon plusieurs méthodes et d'observer comment des règles
+      de dépouillement différentes peuvent produire des résultats
+      différents à partir des mêmes préférences.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Participer" %}</h2>
+  <p>
+    {% blocktrans %}
+      La participation est volontaire et anonyme (sans compte utilisateur).
+      Vous pouvez voter pour la même élection selon plusieurs modes de
+      scrutin, dans l'ordre de votre choix. Le parcours commence par
+      l'élection à deux tours.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Interpréter les résultats" %}</h2>
+  <p>
+    {% blocktrans %}
+      Les résultats ne constituent ni un sondage représentatif ni une
+      prévision de l'élection de 2027.
+    {% endblocktrans %}
+  </p>
+  <p>
+    {% trans "En savoir plus sur la" %}
+    <a href="{% url 'periods:methodology' %}">{% trans "méthodologie" %}</a>
+    {% trans "et sur les" %}
+    <a href="{% url 'periods:limitations' %}">{% trans "limites" %}</a>
+    {% trans "de l'expérimentation." %}
+  </p>
+</section>
+{% endblock %}

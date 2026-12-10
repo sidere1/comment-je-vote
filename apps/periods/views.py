@@ -31,6 +31,7 @@ from apps.ballots.services import (
 from apps.ballots.translation import translate
 from apps.ballots.validation import BallotValidationError
 from apps.participants.services import current_participant, obtain_participant
+from apps.periods.methods_content import METHODS, PARTIAL_COMPLETION_ALLOWED, SECTIONS
 from apps.periods.models import VotingPeriod
 from apps.results.publication import (
     enabled_method_codes,
@@ -56,6 +57,65 @@ class HomeView(TemplateView):
             ]
         ).order_by("starts_at", "slug")
         return context
+
+
+class MethodDetailView(TemplateView):
+    """One voting method: a structured explanation page (A3)."""
+
+    template_name = "periods/method_detail.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        code = self.kwargs["method_code"]
+        data = METHODS.get(code)
+        if data is None:
+            data = METHODS.get("plurality")
+            code = "plurality"
+        section_items = [
+            {
+                "title": title,
+                "kind": "list" if key in ("advantages", "limits") else "text",
+                "items": data[key] if key in ("advantages", "limits") else None,
+                "text": data[key] if key not in ("advantages", "limits") else None,
+            }
+            for key, title in SECTIONS
+        ]
+        context.update(
+            {
+                "method_code": code,
+                "method": data,
+                "section_items": section_items,
+                "partial_allowed": code in PARTIAL_COMPLETION_ALLOWED,
+                "all_methods": [
+                    (c, METHODS[c]["label"]) for c in METHODS
+                ],
+            }
+        )
+        return context
+
+
+class AboutView(TemplateView):
+    """À propos : the experiment's purpose, context and participation (A4)."""
+
+    template_name = "info/about.html"
+
+
+class MethodologyView(TemplateView):
+    """Méthodologie : the detailed educational/methodological reference (A4)."""
+
+    template_name = "info/methodology.html"
+
+
+class LimitationsView(TemplateView):
+    """Limites : methodological limits of a voluntary online sample (A4)."""
+
+    template_name = "info/limitations.html"
+
+
+class PrivacyView(TemplateView):
+    """Confidentialité : separate, practical data-handling page (A4)."""
+
+    template_name = "info/privacy.html"
 
 
 # Canonical order for the ballot forms and their display labels.

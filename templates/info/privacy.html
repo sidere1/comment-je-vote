@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Confidentialité" %}{% endblock %}
+
+{% block content %}
+<div class="period-header">
+  <p class="breadcrumb"><a href="{% url 'periods:home' %}">&larr; {% trans "Accueil" %}</a></p>
+  <h1>{% trans "Confidentialité et données" %}</h1>
+</div>
+
+<section class="info-section">
+  <p>
+    {% trans "Cette expérience respecte les principes suivants :" %}
+  </p>
+  <ul class="method-list">
+    <li>{% trans "Aucun compte utilisateur." %}</li>
+    <li>{% trans "Aucune restriction de vote fondée sur l'adresse IP." %}</li>
+    <li>{% trans "Aucun cookie de suivi ou de publicité." %}</li>
+    <li>{% trans "Gestion d'une session temporaire pour permettre la participation, sans nom ni adresse." %}</li>
+    <li>{% trans "Possibilité de faire participer une autre personne sur le même appareil." %}</li>
+    <li>{% trans "Des données démographiques facultatives, séparées des bulletins." %}</li>
+    <li>{% trans "Aucune vérification de l'adresse électronique n'est prévue." %}</li>
+  </ul>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Vos bulletins" %}</h2>
+  <p>
+    {% blocktrans %}
+      Les bulletins sont pseudonymes : un identifiant temporaire et aléatoire
+      associe vos votes au sein d'une même période de vote. Ils ne sont pas
+      liés à un compte ou à un nom. Les bulletins sont conservés de manière à
+      permettre la reproduction des résultats.
+    {% endblocktrans %}
+  </p>
+</section>
+
+<section class="info-section">
+  <h2>{% trans "Notification par courriel (facultative)" %}</h2>
+  <p class="privacy-quote">
+    {% blocktrans %}
+      Votre adresse électronique sera utilisée exclusivement pour cette
+      notification. Elle ne sera jamais associée à vos bulletins de vote ni
+      utilisée à d'autres fins. Une fois la notification envoyée, votre
+      adresse électronique et l'enregistrement associé seront automatiquement
+      supprimés. Pas de newsletter, pas de publicité, aucun autre e-mail.
+    {% endblocktrans %}
+  </p>
+</section>
+{% endblock %}

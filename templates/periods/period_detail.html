@@ -114,6 +114,7 @@
     {% for block in ballot_blocks %}
       <div class="vote-block" aria-labelledby="method-{{ block.method_code }}-title">
         <h2 id="method-{{ block.method_code }}-title">{{ block.label }}</h2>
+        <p class="method-link"><a href="{% url 'periods:method_detail' block.method_code %}">{% trans "Comment fonctionne cette méthode ?" %}</a></p>
         <p class="hint">
           {% if block.method_code == "plurality" %}
             {% trans "Choisissez un seul candidat, ou votez blanc." %}
