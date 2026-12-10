@@ -30,6 +30,8 @@ CandidateID = Union[int, str]
 ChoiceBallot = Optional[CandidateID]
 # An approval ballot: the set of approved candidate ids. Empty = explicit blank.
 ApprovalBallot = Sequence[CandidateID]
+# A majority-judgment grade code (an identifier within the configured scale).
+GradeCode = Union[int, str]
 
 
 @dataclass(frozen=True)
