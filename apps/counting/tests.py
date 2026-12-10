@@ -1,0 +1,1 @@
+"""Counting configuration tests (to be implemented)."""

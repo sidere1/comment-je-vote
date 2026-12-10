@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Django / env
+.env
+*.env.local
+staticfiles/
+media/
+db.sqlite3
+
+# Locale compiled files
+locale/*.mo
+
+# OS
+.DS_Store
+
+# Local agent-tool skills (installed per machine)
+.agents/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/

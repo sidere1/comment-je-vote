@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "django": {
+      "commit": "25d16a4e9221af41ad4259d6ef59ffb552aa8a69",
+      "computedHash": "6d0bffad36589c66d10690e8f8bb6c98947c5082a152f082496a4cb5fc1fc70c",
+      "skillPath": ".claude/skills/django/SKILL.md",
+      "source": "microsoft/debugpy",
+      "sourceType": "github"
+    },
+    "site-architecture": {
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88",
+      "skillPath": "skills/site-architecture/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,11 @@
+/* Phase 4 palette baseline */
+:root {
+  --navy: #172B45;
+  --slate: #36566F;
+  --teal: #168C83;
+  --light-grey: #E9EEF1;
+  --off-white: #FAFAF7;
+}
+
+body { font-family: Inter, system-ui, sans-serif; background: var(--off-white); color: var(--navy); margin: 0; }
+h1, h2, h3 { font-family: Manrope, Inter, sans-serif; }

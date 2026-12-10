@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Et si le mode de scrutin changeait le résultat ?" %}{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>{% trans "Et si le mode de scrutin changeait le résultat ?" %}</h1>
+  <p class="subtitle">
+    {% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}
+  </p>
+  <a class="primary-action" href="#">{% trans "Participer à l'expérience" %}</a>
+</div>
+{% endblock %}

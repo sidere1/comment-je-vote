@@ -1,0 +1,1 @@
+"""Voting-period tests (to be implemented)."""

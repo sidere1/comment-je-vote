@@ -1,0 +1,1 @@
+"""Participant views (session handling, to be implemented)."""
