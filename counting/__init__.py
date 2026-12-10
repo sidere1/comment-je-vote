@@ -17,6 +17,8 @@ Planned modules:
 """
 
 from .approval import approval_count
+from .irv import irv_count
 from .plurality import plural_count
+from .score import score_count
 
-__all__ = ["approval_count", "plural_count"]
+__all__ = ["approval_count", "irv_count", "plural_count", "score_count"]
