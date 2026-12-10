@@ -120,6 +120,77 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 ADMIN_URL_PREFIX = "/admin/"
 
 
+# --- Logging -------------------------------------------------------------
+
+# Structured, production-oriented logging. A plain-text "epoch" console
+# formatter with context keeps per-request/task correlation fields visible in
+# plain logs; gunicorn access/error loggers are named so operator config can
+# target them. A Sentry DSN hook is attached only when the SENTRY_DSN
+# environment variable is set (no hard dependency otherwise).
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "epoch": {
+            "format": (
+                "[%(asctime)s] %(levelname)s %(name)s "
+                "%(message)s (%(funcName)s:%(lineno)d)"
+            ),
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "epoch",
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": env("DJANGO_LOG_LEVEL", "INFO"),
+    },
+    "loggers": {
+        "django.request": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "gunicorn.access": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "gunicorn.error": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "comment_je_vote": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
+
+# Optional error-tracking: attach a Sentry handler when configured. This runs
+# at import time without hard-coding any dependency (sentry_sdk is only
+# imported when a DSN is present).
+if env("SENTRY_DSN"):
+    try:  # pragma: no cover - exercised only in deployments with a DSN set.
+        import sentry_sdk
+        from sentry_sdk.integrations.django import DjangoIntegration
+
+        sentry_sdk.init(
+            dsn=env("SENTRY_DSN"),
+            integrations=[DjangoIntegration()],
+            environment=env("SENTRY_ENV", "production"),
+            traces_sample_rate=float(env("SENTRY_TRACES_SAMPLE_RATE", "0.0")),
+            send_default_pii=False,
+        )
+    except ImportError:  # pragma: no cover - sentry_sdk absent out of the box.
+        pass
+
 # --- i18n ----------------------------------------------------------------
 
 # French is the default language; English is fully supported.
