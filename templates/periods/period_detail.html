@@ -53,6 +53,40 @@
 {% endif %}
 
 {% if period.is_accepting_new_ballots %}
+  {# --- Participation status (§6) -------------------------------------------- #}
+  <nav class="participation-status" aria-label="{% trans 'Progression de votre participation' %}">
+    <h2 class="card-section-title">{% trans "Votre participation" %}</h2>
+    <ul class="status-list">
+      {% if two_round.enabled %}
+        <li class="status-item {% if two_round.round_1_done or two_round.round_2_done %}status-done{% else %}status-todo{% endif %}">
+          <span class="status-icon" aria-hidden="true">{% if two_round.round_1_done or two_round.round_2_done %}✓{% else %}○{% endif %}</span>
+          <span class="status-label">{% trans "Scrutin à deux tours" %}</span>
+          {% if two_round.round_2_done %}
+            <span class="status-tag status-done-tag">{% trans "Terminé" %}</span>
+          {% elif two_round.round_1_done %}
+            <span class="status-tag status-done-tag">{% trans "Terminé" %}</span>
+          {% else %}
+            <span class="status-tag status-todo-tag">{% trans "À faire" %}</span>
+          {% endif %}
+        </li>
+      {% endif %}
+      {% for block in ballot_blocks %}
+        <li class="status-item {% if block.submitted %}status-done{% else %}status-todo{% endif %}">
+          <span class="status-icon" aria-hidden="true">{% if block.submitted %}✓{% else %}○{% endif %}</span>
+          <span class="status-label">{{ block.label }}</span>
+          {% if block.submitted %}
+            <span class="status-tag status-done-tag">{% trans "Terminé" %}</span>
+          {% else %}
+            <span class="status-tag status-todo-tag">{% trans "À faire" %}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="hint status-note">
+      {% trans "Chaque méthode est facultative. Ce n'est pas parce qu'une méthode n'est pas terminée que votre vote est inutilisable." %}
+    </p>
+  </nav>
+
   {% if two_round.enabled %}
     {% with tr=two_round %}
     <section class="vote-block two-round-block" aria-labelledby="two-round-title">
@@ -65,23 +99,20 @@
       {% if tr.round_1_done %}
         <p class="done-note">{% trans "Vous avez voté au premier tour." %}</p>
       {% elif tr.round_1_form %}
-        {% if tr.round_1_form.non_field_errors %}
-          <div class="form-errors" role="alert">
-            {% for error in tr.round_1_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
-          </div>
-        {% endif %}
         <form method="post" action="{% url 'periods:period_detail' period.slug %}">
           {% csrf_token %}
           <input type="hidden" name="method" value="two_round">
           <input type="hidden" name="stage" value="round_1">
           <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
+          {% include "periods/_form_errors.html" with form=tr.round_1_form %}
           <fieldset>
             {% for field in tr.round_1_form %}
+              {% if field.is_hidden %}{{ field }}{% else %}
               <div class="form-field {% if field.errors %}field-error{% endif %}">
-                {% if field.errors %}{{ field.errors }}{% endif %}
                 {{ field.label_tag }}{{ field }}
                 {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
               </div>
+              {% endif %}
             {% endfor %}
           </fieldset>
           <button type="submit" class="primary-action">{% trans "Voter au premier tour" %}</button>
@@ -110,11 +141,6 @@
         {% if tr.round_2_done %}
           <p class="done-note">{% trans "Vous avez voté au second tour." %}</p>
         {% elif tr.round_2_form %}
-          {% if tr.round_2_form.non_field_errors %}
-            <div class="form-errors" role="alert">
-              {% for error in tr.round_2_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
-            </div>
-          {% endif %}
           <p class="hint">
             {% trans "Le second tour oppose les deux candidats en tête du premier tour." %}
           </p>
@@ -123,13 +149,15 @@
             <input type="hidden" name="method" value="two_round">
             <input type="hidden" name="stage" value="round_2">
             <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
+            {% include "periods/_form_errors.html" with form=tr.round_2_form %}
             <fieldset>
               {% for field in tr.round_2_form %}
+                {% if field.is_hidden %}{{ field }}{% else %}
                 <div class="form-field {% if field.errors %}field-error{% endif %}">
-                  {% if field.errors %}{{ field.errors }}{% endif %}
                   {{ field.label_tag }}{{ field }}
                   {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
                 </div>
+                {% endif %}
               {% endfor %}
             </fieldset>
             <button type="submit" class="primary-action">{% trans "Voter au second tour" %}</button>
@@ -143,7 +171,12 @@
   <section class="vote-blocks" aria-label="{% trans 'Modes de scrutin alternatifs' %}">
     {% for block in ballot_blocks %}
       <div class="vote-block" aria-labelledby="method-{{ block.method_code }}-title">
-        <h2 id="method-{{ block.method_code }}-title">{{ block.label }}</h2>
+        <div class="vote-block-head">
+          <h2 id="method-{{ block.method_code }}-title">{{ block.label }}</h2>
+          {% if block.submitted %}
+            <p class="done-note vote-block-done">{% trans "Vote enregistré" %}</p>
+          {% endif %}
+        </div>
         <p class="method-link"><a href="{% url 'periods:method_detail' block.method_code %}">{% trans "Comment fonctionne cette méthode ?" %}</a></p>
         <p class="hint">
           {% if block.method_code == "plurality" %}
@@ -159,33 +192,36 @@
           {% endif %}
         </p>
 
-        {% if block.form.non_field_errors %}
-          <div class="form-errors" role="alert">
-            {% for error in block.form.non_field_errors %}
-              <p>{{ error }}</p>
-            {% endfor %}
-          </div>
-        {% endif %}
-
-        <form method="post" action="{% url 'periods:period_detail' period.slug %}">
-          {% csrf_token %}
-          <input type="hidden" name="method" value="{{ block.method_code }}">
-          <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
-          <fieldset>
-            {% for field in block.form %}
-              <div class="form-field {% if field.errors %}field-error{% endif %}">
-                {% if field.errors %}{{ field.errors }}{% endif %}
-                {% if field.field.widget.input_type == "checkbox" and field.name == "blank" %}
-                  <label class="blank-option">{{ field }} {{ field.label }}</label>
-                {% else %}
-                  {{ field.label_tag }}{{ field }}
+        {% if block.submitted %}
+          <p class="pending-note">{% trans "Vous avez déjà voté avec cette méthode. Vous pouvez en choisir une autre." %}</p>
+        {% else %}
+          <form method="post" action="{% url 'periods:period_detail' period.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="method" value="{{ block.method_code }}">
+            <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
+            {% include "periods/_form_errors.html" with form=block.form %}
+            <fieldset>
+              {% for field in block.form %}
+                {% if field.is_hidden %}{{ field }}{% else %}
+                {% if field.errors %}
+                  <div id="{{ field.auto_id }}-errors" class="field-errors" role="alert">{{ field.errors }}</div>
                 {% endif %}
-                {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
-              </div>
-            {% endfor %}
-          </fieldset>
-          <button type="submit" class="primary-action">{% trans "Voter" %}</button>
-        </form>
+                {% if field.field.widget.input_type == "checkbox" and field.name == "blank" %}
+                  <div class="form-field">
+                    <label class="blank-option">{{ field }} <span>{{ field.label }}</span></label>
+                  </div>
+                {% else %}
+                  <div class="form-field {% if "rank_" in field.html_name or "score_" in field.html_name %}num-field{% elif "grade_" in field.html_name %}grade-field{% endif %} {% if field.errors %}field-error{% endif %}">
+                    {{ field.label_tag }}{{ field }}
+                    {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
+                  </div>
+                {% endif %}
+                {% endif %}
+              {% endfor %}
+            </fieldset>
+            <button type="submit" class="primary-action">{% trans "Voter" %}</button>
+          </form>
+        {% endif %}
       </div>
     {% endfor %}
 
@@ -200,11 +236,7 @@
   <p class="hint">
     {% trans "Laissez-nous votre adresse e-mail : vous serez averti(e) dès que les résultats de ce sondage seront publiés. Votre adresse est chiffrée et supprimée après l'envoi." %}
   </p>
-  {% if notify_form.non_field_errors %}
-    <div class="form-errors" role="alert">
-      {% for error in notify_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
-    </div>
-  {% endif %}
+  {% include "periods/_form_errors.html" with form=notify_form %}
   <form method="post" action="{% url 'notifications:create_notification_request' period.slug %}">
     {% csrf_token %}
     <div class="form-field">

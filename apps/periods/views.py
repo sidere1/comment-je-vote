@@ -210,15 +210,31 @@ class PeriodDetailView(TemplateView):
     def two_round_enabled(self) -> bool:
         return "two_round" in enabled_method_codes(self.get_period())
 
+    def _submitted_single(self, period, participant, code) -> bool:
+        if participant is None:
+            return False
+        return Ballot.objects.filter(
+            period=period,
+            participant=participant,
+            method_code=code,
+            stage_code=StageCode.SINGLE,
+        ).exists()
+
     def get_ballot_blocks(self, data=None):
         period = self.get_period()
         candidates = list(self.get_candidates())
+        participant = current_participant(period, self.request)
         blocks = []
         for code in self.ballot_methods():
             config = _config_for(period, code)
             form = _build_ballot_form(code, candidates, config, data=data)
             blocks.append(
-                {"method_code": code, "label": _METHOD_LABELS.get(code, code), "form": form}
+                {
+                    "method_code": code,
+                    "label": _METHOD_LABELS.get(code, code),
+                    "form": form,
+                    "submitted": self._submitted_single(period, participant, code),
+                }
             )
         return blocks
 

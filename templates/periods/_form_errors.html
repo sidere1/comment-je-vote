@@ -1,0 +1,7 @@
+{% load i18n %}
+{% if form.non_field_errors %}
+  <div class="form-errors" role="alert">
+    <p><strong>{% if form_error_title %}{{ form_error_title }}{% else %}{% trans "Votre vote n'a pas pu être enregistré." %}{% endif %}</strong></p>
+    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+  </div>
+{% endif %}

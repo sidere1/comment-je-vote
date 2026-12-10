@@ -47,7 +47,7 @@ class PluralityBallotForm(forms.Form):
     """A single-choice plurality ballot (explicit blank option appended)."""
 
     choices = forms.ChoiceField(
-        widget=forms.RadioSelect,
+        widget=forms.RadioSelect(attrs={"class": "choice-list option-grid"}),
         label=_("Votre choix"),
         error_messages={"required": _("Sélectionnez un candidat ou le vote blanc.")},
     )
@@ -82,7 +82,7 @@ class TwoRoundBallotForm(_CandidateBallotFormMixin, forms.Form):
     """
 
     choices = forms.ChoiceField(
-        widget=forms.RadioSelect,
+        widget=forms.RadioSelect(attrs={"class": "choice-list option-grid"}),
         label=_("Votre choix"),
         error_messages={"required": _("Sélectionnez un candidat.")},
     )
@@ -110,7 +110,9 @@ class ApprovalBallotForm(_CandidateBallotFormMixin, forms.Form):
             *args, candidates=candidates, method_code=method_code, **kwargs
         )
         self.fields["approved"] = forms.MultipleChoiceField(
-            widget=forms.CheckboxSelectMultiple,
+            widget=forms.CheckboxSelectMultiple(
+                attrs={"class": "choice-list choice-grid"}
+            ),
             choices=self.id_choices(),
             required=False,
             label=_("Candidats que vous approuvez"),
@@ -125,7 +127,11 @@ class ApprovalBallotForm(_CandidateBallotFormMixin, forms.Form):
 class IRVBallotForm(_CandidateBallotFormMixin, forms.Form):
     """Rank candidates; rank 1 is best. Partial rankings are allowed."""
 
-    blank = forms.BooleanField(required=False, label=_("Vote blanc"))
+    blank = forms.BooleanField(
+        required=False,
+        label=_("Vote blanc"),
+        widget=forms.CheckboxInput(attrs={"class": "blank-check"}),
+    )
 
     def __init__(self, *args, candidates=None, method_code=None, **kwargs):
         super().__init__(
@@ -136,7 +142,13 @@ class IRVBallotForm(_CandidateBallotFormMixin, forms.Form):
                 required=False,
                 min_value=1,
                 label=c.display_name,
-                widget=forms.NumberInput(attrs={"min": 1, "placeholder": _("Rang")}),
+                widget=forms.NumberInput(
+                    attrs={
+                        "min": 1,
+                        "placeholder": _("Rang"),
+                        "class": "num-input",
+                    }
+                ),
                 help_text=_("1 = votre premier choix"),
             )
 
@@ -167,7 +179,11 @@ class IRVBallotForm(_CandidateBallotFormMixin, forms.Form):
 class ScoreBallotForm(_CandidateBallotFormMixin, forms.Form):
     """Score each candidate on a configured scale; un-scored stays absent."""
 
-    blank = forms.BooleanField(required=False, label=_("Vote blanc"))
+    blank = forms.BooleanField(
+        required=False,
+        label=_("Vote blanc"),
+        widget=forms.CheckboxInput(attrs={"class": "blank-check"}),
+    )
 
     def __init__(
         self, *args, candidates=None, method_code=None, config=None, **kwargs
@@ -181,6 +197,7 @@ class ScoreBallotForm(_CandidateBallotFormMixin, forms.Form):
         self.fields["blank"] = forms.BooleanField(
             required=False,
             label=_("Vote blanc"),
+            widget=forms.CheckboxInput(attrs={"class": "blank-check"}),
         )
         for c in self._candidates:
             self.fields[f"score_{c.id}"] = forms.IntegerField(
@@ -193,6 +210,8 @@ class ScoreBallotForm(_CandidateBallotFormMixin, forms.Form):
                         "min": self.scale_min,
                         "max": self.scale_max,
                         "placeholder": f"{self.scale_min}–{self.scale_max}",
+                        "class": "num-input score-input",
+                        "inputmode": "numeric",
                     }
                 ),
                 help_text=_("Note entre %(lo)s et %(hi)s")
@@ -222,7 +241,11 @@ _GRADE_LABELS = {
 class MajorityJudgmentBallotForm(_CandidateBallotFormMixin, forms.Form):
     """Grade each candidate with a language; un-graded stays absent."""
 
-    blank = forms.BooleanField(required=False, label=_("Vote blanc"))
+    blank = forms.BooleanField(
+        required=False,
+        label=_("Vote blanc"),
+        widget=forms.CheckboxInput(attrs={"class": "blank-check"}),
+    )
 
     def __init__(
         self, *args, candidates=None, method_code=None, config=None, **kwargs
@@ -240,7 +263,7 @@ class MajorityJudgmentBallotForm(_CandidateBallotFormMixin, forms.Form):
                 required=False,
                 choices=self.grade_choices,
                 label=c.display_name,
-                widget=forms.RadioSelect,
+                widget=forms.RadioSelect(attrs={"class": "choice-list grade-grid"}),
             )
 
     def to_payload(self) -> dict:

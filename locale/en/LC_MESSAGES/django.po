@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:34+0000\n"
+"POT-Creation-Date: 2026-12-10 16:38+0000\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: Comment je vote team\n"
 "Language-Team: English <LL@li.org>\n"
@@ -86,8 +86,8 @@ msgstr "Your choice"
 msgid "Sélectionnez un candidat ou le vote blanc."
 msgstr "Select a candidate or cast a blank vote."
 
-#: apps/ballots/forms.py:63 apps/ballots/forms.py:128 apps/ballots/forms.py:170
-#: apps/ballots/forms.py:183 apps/ballots/forms.py:225
+#: apps/ballots/forms.py:63 apps/ballots/forms.py:132 apps/ballots/forms.py:184
+#: apps/ballots/forms.py:199 apps/ballots/forms.py:246
 msgid "Vote blanc"
 msgstr "Blank vote"
 
@@ -95,44 +95,44 @@ msgstr "Blank vote"
 msgid "Sélectionnez un candidat."
 msgstr "Select a candidate."
 
-#: apps/ballots/forms.py:116
+#: apps/ballots/forms.py:118
 msgid "Candidats que vous approuvez"
 msgstr "Candidates you approve"
 
-#: apps/ballots/forms.py:139
+#: apps/ballots/forms.py:148
 msgid "Rang"
 msgstr "Rank"
 
-#: apps/ballots/forms.py:140
+#: apps/ballots/forms.py:152
 msgid "1 = votre premier choix"
 msgstr "1 = your first choice"
 
-#: apps/ballots/forms.py:152
+#: apps/ballots/forms.py:164
 msgid "Chaque rang ne doit être utilisé qu'une seule fois."
 msgstr "Each rank must be used only once."
 
-#: apps/ballots/forms.py:198
+#: apps/ballots/forms.py:217
 #, python-format
 msgid "Note entre %(lo)s et %(hi)s"
 msgstr "Score between %(lo)s and %(hi)s"
 
-#: apps/ballots/forms.py:214
+#: apps/ballots/forms.py:233
 msgid "À rejeter"
 msgstr "To reject"
 
-#: apps/ballots/forms.py:215
+#: apps/ballots/forms.py:234
 msgid "Insuffisant"
 msgstr "Insufficient"
 
-#: apps/ballots/forms.py:216
+#: apps/ballots/forms.py:235
 msgid "Passable"
 msgstr "Fair"
 
-#: apps/ballots/forms.py:217
+#: apps/ballots/forms.py:236
 msgid "Bien"
 msgstr "Good"
 
-#: apps/ballots/forms.py:218
+#: apps/ballots/forms.py:237
 msgid "Très bien"
 msgstr "Very good"
 
@@ -1078,27 +1078,28 @@ msgstr "First-past-the-post (one round)"
 msgid "Vote alternatif (second choix)"
 msgstr "Instant-runoff (second choice)"
 
-#: apps/periods/views.py:140 templates/periods/period_detail.html:59
+#: apps/periods/views.py:140 templates/periods/period_detail.html:63
+#: templates/periods/period_detail.html:93
 msgid "Scrutin à deux tours"
 msgstr "Two-round ballot"
 
-#: apps/periods/views.py:376
+#: apps/periods/views.py:392
 msgid "Vous avez déjà voté pour cette méthode."
 msgstr "You have already voted using this method."
 
-#: apps/periods/views.py:378 apps/periods/views.py:434
+#: apps/periods/views.py:394 apps/periods/views.py:450
 msgid "La période n'accepte plus de votes."
 msgstr "This period is no longer accepting votes."
 
-#: apps/periods/views.py:382 apps/periods/views.py:445
+#: apps/periods/views.py:398 apps/periods/views.py:461
 msgid "Votre vote a bien été enregistré."
 msgstr "Your vote has been recorded."
 
-#: apps/periods/views.py:405 apps/periods/views.py:410
+#: apps/periods/views.py:421 apps/periods/views.py:426
 msgid "Le second tour n'est pas encore ouvert."
 msgstr "The second round is not open yet."
 
-#: apps/periods/views.py:432
+#: apps/periods/views.py:448
 msgid "Vous avez déjà voté à ce tour."
 msgstr "You have already voted in this round."
 
@@ -1173,8 +1174,8 @@ msgid ""
 "Expérience éducative. Les résultats ne constituent pas un sondage "
 "représentatif ni une prévision électorale."
 msgstr ""
-"An educational experiment. The results are neither a representative poll "
-"nor an election forecast."
+"An educational experiment. The results are neither a representative poll nor "
+"an election forecast."
 
 #: templates/home.html:4 templates/home.html:8
 msgid "Et si le mode de scrutin changeait le résultat ?"
@@ -1623,6 +1624,10 @@ msgstr ""
 "      be deleted. No newsletter, no advertising, no other email.\n"
 "    "
 
+#: templates/periods/_form_errors.html:4
+msgid "Votre vote n'a pas pu être enregistré."
+msgstr "Your vote could not be recorded."
+
 #: templates/periods/method_detail.html:10
 msgid "Modes de scrutin"
 msgstr "Voting systems"
@@ -1688,7 +1693,34 @@ msgstr ""
 msgid "Envoyer"
 msgstr "Submit"
 
-#: templates/periods/period_detail.html:61
+#: templates/periods/period_detail.html:57
+msgid "Progression de votre participation"
+msgstr "Your participation progress"
+
+#: templates/periods/period_detail.html:58
+msgid "Votre participation"
+msgstr "Your participation"
+
+#: templates/periods/period_detail.html:65
+#: templates/periods/period_detail.html:67
+#: templates/periods/period_detail.html:78
+msgid "Terminé"
+msgstr "Completed"
+
+#: templates/periods/period_detail.html:69
+#: templates/periods/period_detail.html:80
+msgid "À faire"
+msgstr "To do"
+
+#: templates/periods/period_detail.html:86
+msgid ""
+"Chaque méthode est facultative. Ce n'est pas parce qu'une méthode n'est pas "
+"terminée que votre vote est inutilisable."
+msgstr ""
+"Each method is optional. A method you have not completed does not make your "
+"vote unusable."
+
+#: templates/periods/period_detail.html:95
 msgid ""
 "Premier tour : choisissez un candidat. Le second tour s'ouvre dès que le "
 "nombre de votes valides est suffisant."
@@ -1696,15 +1728,15 @@ msgstr ""
 "First round: choose a candidate. The second round opens as soon as there are "
 "enough valid votes."
 
-#: templates/periods/period_detail.html:66
+#: templates/periods/period_detail.html:100
 msgid "Vous avez voté au premier tour."
 msgstr "You have voted in the first round."
 
-#: templates/periods/period_detail.html:87
+#: templates/periods/period_detail.html:118
 msgid "Voter au premier tour"
 msgstr "Vote in the first round"
 
-#: templates/periods/period_detail.html:94
+#: templates/periods/period_detail.html:125
 #, python-format
 msgid ""
 "\n"
@@ -1717,7 +1749,7 @@ msgstr ""
 "ballots.\n"
 "          "
 
-#: templates/periods/period_detail.html:100
+#: templates/periods/period_detail.html:131
 #, python-format
 msgid ""
 "\n"
@@ -1730,73 +1762,83 @@ msgstr ""
 "There is no second round.\n"
 "          "
 
-#: templates/periods/period_detail.html:106
+#: templates/periods/period_detail.html:137
 msgid "Le second tour attend le départage d'une égalité pour la qualification."
 msgstr "The second round awaits resolution of a tie for qualification."
 
-#: templates/periods/period_detail.html:109
+#: templates/periods/period_detail.html:140
 #: templates/periods/period_results.html:108
 msgid "Second tour"
 msgstr "Second round"
 
-#: templates/periods/period_detail.html:111
+#: templates/periods/period_detail.html:142
 msgid "Vous avez voté au second tour."
 msgstr "You have voted in the second round."
 
-#: templates/periods/period_detail.html:119
+#: templates/periods/period_detail.html:145
 msgid "Le second tour oppose les deux candidats en tête du premier tour."
 msgstr ""
 "The second round pits the two candidates leading the first round against "
 "each other."
 
-#: templates/periods/period_detail.html:135
+#: templates/periods/period_detail.html:163
 msgid "Voter au second tour"
 msgstr "Vote in the second round"
 
-#: templates/periods/period_detail.html:143
+#: templates/periods/period_detail.html:171
 msgid "Modes de scrutin alternatifs"
 msgstr "Alternative voting systems"
 
-#: templates/periods/period_detail.html:147
+#: templates/periods/period_detail.html:177
+msgid "Vote enregistré"
+msgstr "Ballot recorded"
+
+#: templates/periods/period_detail.html:180
 msgid "Comment fonctionne cette méthode ?"
 msgstr "How does this method work?"
 
-#: templates/periods/period_detail.html:150
+#: templates/periods/period_detail.html:183
 msgid "Choisissez un seul candidat, ou votez blanc."
 msgstr "Choose a single candidate, or cast a blank vote."
 
-#: templates/periods/period_detail.html:152
+#: templates/periods/period_detail.html:185
 msgid "Approuvez autant de candidats que vous le souhaitez."
 msgstr "Approve as many candidates as you wish."
 
-#: templates/periods/period_detail.html:154
+#: templates/periods/period_detail.html:187
 msgid ""
 "Classez les candidats : 1 = votre premier choix. Vous pouvez ne classer "
 "qu'une partie."
 msgstr ""
 "Rank the candidates: 1 = your first choice. You may rank only some of them."
 
-#: templates/periods/period_detail.html:156
+#: templates/periods/period_detail.html:189
 msgid "Donnez une note à chaque candidat."
 msgstr "Give a score to each candidate."
 
-#: templates/periods/period_detail.html:158
+#: templates/periods/period_detail.html:191
 msgid "Donnez une mention à chaque candidat."
 msgstr "Give a grade to each candidate."
 
-#: templates/periods/period_detail.html:187
+#: templates/periods/period_detail.html:196
+msgid ""
+"Vous avez déjà voté avec cette méthode. Vous pouvez en choisir une autre."
+msgstr ""
+"You have already voted using this method. You can choose another one."
+
+#: templates/periods/period_detail.html:222
 msgid "Voter"
 msgstr "Vote"
 
-#: templates/periods/period_detail.html:193
+#: templates/periods/period_detail.html:229
 msgid "Aucun mode de scrutin n'est actuellement ouvert au vote."
 msgstr "No voting system is currently open for voting."
 
-#: templates/periods/period_detail.html:199
+#: templates/periods/period_detail.html:235
 msgid "Être notifié(e) à la publication des résultats"
 msgstr "Get notified when the results are published"
 
-#: templates/periods/period_detail.html:201
+#: templates/periods/period_detail.html:237
 msgid ""
 "Laissez-nous votre adresse e-mail : vous serez averti(e) dès que les "
 "résultats de ce sondage seront publiés. Votre adresse est chiffrée et "
@@ -1805,11 +1847,11 @@ msgstr ""
 "Leave us your email address: you will be alerted as soon as this survey's "
 "results are published. Your address is encrypted and deleted after sending."
 
-#: templates/periods/period_detail.html:214
+#: templates/periods/period_detail.html:246
 msgid "M'avertir par e-mail"
 msgstr "Notify me by email"
 
-#: templates/periods/period_detail.html:219
+#: templates/periods/period_detail.html:251
 msgid "Voir les résultats"
 msgstr "See the results"
 

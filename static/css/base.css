@@ -325,6 +325,97 @@ legend { font-weight: 600; }
 .encourage-panel .primary-action { background: var(--white); color: var(--teal); }
 .encourage-text { margin: 0 0 var(--s3); line-height: var(--line-body); }
 
+/* --- D1.2 · Participation status (§6) --------------------------------------- */
+.participation-status { margin-bottom: var(--s4); }
+.status-list { list-style: none; margin: 0 0 var(--s3); padding: 0; }
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--light-grey);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  margin-bottom: var(--s2);
+}
+.status-icon { width: 1.4rem; text-align: center; font-weight: 700; }
+.status-todo .status-icon { color: var(--muted); }
+.status-done .status-icon { color: var(--positive-ink); }
+.status-label { flex: 1; font-weight: 600; }
+.status-tag {
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+}
+.status-done-tag { background: var(--teal); color: #fff; }
+.status-todo-tag { background: var(--light-grey); color: var(--slate); }
+.status-note { margin-bottom: 0; }
+
+/* --- D1.2 · Candidate selection widgets (§4.3, §5, §13) --------------------- */
+.choice-list { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: .5rem; }
+.choice-list li { margin: 0; }
+.choice-list li label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem .9rem;
+  border: 1.5px solid var(--light-grey);
+  border-radius: var(--radius-sm);
+  background: var(--off-white);
+  cursor: pointer;
+  font-weight: 500;
+}
+.choice-list li label:hover, .choice-list li label:focus-within { border-color: var(--slate); }
+.choice-list li label:has(input:checked) {
+  border-color: var(--teal);
+  background: #EFF8F7;
+}
+/* Visible ✓ glyph (never colour alone) when the option is selected */
+.choice-list li label:has(input:checked)::before {
+  content: "✓";
+  font-weight: 700;
+  color: var(--positive-ink);
+  margin-right: .1rem;
+}
+.choice-list input[type="radio"], .choice-list input[type="checkbox"] {
+  width: 1.25rem; height: 1.25rem;
+  flex: none;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.option-grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.choice-grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+/* MJ grades: one segmented row per candidate, order always visible */
+.grade-field { margin-bottom: var(--s4); }
+.grade-grid { grid-template-columns: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.grade-grid li label { flex: 1 1 auto; justify-content: center; }
+.grade-grid li label:has(input:checked) { background: var(--teal); border-color: var(--teal); color: #fff; }
+.grade-grid li label:has(input:checked)::before { color: #fff; }
+
+/* IRV / score numeric rows */
+.num-field label { display: inline-block; margin-right: var(--s3); }
+.num-input {
+  width: 5rem;
+  padding: .5rem .6rem;
+  border: 1px solid var(--light-grey);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: var(--font-body);
+}
+.score-input { font-variant-numeric: tabular-nums; }
+.num-input:focus-visible { border-color: var(--teal); outline: 3px solid var(--focus-ring); outline-offset: 1px; }
+
+.blank-option { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; }
+.blank-option input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--teal); }
+.field-errors { color: var(--danger-ink); font-size: .9rem; font-weight: 600; margin: 0 0 var(--s2); }
+
+.vote-block-head { display: flex; align-items: baseline; gap: var(--s3); justify-content: space-between; flex-wrap: wrap; }
+.vote-block-done { margin: 0; }
+
+
 /* --- Results tables & rankings (styling only; chart encodings live in D2) ---- */
 table { border-collapse: collapse; width: 100%; }
 table th, table td { padding: .5rem .6rem; text-align: left; vertical-align: top; }
