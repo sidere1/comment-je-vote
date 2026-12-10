@@ -1,28 +1,40 @@
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Comment je vote ?{% endblock %}</title>
   {% load static %}
   {% load i18n %}
   {% load periods_tags %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}{% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}{% endblock %}">
+  <title>{% block title %}Comment je vote ?{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">{% trans "Aller au contenu principal" %}</a>
+
   <header class="site-header">
     <nav class="site-nav" aria-label="navigation">
-      <ul class="site-links">
-        <li><a href="{% url 'periods:home' %}">{% trans "Accueil" %}</a></li>
-        <li><a href="{% url 'periods:about' %}">{% trans "À propos" %}</a></li>
-        <li><a href="{% url 'periods:methodology' %}">{% trans "Méthodologie" %}</a></li>
-        <li><a href="{% url 'periods:privacy' %}">{% trans "Confidentialité" %}</a></li>
-      </ul>
+      <a class="brand" href="{% url 'periods:home' %}">Comment je vote&#8239;?</a>
+
+      <div class="nav-menu">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="{% trans 'Ouvrir le menu' %}">
+        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </label>
+        <ul class="site-links">
+          <li><a href="{% url 'periods:home' %}">{% trans "Accueil" %}</a></li>
+          <li><a href="{% url 'periods:about' %}">{% trans "À propos" %}</a></li>
+          <li><a href="{% url 'periods:methodology' %}">{% trans "Méthodologie" %}</a></li>
+          <li><a href="{% url 'periods:privacy' %}">{% trans "Confidentialité" %}</a></li>
+        </ul>
+      </div>
+
       <ul class="lang-switcher">
         {% for code, lang_name in LANGUAGES %}
           <li>
             {% if code == LANGUAGE_CODE %}
-              <span class="lang-active">{{ lang_name }}</span>
+              <span class="lang-active" aria-current="true">{{ lang_name }}</span>
             {% else %}
               <a href="{{ request.path|translate_url:code }}" hreflang="{{ code }}" lang="{{ code }}">{{ lang_name }}</a>
             {% endif %}
@@ -31,8 +43,23 @@
       </ul>
     </nav>
   </header>
-  <main>
+
+  <main id="main-content">
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="{% trans 'Pied de page' %}">
+      <ul>
+        <li><a href="{% url 'periods:home' %}">{% trans "Accueil" %}</a></li>
+        <li><a href="{% url 'periods:about' %}">{% trans "À propos" %}</a></li>
+        <li><a href="{% url 'periods:methodology' %}">{% trans "Méthodologie" %}</a></li>
+        <li><a href="{% url 'periods:privacy' %}">{% trans "Confidentialité" %}</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">
+      {% trans "Expérience éducative. Les résultats ne constituent pas un sondage représentatif ni une prévision électorale." %}
+    </p>
+  </footer>
 </body>
 </html>
