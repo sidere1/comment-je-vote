@@ -8,6 +8,14 @@ reference database is PostgreSQL.
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+# Load the project-root .env file (if present) before any setting reads the
+# environment, so DATABASE_*/DJANGO_* values from .env apply to runserver
+# and other dev commands. The file is gitignored; commit .env.example.
+_BASE_DIR_FOR_ENV = Path(__file__).resolve().parents[2]
+load_dotenv(_BASE_DIR_FOR_ENV / ".env")
+
 from .base import *  # noqa: F401,F403
 from .base import DATABASES, INSTALLED_APPS, MIDDLEWARE
 
