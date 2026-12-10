@@ -28,6 +28,7 @@ from apps.ballots.services import (
     BallotSubmissionsClosed,
     submit_ballot,
 )
+from apps.ballots.translation import translate
 from apps.ballots.validation import BallotValidationError
 from apps.participants.services import current_participant, obtain_participant
 from apps.periods.models import VotingPeriod
@@ -40,6 +41,7 @@ from apps.results.services import (
     current_two_round_qualifiers,
     run_count,
 )
+from counting.condorcet import condorcet_count
 
 
 class HomeView(TemplateView):
@@ -366,8 +368,54 @@ class PeriodResultsView(TemplateView):
             _summarise_method(period, code, run_count(period, code), name_map, _METHOD_LABELS)
             for code in enabled_method_codes(period)
         ]
-        context.update({"period": period, "results": results})
+        context.update({
+            "period": period,
+            "results": results,
+            "condorcet": _condorcet_summary(period, name_map),
+        })
         return context
+
+
+def _condorcet_summary(period, name_map):
+    """Derive a Condorcet analysis from the IRV (ranked) ballots.
+
+    This is a pure analysis over stored preference ballots — Condorcet is
+    not a ballot-collecting method, so it is computed live (no stored run).
+    """
+    translation = translate(period, "irv", StageCode.SINGLE)
+    ballots = [list(ballot) for ballot in translation.ballots]
+    result = condorcet_count(ballots, candidates=list(translation.candidates))
+    matrix = [
+        {
+            "a": name_map.get(str(p.candidate_a), str(p.candidate_a)),
+            "b": name_map.get(str(p.candidate_b), str(p.candidate_b)),
+            "a_over_b": p.a_over_b,
+            "b_over_a": p.b_over_a,
+            "usable": p.usable,
+            "pair_winner": (
+                name_map.get(str(p.winner_of_pair), str(p.winner_of_pair))
+                if p.winner_of_pair
+                else None
+            ),
+        }
+        for p in result.matrix
+    ]
+    return {
+        "has_data": result.total_ballots > 0,
+        "total_ballots": result.total_ballots,
+        "winner": (
+            name_map.get(str(result.condorcet_winner), str(result.condorcet_winner))
+            if result.condorcet_winner
+            else None
+        ),
+        "has_cycle": result.has_majority_cycle,
+        "smith_set": [
+            name_map.get(str(c), str(c)) for c in sorted(result.smith_set)
+        ],
+        "coverage": result.coverage,
+        "usable_comparisons": result.usable_comparisons,
+        "matrix": matrix,
+    }
 
 
 def _summarise_method(period, method_code, run, name_map, labels):

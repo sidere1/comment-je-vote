@@ -123,6 +123,69 @@
   {% endfor %}
 </section>
 
+<section class="result-card condorcet-card" aria-labelledby="condorcet-title">
+  <h2 id="condorcet-title">{% trans "Analyse Condorcet" %}</h2>
+  <p class="hint">
+    {% trans "Issue des classements (vote alternatif) : compare chaque paire de candidats tête-à-tête, sans supposer quoi que ce soit des candidats non classés." %}
+  </p>
+  {% if condorcet.has_data %}
+    <dl class="result-stats">
+      <div><dt>{% trans "Bulletins classés exploitables" %}</dt><dd>{{ condorcet.usable_comparisons }}</dd></div>
+      {% if condorcet.coverage is not None %}
+      <div><dt>{% trans "Couverture des comparaisons" %}</dt><dd>{{ condorcet.coverage|floatformat:1 }}&thinsp;%</dd></div>
+      {% endif %}
+    </dl>
+
+    {% if condorcet.winner %}
+      <p class="winner">
+        {% blocktrans with name=condorcet.winner %}
+          Vainqueur de Condorcet : <strong>{{ name }}</strong> (bat chaque autre candidat tête-à-tête).
+        {% endblocktrans %}
+      </p>
+    {% elif condorcet.has_cycle %}
+      <p class="winner winner-none">
+        {% trans "Pas de vainqueur de Condorcet : le classement s'organise en cycle de majorité." %}
+      </p>
+      {% if condorcet.smith_set %}
+        <p class="hint">
+          {% trans "Ensemble de Smith (groupe en tête) :" %}
+          {% for name in condorcet.smith_set %}{{ name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        </p>
+      {% endif %}
+    {% else %}
+      <p class="winner winner-none">{% trans "Aucun vainqueur de Condorcet (égalité ou données insuffisantes)." %}</p>
+    {% endif %}
+
+    {% if condorcet.matrix %}
+      <h3>{% trans "Duels tête-à-tête" %}</h3>
+      <table class="condorcet-matrix">
+        <thead>
+          <tr>
+            <th>{% trans "Paire" %}</th>
+            <th>{{ condorcet.matrix.0.a }} > {{ condorcet.matrix.0.b }}</th>
+            <th>{{ condorcet.matrix.0.b }} > {{ condorcet.matrix.0.a }}</th>
+            <th>{% trans "Vainqueur du duel" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in condorcet.matrix %}
+            <tr>
+              <td>{{ row.a }} / {{ row.b }}</td>
+              <td>{{ row.a_over_b }}</td>
+              <td>{{ row.b_over_a }}</td>
+              <td>{% if row.pair_winner %}{{ row.pair_winner }}{% else %}{% trans "égalité" %}{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% else %}
+    <p class="pending-note">
+      {% trans "Pas encore de classements disponibles pour une analyse Condorcet." %}
+    </p>
+  {% endif %}
+</section>
+
 <p class="results-footnote">
   <a href="{% url 'periods:period_detail' period.slug %}">&larr; {% trans "Retour au vote" %}</a>
 </p>
