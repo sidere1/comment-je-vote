@@ -522,6 +522,36 @@ table.detail-table th, table.detail-table td {
 .mj-distribution.bar-list { margin: var(--s2) 0 var(--s3); }
 .mj-distribution .bar-row-name { font-weight: 500; }
 
+/* --- D2.3 · two-round flow (inline SVG, option B) --------------------------- */
+.round-flow { margin: var(--s4) 0 var(--s3); }
+.round-flow-svg { width: 100%; height: auto; max-width: 40rem; display: block; }
+.flow-node { fill: var(--off-white); stroke: var(--light-grey); stroke-width: 1.5; }
+.flow-source { fill: var(--white); stroke: var(--slate); }
+.flow-qualifier { fill: #EFF8F7; stroke: var(--teal); }
+.flow-winner { fill: var(--teal); stroke: var(--teal); }
+.flow-title { font-size: 13px; font-weight: 700; fill: var(--navy); }
+.flow-count { font-size: 17px; font-weight: 700; fill: var(--navy); }
+.flow-name { font-size: 12.5px; font-weight: 600; fill: var(--slate); }
+.flow-winner-text { font-size: 13px; font-weight: 700; fill: #fff; }
+.flow-path {
+  fill: none;
+  stroke: var(--slate);
+  stroke-width: 2;
+  marker-end: url(#flow-arrow);
+}
+.flow-arrow-head { fill: var(--slate); }
+.round-flow svg text { font-family: var(--font-heading); }
+.flow-note { color: var(--muted); font-size: .9rem; margin: var(--s2) 0 0; max-width: 40rem; }
+
+/* --- D2.3 · Condorcet matrix: highlight the duel winner ---------------------- */
+td.duel-win {
+  font-weight: 700;
+  color: var(--positive-ink);
+  background: #EFF8F7;
+}
+td.duel-loss { color: var(--muted); }
+.condorcet-matrix th[scope="row"] { font-weight: 500; }
+
 @media (max-width: 640px) {
   .bar-row {
     grid-template-columns: 1fr auto auto;

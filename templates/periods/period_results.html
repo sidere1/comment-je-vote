@@ -111,6 +111,61 @@
         {% endif %}
 
         {% if result.second_candidates %}
+        <div class="round-flow">
+          <svg class="round-flow-svg" role="img" viewBox="0 0 660 280"
+               aria-label="{% trans 'Déroulement du scrutin à deux tours : premier tour, qualification, second tour et vainqueur.' %}">
+            <defs>
+              <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                      markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="flow-arrow-head"></path>
+              </marker>
+            </defs>
+
+            {# --- Premier tour (source) --- #}
+            <rect class="flow-node flow-source" x="20" y="95" width="160" height="80" rx="12"/>
+            <text class="flow-title" x="100" y="125" text-anchor="middle">{% trans "Premier tour" %}</text>
+            <text class="flow-count tabular-nums" x="100" y="155" text-anchor="middle">{{ result.first_total }}</text>
+
+            {# --- Deux qualifiés --- #}
+            {% with q1=result.second_candidates.0 q2=result.second_candidates.1 %}
+            <rect class="flow-node flow-qualifier" x="260" y="20" width="170" height="70" rx="10"/>
+            <text class="flow-name" x="345" y="48" text-anchor="middle">{{ q1.name }}</text>
+            <text class="flow-count tabular-nums" x="345" y="72" text-anchor="middle">{{ q1.count }}</text>
+
+            <rect class="flow-node flow-qualifier" x="260" y="190" width="170" height="70" rx="10"/>
+            <text class="flow-name" x="345" y="218" text-anchor="middle">{{ q2.name }}</text>
+            <text class="flow-count tabular-nums" x="345" y="242" text-anchor="middle">{{ q2.count }}</text>
+            {% endwith %}
+
+            {# --- Second tour (converge) --- #}
+            <rect class="flow-node flow-source" x="490" y="95" width="150" height="80" rx="12"/>
+            <text class="flow-title" x="565" y="125" text-anchor="middle">{% trans "Second tour" %}</text>
+            <text class="flow-count tabular-nums" x="565" y="155" text-anchor="middle">{{ result.second_total }}</text>
+
+            {# --- Vainqueur --- #}
+            {% if result.winner_name %}
+            <rect class="flow-node flow-winner" x="490" y="215" width="150" height="44" rx="22"/>
+            <text class="flow-winner-text" x="565" y="242" text-anchor="middle">{{ result.winner_name }}</text>
+            {% endif %}
+
+            {# --- Arrows --- #}
+            <path class="flow-path" d="M 180 120 L 258 55" marker-end="url(#flow-arrow)"/>
+            <path class="flow-path" d="M 180 170 L 258 225" marker-end="url(#flow-arrow)"/>
+            <path class="flow-path" d="M 430 55 L 490 120" marker-end="url(#flow-arrow)"/>
+            <path class="flow-path" d="M 430 225 L 490 170" marker-end="url(#flow-arrow)"/>
+            {% if result.winner_name %}
+            <path class="flow-path" d="M 565 175 L 565 213" marker-end="url(#flow-arrow)"/>
+            {% endif %}
+          </svg>
+          <p class="flow-note">
+            {% blocktrans with first=result.first_total second=result.second_total %}
+              {{ first }} bulletins au premier tour, {{ second }} au second tour. Les chiffres traduisent la participation, pas un report de voix d'un candidat vers un autre.
+            {% endblocktrans %}
+          </p>
+        </div>
+        {% endif %}
+
+        {% if result.second_candidates %}
           <h3>{% trans "Second tour" %}</h3>
           <p class="hint">
             {% trans "Qualifiés :" %}
@@ -328,9 +383,13 @@
         <tbody>
           {% for row in condorcet.matrix %}
             <tr>
-              <td>{{ row.a }} / {{ row.b }}</td>
-              <td>{{ row.a_over_b }}</td>
-              <td>{{ row.b_over_a }}</td>
+              <th scope="row">{{ row.a }} / {{ row.b }}</th>
+              <td class="{% if row.pair_winner and row.pair_winner == row.a %}duel-win{% elif row.pair_winner %}duel-loss{% endif %} tabular-nums">
+                {% if row.pair_winner and row.pair_winner == row.a %}<span class="sr-only">{% trans "vainqueur du duel" %} — </span>{% endif %}{{ row.a_over_b }}
+              </td>
+              <td class="{% if row.pair_winner and row.pair_winner == row.b %}duel-win{% elif row.pair_winner %}duel-loss{% endif %} tabular-nums">
+                {% if row.pair_winner and row.pair_winner == row.b %}<span class="sr-only">{% trans "vainqueur du duel" %} — </span>{% endif %}{{ row.b_over_a }}
+              </td>
               <td>{% if row.pair_winner %}{{ row.pair_winner }}{% else %}{% trans "égalité" %}{% endif %}</td>
             </tr>
           {% endfor %}
