@@ -51,4 +51,8 @@
     </form>
   </section>
 {% endif %}
+
+<p class="results-link">
+  <a class="primary-action" href="{% url 'periods:period_results' period.slug %}">{% trans "Voir les résultats" %}</a>
+</p>
 {% endblock %}

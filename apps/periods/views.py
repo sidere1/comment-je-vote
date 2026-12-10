@@ -22,6 +22,11 @@ from apps.ballots.services import (
 )
 from apps.participants.services import obtain_participant
 from apps.periods.models import VotingPeriod
+from apps.results.services import run_count
+from apps.results.publication import (
+    enabled_method_codes,
+    method_is_ready_for_publication,
+)
 
 
 class HomeView(TemplateView):
@@ -111,3 +116,60 @@ class PeriodDetailView(TemplateView):
 
     def get_success_url(self, period):
         return reverse("periods:period_detail", kwargs={"slug": period.slug}) + "?voted=1"
+
+
+_METHOD_LABELS = {
+    "plurality": _("Vote uninominal (un tour)"),
+    "approval": _("Vote par approbation"),
+    "irv": _("Vote alternatif (second choix)"),
+    "score": _("Vote par note"),
+    "majority_judgment": _("Jugement majoritaire"),
+    "two_round": _("Scrutin à deux tours"),
+}
+
+
+class PeriodResultsView(TemplateView):
+    """Count every enabled method for a period and show published results.
+
+    Results below a method's publication threshold are shown as
+    ``ready=False`` (not yet publishable). Counting always creates a fresh,
+    immutable ``CalculationRun`` (it never overwrites history).
+    """
+
+    template_name = "periods/period_results.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        period = get_object_or_404(VotingPeriod, slug=self.kwargs["slug"])
+        name_map = {str(pc.id): pc.display_name for pc in period.candidates.all()}
+        results = [
+            _summarise_method(period, code, run_count(period, code), name_map, _METHOD_LABELS)
+            for code in enabled_method_codes(period)
+        ]
+        context.update({"period": period, "results": results})
+        return context
+
+
+def _summarise_method(period, method_code, run, name_map, labels):
+    outcome = (run.result_payload or {}).get("outcome") or {}
+    winner_id = outcome.get("winner")
+    counts = outcome.get("counts") or []
+    summary_counts = [
+        {
+            "name": name_map.get(str(c["candidate"])),
+            "count": c.get("count"),
+            "percentage": c.get("percentage"),
+        }
+        for c in counts
+    ]
+    return {
+        "method_code": method_code,
+        "label": labels.get(method_code, method_code),
+        "ready": method_is_ready_for_publication(period, method_code),
+        "run": run,
+        "winner_name": name_map.get(str(winner_id)) if winner_id else None,
+        "valid_ballots": outcome.get("valid_ballots"),
+        "blank_ballots": outcome.get("blank_ballots"),
+        "total_ballots": outcome.get("total_ballots"),
+        "counts": summary_counts,
+    }

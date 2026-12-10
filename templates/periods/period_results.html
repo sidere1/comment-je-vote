@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktrans with title=period.title %}Résultats — {{ title }}{% endblocktrans %}{% endblock %}
+
+{% block content %}
+<div class="period-header">
+  <p class="breadcrumb">
+    <a href="{% url 'periods:period_detail' period.slug %}">&larr; {{ period.title }}</a>
+  </p>
+  <h1>{% trans "Résultats" %}</h1>
+  <p class="hint">{% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}</p>
+</div>
+
+{% if period.is_accepting_new_ballots %}
+  <p class="notice">
+    {% trans "Les votes sont encore ouverts : les résultats ci-dessous sont provisoires et mis à jour à chaque consultation." %}
+  </p>
+{% endif %}
+
+<section class="results-list" aria-label="{% trans 'Résultats par mode de scrutin' %}">
+  {% for result in results %}
+    <article class="result-card {% if not result.ready %}result-pending{% endif %}">
+      <h2>{{ result.label }}</h2>
+
+      {% if result.ready %}
+        {% if result.winner_name %}
+          <p class="winner">
+            {% trans "Vainqueur :" %} <strong>{{ result.winner_name }}</strong>
+          </p>
+        {% else %}
+          <p class="winner winner-none">{% trans "Pas encore de vainqueur (égalité ou aucun bulletin)." %}</p>
+        {% endif %}
+
+        <dl class="result-stats">
+          <div><dt>{% trans "Bulletins" %}</dt><dd>{{ result.total_ballots }}</dd></div>
+          <div><dt>{% trans "Valides" %}</dt><dd>{{ result.valid_ballots }}</dd></div>
+          <div><dt>{% trans "Blancs" %}</dt><dd>{{ result.blank_ballots }}</dd></div>
+        </dl>
+
+        {% if result.counts %}
+          <ol class="result-ranking" start="1">
+            {% for row in result.counts %}
+              <li class="result-row">
+                <span class="result-row-name">{{ row.name }}</span>
+                <span class="result-row-count">{{ row.count }}</span>
+                {% if row.percentage is not None %}
+                  <span class="result-row-pct">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      {% else %}
+        <p class="pending-note">
+          {% trans "Résultats pas encore publiés : pas assez de votes valides. Revenez plus tard." %}
+        </p>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p>{% trans "Aucun mode de scrutin configuré pour cette période." %}</p>
+  {% endfor %}
+</section>
+
+<p class="results-footnote">
+  <a href="{% url 'periods:period_detail' period.slug %}">&larr; {% trans "Retour au vote" %}</a>
+</p>
+{% endblock %}

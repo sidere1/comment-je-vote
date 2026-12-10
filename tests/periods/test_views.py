@@ -94,3 +94,39 @@ def test_home_lists_open_periods(client):
     response = client.get("/fr/")
     assert response.status_code == 200
     assert open_period.title in _text(response)
+
+
+@pytest.mark.django_db
+def test_results_page_links_from_period(client):
+    period = make_period_open()
+    make_candidate(period, "Alpha")
+    response = client.get(_detail_url(period))
+    assert response.status_code == 200
+    assert period.slug + "/results/" in _text(response)
+
+
+@pytest.mark.django_db
+def test_results_page_shows_plurality_winner(client):
+    from tests.ballots.conftest import make_participant
+    from apps.ballots.services import submit_ballot
+
+    period = make_period_open()
+    alpha = make_candidate(period, "Alpha")
+    participant = make_participant(period)
+    submit_ballot(period, participant, "plurality", "single", {"selected": str(alpha.id)})
+
+    response = client.get(_detail_url(period) + "results/")
+    assert response.status_code == 200
+    body = _text(response)
+    assert "Résultats" in body
+    # The winner (Alpha) is surfaced both as winner and in the ranking.
+    assert "Vainqueur" in body
+    assert alpha.display_name in body
+
+
+@pytest.mark.django_db
+def test_results_route_resolves():
+    from django.urls import reverse
+
+    url = reverse("periods:period_results", kwargs={"slug": "demo"})
+    assert url.endswith("/demo/results/")
