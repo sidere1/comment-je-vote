@@ -1,10 +1,15 @@
 from django.contrib import admin
 
+from .admin_export import (
+    export_runs_csv,
+    export_runs_json,
+)
 from .models import CalculationRun
 
 
 @admin.register(CalculationRun)
 class CalculationRunAdmin(admin.ModelAdmin):
+    actions = (export_runs_csv, export_runs_json)
     list_display = (
         "period",
         "method_code",

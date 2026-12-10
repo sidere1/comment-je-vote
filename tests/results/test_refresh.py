@@ -23,6 +23,10 @@ def _url(period):
     return f"/fr/{period.slug}/results/"
 
 
+def _body(response):
+    return response.content.decode()
+
+
 @pytest.mark.django_db
 def test_refresh_run_reuses_latest_when_unchanged():
     period = make_period()
@@ -102,3 +106,32 @@ def test_results_get_debounce_blocks_recount_within_window(client):
     cache.delete(cache_key)
     client.get(_url(period))
     assert CalculationRun.objects.filter(period=period).count() > first_count
+
+
+@pytest.mark.django_db
+def test_results_repro_panel_marks_provisional_below_threshold(client, settings):
+    period = make_period()
+    settings.RESULTS_REFRESH_SECONDS = 0  # force a recount every GET
+    make_candidate(period, "Alpha")
+
+    body = _body(client.get(_url(period)))
+    # No ballots -> below threshold -> provisional, not published.
+    assert "Résultat provisoire" in body
+    assert "Résultat publié" not in body
+
+@pytest.mark.django_db
+def test_results_repro_panel_shows_metadata_when_published(client, settings):
+    period = make_period()
+    settings.RESULTS_REFRESH_SECONDS = 0  # force a recount every GET
+    a = make_candidate(period, "Alpha")
+    submit(period, make_participant(period), "plurality", entries=[{"pc": a, "selected": True}])
+
+    client.get(_url(period))
+    plurality = CalculationRun.objects.get(period=period, method_code="plurality")
+    # One valid plurality ballot meets the default threshold -> published.
+    assert plurality.is_published is True
+
+    body = _body(client.get(_url(period)))
+    assert "Résultat publié" in body
+    assert "Version de l'algorithme" in body
+

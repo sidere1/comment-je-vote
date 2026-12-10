@@ -525,6 +525,15 @@ def _summarise_method(period, method_code, run, name_map, labels):
     base["method_code"] = method_code
     base["label"] = labels.get(method_code, method_code)
     base["ready"] = method_is_ready_for_publication(period, method_code)
+    base["published"] = bool(run.is_published)
+    base["repro"] = {
+        "algorithm_version": run.algorithm_version,
+        "configuration_hash": (run.configuration_hash or "")[:12],
+        "input_hash": (run.input_hash or "")[:12],
+        "cutoff_at": run.input_cutoff_at,
+        "run_at": run.created_at,
+        "published_at": run.published_at,
+    }
     base["run"] = run
     return base
 

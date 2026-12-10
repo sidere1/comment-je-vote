@@ -1,5 +1,9 @@
 from django.contrib import admin
 
+from apps.results.admin_export import (
+    export_ballots_csv,
+    export_ballots_json,
+)
 from .models import Ballot, BallotEntry
 
 
@@ -12,6 +16,7 @@ class BallotEntryInline(admin.TabularInline):
 
 @admin.register(Ballot)
 class BallotAdmin(admin.ModelAdmin):
+    actions = (export_ballots_csv, export_ballots_json)
     list_display = (
         "id",
         "period",

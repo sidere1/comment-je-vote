@@ -23,6 +23,25 @@
     <article class="result-card {% if not result.ready %}result-pending{% endif %}">
       <h2>{{ result.label }}</h2>
 
+      {% if result.repro %}
+      <div class="repro-panel" aria-label="{% trans 'Reproductibilité' %}">
+        {% if result.published %}
+          <p class="repro-status repro-published">{% trans "Résultat publié" %}</p>
+        {% else %}
+          <p class="repro-status repro-provisional">{% trans "Résultat provisoire" %}</p>
+        {% endif %}
+        <dl class="repro-meta">
+          <div><dt>{% trans "Version de l'algorithme" %}</dt><dd><code>{{ result.repro.algorithm_version }}</code></dd></div>
+          <div><dt>{% trans "Configuration" %}</dt><dd><code>{{ result.repro.configuration_hash }}</code></dd></div>
+          <div><dt>{% trans "Entrées" %}</dt><dd><code>{{ result.repro.input_hash }}</code></dd></div>
+          <div><dt>{% trans "Dernière mise à jour" %}</dt><dd>{{ result.repro.run_at|date:"d/m/Y H:i" }}</dd></div>
+          {% if result.published and result.repro.published_at %}
+          <div><dt>{% trans "Publié le" %}</dt><dd>{{ result.repro.published_at|date:"d/m/Y H:i" }}</dd></div>
+          {% endif %}
+        </dl>
+      </div>
+      {% endif %}
+
       {% if result.ready and result.two_round %}
         {% if result.winner_name %}
           <p class="winner">
