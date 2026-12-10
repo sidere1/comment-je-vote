@@ -509,6 +509,19 @@ table.detail-table th, table.detail-table td {
 .bar-row-value { font-weight: 600; text-align: right; }
 .bar-row-pct { color: var(--muted); text-align: right; min-width: 3.5rem; }
 
+/* D2.2 · compact bar inside the score detail table */
+.score-votes {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-width: 8rem;
+}
+.score-bar.bar-track { height: .7rem; flex: 1; }
+
+/* D2.2 · MJ grade distribution shares the bar-list component */
+.mj-distribution.bar-list { margin: var(--s2) 0 var(--s3); }
+.mj-distribution .bar-row-name { font-weight: 500; }
+
 @media (max-width: 640px) {
   .bar-row {
     grid-template-columns: 1fr auto auto;

@@ -672,6 +672,18 @@ def _summarise_two_round(run, outcome, name_map):
     }
 
 
+def _annotate_widths(rows, count_key="count", width_key="bar_width"):
+    """Set a 0–100 bar width on each row proportional to the group maximum."""
+    if not rows:
+        return rows
+    max_val = max((r.get(count_key) or 0) for r in rows)
+    for row in rows:
+        row[width_key] = (
+            round((row.get(count_key) or 0) / max_val * 100, 1) if max_val else 0
+        )
+    return rows
+
+
 def _method_detail(period, method_code, outcome, name_map):
     """Per-method detailed sections beyond the shared totals (B3)."""
     if method_code == "irv":
@@ -713,7 +725,7 @@ def _irv_detail(outcome, name_map):
             "eliminated": [
                 name_map.get(str(c), str(c)) for c in (r.get("eliminated") or [])
             ],
-            "tally": tally,
+            "tally": _annotate_widths(tally),
             "transfers": transfers,
             "is_final": r.get("round_number") == n_rounds,
         })
@@ -747,7 +759,7 @@ def _mj_detail(outcome, name_map):
             "ungraded": bool(c.get("ungraded")),
             "median_grade": c.get("median_grade_code"),
             "total": c.get("total"),
-            "distribution": distribution,
+            "distribution": _annotate_widths(distribution),
         })
     return {
         "kind": "majority_judgment",
@@ -757,19 +769,29 @@ def _mj_detail(outcome, name_map):
 
 
 def _score_detail(outcome, name_map):
+    candidates = [
+        {
+            "name": name_map.get(str(c.get("candidate")), str(c.get("candidate"))),
+            "average": c.get("average"),
+            "n_scores": c.get("n_scores"),
+            "total": c.get("total"),
+        }
+        for c in outcome.get("candidates") or []
+    ]
+    _annotate_widths(candidates, count_key="n_scores", width_key="bar_width")
+    scale_max = outcome.get("scale_max")
+    for cand in candidates:
+        avg = cand.get("average")
+        cand["avg_bar_width"] = (
+            round(avg / scale_max * 100, 1)
+            if (scale_max and avg is not None)
+            else 0
+        )
     return {
         "kind": "score",
-        "candidates": [
-            {
-                "name": name_map.get(str(c.get("candidate")), str(c.get("candidate"))),
-                "average": c.get("average"),
-                "n_scores": c.get("n_scores"),
-                "total": c.get("total"),
-            }
-            for c in outcome.get("candidates") or []
-        ],
+        "candidates": candidates,
         "scale_min": outcome.get("scale_min"),
-        "scale_max": outcome.get("scale_max"),
+        "scale_max": scale_max,
     }
 
 

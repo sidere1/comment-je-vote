@@ -185,11 +185,14 @@
                 {% trans "majorité :" %} {{ round.threshold }}
                 {% if round.exhausted %}&nbsp;·&nbsp;{% trans "épuisés :" %} {{ round.exhausted }}{% endif %}
               </p>
-              <ol class="result-ranking" start="1">
+              <ol class="bar-list">
                 {% for row in round.tally %}
-                  <li class="result-row">
-                    <span class="result-row-name">{{ row.name }}</span>
-                    <span class="result-row-count">{{ row.count }}</span>
+                  <li class="bar-row">
+                    <span class="bar-row-name">{{ row.name }}</span>
+                    <span class="bar-track" role="presentation">
+                      <span class="bar-fill" style="width: {{ row.bar_width }}%"></span>
+                    </span>
+                    <span class="bar-row-value tabular-nums">{{ row.count }}</span>
                   </li>
                 {% endfor %}
               </ol>
@@ -229,7 +232,14 @@
                 <tr>
                   <th scope="row">{{ c.name }}</th>
                   <td>{{ c.average|default:"—" }}</td>
-                  <td>{{ c.n_scores }}</td>
+                  <td>
+                    <span class="score-votes">
+                      <span class="bar-track score-bar" role="presentation">
+                        <span class="bar-fill" style="width: {{ c.bar_width }}%"></span>
+                      </span>
+                      <span class="tabular-nums">{{ c.n_scores }}</span>
+                    </span>
+                  </td>
                 </tr>
               {% endfor %}
             </tbody>
@@ -246,9 +256,15 @@
                 <strong>{{ c.median_grade }}</strong>
               </p>
             {% endif %}
-            <ul class="mj-distribution">
+            <ul class="mj-distribution bar-list">
               {% for d in c.distribution %}
-                <li>{{ d.grade }} : {{ d.count }}</li>
+                <li class="bar-row">
+                  <span class="bar-row-name">{{ d.grade }}</span>
+                  <span class="bar-track" role="presentation">
+                    <span class="bar-fill" style="width: {{ d.bar_width }}%"></span>
+                  </span>
+                  <span class="bar-row-value tabular-nums">{{ d.count }}</span>
+                </li>
               {% endfor %}
             </ul>
           {% endfor %}
