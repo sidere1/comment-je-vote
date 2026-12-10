@@ -24,6 +24,8 @@ from .plurality import plural_count
 from .score import score_count
 from .two_round import two_round_count
 
+from .__version__ import VERSION
+
 __all__ = [
     "approval_count",
     "condorcet_count",
@@ -32,4 +34,5 @@ __all__ = [
     "plural_count",
     "score_count",
     "two_round_count",
+    "VERSION",
 ]
