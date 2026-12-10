@@ -220,7 +220,45 @@ main > *:last-child { margin-bottom: 0; }
 .hero { padding: var(--s5) 0 var(--s4); }
 .hero h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin-bottom: var(--s3); }
 .subtitle { color: var(--slate); font-size: 1.05rem; margin-top: 0; }
+.lead { font-size: 1.05rem; max-width: var(--content-narrow); }
 .info-intro p { line-height: var(--line-body); max-width: var(--content-narrow); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin: var(--s4) 0 0; }
+.secondary-action {
+  color: var(--slate);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: .65rem .4rem;
+}
+
+.steps { list-style: none; padding: 0; margin: 0 0 var(--s5); counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: var(--s3) var(--s3) var(--s3) 3.2rem;
+  background: var(--white);
+  border: 1px solid var(--light-grey);
+  border-radius: var(--radius);
+  margin-bottom: var(--s3);
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: var(--s3); top: var(--s3);
+  width: 1.9rem; height: 1.9rem;
+  display: grid; place-items: center;
+  background: var(--teal); color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+}
+.steps h3 { font-size: 1rem; margin: 0 0 var(--s1); }
+.steps p { margin: 0; font-size: .95rem; color: var(--muted); }
+
+.period-list ul { list-style: none; padding: 0; line-height: 1.9; }
+.results-link-inline { color: var(--teal); font-weight: 500; }
+.home-info-links { font-size: .95rem; color: var(--muted); margin-top: var(--s5); }
+
 
 /* --- Cards / blocks -------------------------------------------------------- */
 .vote-block,

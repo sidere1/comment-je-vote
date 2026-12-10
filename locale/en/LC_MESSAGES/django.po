@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:38+0000\n"
+"POT-Creation-Date: 2026-12-10 16:42+0000\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: Comment je vote team\n"
 "Language-Team: English <LL@li.org>\n"
@@ -1152,16 +1152,17 @@ msgstr "Open menu"
 msgid "Accueil"
 msgstr "Home"
 
-#: templates/base.html:27 templates/base.html:55
+#: templates/base.html:27 templates/base.html:55 templates/home.html:76
 msgid "À propos"
 msgstr "About"
 
-#: templates/base.html:28 templates/base.html:56
+#: templates/base.html:28 templates/base.html:56 templates/home.html:77
 #: templates/info/methodology.html:4 templates/info/methodology.html:9
 msgid "Méthodologie"
 msgstr "Methodology"
 
-#: templates/base.html:29 templates/base.html:57 templates/info/privacy.html:4
+#: templates/base.html:29 templates/base.html:57 templates/home.html:78
+#: templates/info/privacy.html:4
 msgid "Confidentialité"
 msgstr "Privacy"
 
@@ -1181,15 +1182,70 @@ msgstr ""
 msgid "Et si le mode de scrutin changeait le résultat ?"
 msgstr "What if the voting system changed the outcome?"
 
-#: templates/home.html:16
-msgid "Le système électoral français repose sur le scrutin à deux tours."
-msgstr "The French electoral system uses a two-round ballot."
+#: templates/home.html:13
+#, fuzzy
+#| msgid ""
+#| "Cette expérience vous permet de voter selon plusieurs méthodes et "
+#| "d'observer comment elles peuvent produire des résultats différents. Les "
+#| "résultats ne constituent ni un sondage représentatif ni une prévision de "
+#| "l'élection de 2027."
+msgid ""
+"Cette expérience vous permet de voter selon plusieurs méthodes et d'observer "
+"comment elles peuvent produire des résultats différents."
+msgstr ""
+"This experiment lets you vote under several systems and observe how they can "
+"produce different outcomes. The results are neither a representative poll "
+"nor a forecast of the 2027 election."
 
-#: templates/home.html:19
-msgid "Il existe d'autres manières d'exprimer ses préférences."
-msgstr "There are other ways to express your preferences."
+#: templates/home.html:20
+#, fuzzy
+msgid "Participer à l'expérience"
+msgstr "Take part in the experiment"
 
-#: templates/home.html:22
+#: templates/home.html:23 templates/periods/period_detail.html:251
+msgid "Voir les résultats"
+msgstr "See the results"
+
+#: templates/home.html:31
+#, fuzzy
+msgid "Comment se déroule l'expérience ?"
+msgstr "How does the experiment work?"
+
+#: templates/home.html:34
+#, fuzzy
+msgid "Votez au scrutin à deux tours"
+msgstr "Vote in the two-round ballot"
+
+#: templates/home.html:35
+msgid "Le parcours commence par l'élection à deux tours, comme en France."
+msgstr "The journey starts with the two-round ballot, as in France."
+
+#: templates/home.html:38
+msgid "Exprimez aussi vos préférences autrement"
+msgstr "Express your preferences in other ways too"
+
+#: templates/home.html:39
+msgid "Selon plusieurs modes de scrutin, dans l'ordre de votre choix."
+msgstr "Using several voting systems, in the order of your choice."
+
+#: templates/home.html:42
+#, fuzzy
+msgid "Encouragez d'autres personnes à participer"
+msgstr "Encourage others to take part"
+
+#: templates/home.html:43
+msgid "Plus l'échantillon est diversifié, plus la démonstration est utile."
+msgstr "The more diverse the sample, the more useful the demonstration."
+
+#: templates/home.html:47
+msgid ""
+"Le système électoral français repose sur le scrutin à deux tours. Il existe "
+"d'autres manières d'exprimer ses préférences."
+msgstr ""
+"The French electoral system relies on a two-round ballot. There are other "
+"ways to express one's preferences."
+
+#: templates/home.html:50
 msgid ""
 "Le mode de scrutin n'est pas une simple règle technique : il détermine "
 "comment les préférences individuelles sont transformées en un résultat "
@@ -1198,28 +1254,43 @@ msgstr ""
 "The voting system is not a mere technical rule: it determines how individual "
 "preferences become a collective outcome. It is not neutral, nor free of bias."
 
-#: templates/home.html:25
+#: templates/home.html:53
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "      Les résultats ne constituent ni un sondage représentatif ni une\n"
+#| "      prévision de l'élection de 2027.\n"
+#| "    "
 msgid ""
-"Cette expérience vous permet de voter selon plusieurs méthodes et d'observer "
-"comment elles peuvent produire des résultats différents. Les résultats ne "
-"constituent ni un sondage représentatif ni une prévision de l'élection de "
-"2027."
+"Les résultats ne constituent ni un sondage représentatif ni une prévision de "
+"l'élection de 2027."
 msgstr ""
-"This experiment lets you vote under several systems and observe how they can "
-"produce different outcomes. The results are neither a representative poll "
-"nor a forecast of the 2027 election."
+"\n"
+"      The results are neither a representative poll nor a forecast of the\n"
+"      2027 election.\n"
+"    "
 
-#: templates/home.html:29
+#: templates/home.html:57
 msgid "Périodes de vote ouvertes"
 msgstr "Open voting periods"
 
-#: templates/home.html:30
+#: templates/home.html:58
 msgid "Périodes de vote"
 msgstr "Voting periods"
 
-#: templates/home.html:40
+#: templates/home.html:65
+#, fuzzy
+msgid "résultats"
+msgstr "results"
+
+#: templates/home.html:70
 msgid "Aucune période de vote ouverte pour le moment."
 msgstr "No voting period is currently open."
+
+#: templates/home.html:75
+#, fuzzy
+msgid "Pour en savoir plus :"
+msgstr "To find out more:"
 
 #: templates/info/about.html:4 templates/info/about.html:9
 msgid "À propos de l'expérience"
@@ -1764,10 +1835,10 @@ msgstr ""
 
 #: templates/periods/period_detail.html:137
 msgid "Le second tour attend le départage d'une égalité pour la qualification."
-msgstr "The second round awaits resolution of a tie for qualification."
+msgstr "The second round awaits the resolution of a tie for qualification."
 
 #: templates/periods/period_detail.html:140
-#: templates/periods/period_results.html:108
+#: templates/periods/period_results.html:109
 msgid "Second tour"
 msgstr "Second round"
 
@@ -1823,8 +1894,7 @@ msgstr "Give a grade to each candidate."
 #: templates/periods/period_detail.html:196
 msgid ""
 "Vous avez déjà voté avec cette méthode. Vous pouvez en choisir une autre."
-msgstr ""
-"You have already voted using this method. You can choose another one."
+msgstr "You have already voted using this method. You can choose another one."
 
 #: templates/periods/period_detail.html:222
 msgid "Voter"
@@ -1850,10 +1920,6 @@ msgstr ""
 #: templates/periods/period_detail.html:246
 msgid "M'avertir par e-mail"
 msgstr "Notify me by email"
-
-#: templates/periods/period_detail.html:251
-msgid "Voir les résultats"
-msgstr "See the results"
 
 #: templates/periods/period_results.html:4
 #, python-format
@@ -1884,64 +1950,69 @@ msgstr ""
 "The same election is counted with different rules: the \"winner\" depends on "
 "the method."
 
-#: templates/periods/period_results.html:30
-#: templates/periods/period_results.html:209
+#: templates/periods/period_results.html:28
+#, fuzzy
+msgid "Classement des candidats par mode de scrutin"
+msgstr "Candidate rankings by voting system"
+
+#: templates/periods/period_results.html:31
+#: templates/periods/period_results.html:211
 #, fuzzy
 #| msgid "candidate"
 msgid "Candidat"
 msgstr "candidate"
 
-#: templates/periods/period_results.html:42
+#: templates/periods/period_results.html:43
 msgid "gagnant"
 msgstr "winner"
 
-#: templates/periods/period_results.html:52
+#: templates/periods/period_results.html:53
 msgid "Résultats par mode de scrutin"
 msgstr "Results by voting system"
 
-#: templates/periods/period_results.html:58
+#: templates/periods/period_results.html:59
 #, fuzzy
 #| msgid "Données et reproductibilité"
 msgid "Reproductibilité"
 msgstr "Data and reproducibility"
 
-#: templates/periods/period_results.html:60
+#: templates/periods/period_results.html:61
 msgid "Résultat publié"
 msgstr "Published result"
 
-#: templates/periods/period_results.html:62
+#: templates/periods/period_results.html:63
 msgid "Résultat provisoire"
 msgstr "Provisional result"
 
-#: templates/periods/period_results.html:65
+#: templates/periods/period_results.html:66
 msgid "Version de l'algorithme"
 msgstr "Algorithm version"
 
-#: templates/periods/period_results.html:66
+#: templates/periods/period_results.html:67
 #, fuzzy
 #| msgid "configuration"
 msgid "Configuration"
 msgstr "configuration"
 
-#: templates/periods/period_results.html:67
+#: templates/periods/period_results.html:68
 msgid "Entrées"
 msgstr "Input"
 
-#: templates/periods/period_results.html:68
+#: templates/periods/period_results.html:69
 msgid "Dernière mise à jour"
 msgstr "Last updated"
 
-#: templates/periods/period_results.html:70
+#: templates/periods/period_results.html:71
 msgid "Publié le"
 msgstr "Published on"
 
-#: templates/periods/period_results.html:79
-#: templates/periods/period_results.html:140
-#: templates/periods/period_results.html:195
+#: templates/periods/period_results.html:80
+#: templates/periods/period_results.html:141
+#: templates/periods/period_results.html:196
 msgid "Vainqueur :"
 msgstr "Winner:"
 
-#: templates/periods/period_results.html:85
+#: templates/periods/period_results.html:86
 #, python-format
 msgid ""
 "\n"
@@ -1952,82 +2023,82 @@ msgstr ""
 "              %(name)s is elected in the first round (absolute majority).\n"
 "            "
 
-#: templates/periods/period_results.html:91
+#: templates/periods/period_results.html:92
 msgid "Premier tour"
 msgstr "First round"
 
-#: templates/periods/period_results.html:93
+#: templates/periods/period_results.html:94
 msgid "Qualification bloquée : égalité non départagée."
 msgstr "Qualification blocked: unresolved tie."
 
-#: templates/periods/period_results.html:110
+#: templates/periods/period_results.html:111
 msgid "Qualifiés :"
 msgstr "Qualifiers:"
 
-#: templates/periods/period_results.html:114
+#: templates/periods/period_results.html:115
 msgid "Égalité au second tour : aucun vainqueur."
 msgstr "Tie in the second round: no winner."
 
-#: templates/periods/period_results.html:131
+#: templates/periods/period_results.html:132
 msgid "Participation 1er tour"
 msgstr "First-round participation"
 
-#: templates/periods/period_results.html:132
+#: templates/periods/period_results.html:133
 msgid "Participation 2e tour"
 msgstr "Second-round participation"
 
-#: templates/periods/period_results.html:133
+#: templates/periods/period_results.html:134
 msgid "Écart de participation"
 msgstr "Participation change"
 
-#: templates/periods/period_results.html:143
+#: templates/periods/period_results.html:144
 msgid "Pas encore de vainqueur (égalité ou aucun bulletin)."
 msgstr "No winner yet (tie or no ballots)."
 
-#: templates/periods/period_results.html:147
+#: templates/periods/period_results.html:148
 msgid "Bulletins"
 msgstr "Ballots"
 
-#: templates/periods/period_results.html:148
+#: templates/periods/period_results.html:149
 msgid "Valides"
 msgstr "Valid"
 
-#: templates/periods/period_results.html:149
+#: templates/periods/period_results.html:150
 msgid "Blancs"
 msgstr "Blank"
 
-#: templates/periods/period_results.html:167
+#: templates/periods/period_results.html:168
 msgid "Décompte par tour (vote alternatif)"
 msgstr "Tally by round (instant-runoff)"
 
-#: templates/periods/period_results.html:170
+#: templates/periods/period_results.html:171
 #, python-format
 msgid "Tour %(n)s"
 msgstr "Round %(n)s"
 
-#: templates/periods/period_results.html:172
+#: templates/periods/period_results.html:173
 msgid "Votes actifs :"
 msgstr "Active votes:"
 
-#: templates/periods/period_results.html:173
+#: templates/periods/period_results.html:174
 msgid "majorité :"
 msgstr "majority:"
 
-#: templates/periods/period_results.html:174
+#: templates/periods/period_results.html:175
 #, fuzzy
 #| msgid "Qualifiés :"
 msgid "épuisés :"
 msgstr "Qualifiers:"
 
-#: templates/periods/period_results.html:185
+#: templates/periods/period_results.html:186
 msgid "Éliminé·e·s :"
 msgstr "Eliminated:"
 
-#: templates/periods/period_results.html:200
+#: templates/periods/period_results.html:201
 msgid "Détail des scores"
 msgstr "Score detail"
 
-#: templates/periods/period_results.html:202
+#: templates/periods/period_results.html:203
 #, python-format
 msgid ""
 "\n"
@@ -2040,41 +2111,45 @@ msgstr ""
 "are shown.\n"
 "            "
 
-#: templates/periods/period_results.html:210
+#: templates/periods/period_results.html:208
+msgid "Scores moyens par candidat"
+msgstr "Average scores per candidate"
+
+#: templates/periods/period_results.html:212
 msgid "Moyenne"
 msgstr "Average"
 
-#: templates/periods/period_results.html:211
+#: templates/periods/period_results.html:213
 msgid "Votes"
 msgstr "Votes"
 
-#: templates/periods/period_results.html:225
+#: templates/periods/period_results.html:227
 msgid "Distribution des mentions"
 msgstr "Grade distribution"
 
-#: templates/periods/period_results.html:229
+#: templates/periods/period_results.html:231
 msgid "Non noté·e (aucune mention)."
 msgstr "Not graded (no grade given)."
 
-#: templates/periods/period_results.html:232
+#: templates/periods/period_results.html:234
 msgid "Mention majoritaire :"
 msgstr "Majority grade:"
 
-#: templates/periods/period_results.html:245
+#: templates/periods/period_results.html:247
 msgid ""
 "Résultats pas encore publiés : pas assez de votes valides. Revenez plus tard."
 msgstr ""
 "Results not yet published: not enough valid votes. Please come back later."
 
-#: templates/periods/period_results.html:250
+#: templates/periods/period_results.html:252
 msgid "Aucun mode de scrutin configuré pour cette période."
 msgstr "No voting system is configured for this period."
 
-#: templates/periods/period_results.html:255
+#: templates/periods/period_results.html:257
 msgid "Analyse Condorcet"
 msgstr "Condorcet analysis"
 
-#: templates/periods/period_results.html:257
+#: templates/periods/period_results.html:259
 msgid ""
 "Issue des classements (vote alternatif) : compare chaque paire de candidats "
 "tête-à-tête, sans supposer quoi que ce soit des candidats non classés."
@@ -2082,15 +2157,15 @@ msgstr ""
 "Derived from the rankings (instant-runoff): compares every pair of "
 "candidates head-to-head, without assuming anything about unranked candidates."
 
-#: templates/periods/period_results.html:261
+#: templates/periods/period_results.html:263
 msgid "Bulletins classés exploitables"
 msgstr "Usable ranked ballots"
 
-#: templates/periods/period_results.html:263
+#: templates/periods/period_results.html:265
 msgid "Couverture des comparaisons"
 msgstr "Comparison coverage"
 
-#: templates/periods/period_results.html:269
+#: templates/periods/period_results.html:271
 #, python-format
 msgid ""
 "\n"
@@ -2103,40 +2178,48 @@ msgstr ""
 "candidate head-to-head).\n"
 "        "
 
-#: templates/periods/period_results.html:275
+#: templates/periods/period_results.html:277
 msgid ""
 "Pas de vainqueur de Condorcet : le classement s'organise en cycle de "
 "majorité."
 msgstr "No Condorcet winner: the preferences form a majority cycle."
 
-#: templates/periods/period_results.html:279
+#: templates/periods/period_results.html:281
 msgid "Ensemble de Smith (groupe en tête) :"
 msgstr "Smith set (leading group):"
 
-#: templates/periods/period_results.html:284
+#: templates/periods/period_results.html:286
 msgid "Aucun vainqueur de Condorcet (égalité ou données insuffisantes)."
 msgstr "No Condorcet winner (tie or insufficient data)."
 
-#: templates/periods/period_results.html:288
+#: templates/periods/period_results.html:290
 msgid "Duels tête-à-tête"
 msgstr "Head-to-head duels"
 
 #: templates/periods/period_results.html:292
+#, fuzzy
+msgid "Résultats des duels tête-à-tête"
+msgstr "Head-to-head duel results"
+
+#: templates/periods/period_results.html:295
 msgid "Paire"
 msgstr "Pair"
 
-#: templates/periods/period_results.html:295
+#: templates/periods/period_results.html:298
 msgid "Vainqueur du duel"
 msgstr "Duel winner"
 
-#: templates/periods/period_results.html:304
+#: templates/periods/period_results.html:307
 msgid "égalité"
 msgstr "tie"
 
-#: templates/periods/period_results.html:312
+#: templates/periods/period_results.html:315
 msgid "Pas encore de classements disponibles pour une analyse Condorcet."
 msgstr "No rankings available yet for a Condorcet analysis."
 
-#: templates/periods/period_results.html:318
+#: templates/periods/period_results.html:321
 msgid "Retour au vote"
 msgstr "Back to voting"
+
+#~ msgid "Il existe d'autres manières d'exprimer ses préférences."
+#~ msgstr "There are other ways to express your preferences."

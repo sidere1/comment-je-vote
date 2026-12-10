@@ -25,6 +25,7 @@
     {% trans "Le même scrutin compte avec des règles différentes : le « vainqueur » dépend de la méthode." %}
   </p>
   <table class="cross-method-table">
+    <caption class="sr-only">{% trans "Classement des candidats par mode de scrutin" %}</caption>
     <thead>
       <tr>
         <th scope="col">{% trans "Candidat" %}</th>
@@ -204,6 +205,7 @@
             {% endblocktrans %}
           </p>
           <table class="detail-table">
+            <caption class="sr-only">{% trans "Scores moyens par candidat" %}</caption>
             <thead>
               <tr>
                 <th scope="col">{% trans "Candidat" %}</th>
@@ -287,6 +289,7 @@
     {% if condorcet.matrix %}
       <h3>{% trans "Duels tête-à-tête" %}</h3>
       <table class="condorcet-matrix">
+        <caption class="sr-only">{% trans "Résultats des duels tête-à-tête" %}</caption>
         <thead>
           <tr>
             <th>{% trans "Paire" %}</th>

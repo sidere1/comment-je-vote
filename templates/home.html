@@ -9,20 +9,48 @@
   <p class="subtitle">
     {% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}
   </p>
+  <p class="lead">
+    {% trans "Cette expérience vous permet de voter selon plusieurs méthodes et d'observer comment elles peuvent produire des résultats différents." %}
+  </p>
+
+  {% if periods %}
+    {% with first_period=periods.0 %}
+      <p class="hero-actions">
+        <a class="primary-action" href="{% url 'periods:period_detail' first_period.slug %}">
+          {% trans "Participer à l'expérience" %}
+        </a>
+        <a class="secondary-action" href="{% url 'periods:period_results' first_period.slug %}">
+          {% trans "Voir les résultats" %}
+        </a>
+      </p>
+    {% endwith %}
+  {% endif %}
 </div>
 
 <section class="info-intro">
+  <h2>{% trans "Comment se déroule l'expérience ?" %}</h2>
+  <ol class="steps">
+    <li>
+      <h3>{% trans "Votez au scrutin à deux tours" %}</h3>
+      <p>{% trans "Le parcours commence par l'élection à deux tours, comme en France." %}</p>
+    </li>
+    <li>
+      <h3>{% trans "Exprimez aussi vos préférences autrement" %}</h3>
+      <p>{% trans "Selon plusieurs modes de scrutin, dans l'ordre de votre choix." %}</p>
+    </li>
+    <li>
+      <h3>{% trans "Encouragez d'autres personnes à participer" %}</h3>
+      <p>{% trans "Plus l'échantillon est diversifié, plus la démonstration est utile." %}</p>
+    </li>
+  </ol>
   <p>
-    {% trans "Le système électoral français repose sur le scrutin à deux tours." %}
-  </p>
-  <p>
-    {% trans "Il existe d'autres manières d'exprimer ses préférences." %}
+    {% trans "Le système électoral français repose sur le scrutin à deux tours. Il existe d'autres manières d'exprimer ses préférences." %}
   </p>
   <p>
     {% trans "Le mode de scrutin n'est pas une simple règle technique : il détermine comment les préférences individuelles sont transformées en un résultat collectif. Il n'est pas neutre ni exempt de biais." %}
   </p>
   <p>
-    {% trans "Cette expérience vous permet de voter selon plusieurs méthodes et d'observer comment elles peuvent produire des résultats différents. Les résultats ne constituent ni un sondage représentatif ni une prévision de l'élection de 2027." %}
+    {% trans "Les résultats ne constituent ni un sondage représentatif ni une prévision de l'élection de 2027." %}
   </p>
 </section>
 
@@ -33,6 +61,8 @@
       {% for period in periods %}
         <li>
           <a href="{% url 'periods:period_detail' period.slug %}">{{ period.title }}</a>
+          &middot;
+          <a class="results-link-inline" href="{% url 'periods:period_results' period.slug %}">{% trans "résultats" %}</a>
         </li>
       {% endfor %}
     </ul>
@@ -40,4 +70,11 @@
     <p>{% trans "Aucune période de vote ouverte pour le moment." %}</p>
   {% endif %}
 </section>
+
+<p class="home-info-links">
+  {% trans "Pour en savoir plus :" %}
+  <a href="{% url 'periods:about' %}">{% trans "À propos" %}</a>,
+  <a href="{% url 'periods:methodology' %}">{% trans "Méthodologie" %}</a>,
+  <a href="{% url 'periods:privacy' %}">{% trans "Confidentialité" %}</a>.
+</p>
 {% endblock %}
