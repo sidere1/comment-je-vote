@@ -8,6 +8,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{% block meta_description %}{% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}{% endblock %}">
   <title>{% block title %}Comment je vote ?{% endblock %}</title>
+
+  {% block extra_head %}{% endblock %}
+
+  {% block head_meta %}
+  {% with canonical_url=request.build_absolute_uri %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% for code, lang_name in LANGUAGES %}
+    <link rel="alternate" hreflang="{{ code }}" href="{% if request.path %}{{ request.path|translate_url:code }}{% endif %}">
+  {% endfor %}
+
+  <meta property="og:site_name" content="{% trans 'Comment je vote ?' %}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="{% block og_title %}{% trans 'Comment je vote ?' %}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}{% endblock %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{% block twitter_title %}{% trans 'Comment je vote ?' %}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}{% endblock %}">
+  {% endwith %}
+  {% endblock head_meta %}
+
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 <body>

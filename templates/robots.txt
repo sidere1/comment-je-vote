@@ -1,0 +1,9 @@
+User-agent: *
+
+# Allow search engines on the public experiment; no private section exists.
+Allow: /
+
+# Never index the admin console.
+Disallow: /admin/
+
+Sitemap: {{ site_url }}/sitemap.xml

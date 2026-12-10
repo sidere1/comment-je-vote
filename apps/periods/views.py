@@ -10,11 +10,12 @@ qualifiers), followed by the enabled single-stage methods.
 from django.conf import settings
 from django.contrib import messages
 from django.core.cache import cache
-from django.http import HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
+from django.template import loader
 
 from apps.ballots.abuse import (
     COUNTER_HONEYPOT,
@@ -111,6 +112,41 @@ class AboutView(TemplateView):
 
     template_name = "info/about.html"
 
+
+
+def robots_txt(request):
+    """Serve robots.txt (public crawling rules; admin disallowed)."""
+    site_url = request.build_absolute_uri("/").rstrip("/")
+    template = loader.get_template("robots.txt")
+    body = template.render({"site_url": site_url}, request)
+    return HttpResponse(body, content_type="text/plain")
+
+
+class SitemapView(TemplateView):
+    """Serve a minimal sitemap.xml naming the key navigable pages."""
+
+    template_name = "sitemap.xml"
+    content_type = "application/xml"
+
+    def get_context_data(self, **kwargs):
+        from apps.periods.models import VotingPeriod
+
+        context = super().get_context_data(**kwargs)
+        base = self.request.build_absolute_uri("/").rstrip("/")
+        names = [
+            "periods:home",
+            "periods:about",
+            "periods:methodology",
+            "periods:privacy",
+        ]
+        urls = [base + reverse(name) for name in names]
+        urls += [
+            base
+            + reverse("periods:period_detail", kwargs={"slug": p.slug})
+            for p in VotingPeriod.objects.all()
+        ]
+        context["loc_urls"] = urls
+        return context
 
 class MethodologyView(TemplateView):
     """Méthodologie : the detailed educational/methodological reference (A4)."""
