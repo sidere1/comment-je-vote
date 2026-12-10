@@ -50,6 +50,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "config.middleware.SecurityHeadersMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -114,6 +115,9 @@ SESSION_COOKIE_AGE = 30 * 24 * 60 * 60
 X_FRAME_OPTIONS = "DENY"
 SECURE_REFERRER_POLICY = "same-origin"
 SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# Admin URL prefix (used by the CSP middleware to pick a compatible policy).
+ADMIN_URL_PREFIX = "/admin/"
 
 
 # --- i18n ----------------------------------------------------------------
