@@ -475,6 +475,52 @@ table.detail-table th, table.detail-table td {
 .result-row-count, .result-row-pct { margin-left: var(--s2); }
 .result-row-pct { color: var(--slate); }
 
+/* --- D2.1 · accessible horizontal bars (option B) --------------------------- */
+/* List of one bar per row; values stay visible as real text alongside the bar
+   so the encoding is never colour/width alone. */
+.bar-list {
+  list-style: none;
+  margin: var(--s3) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr auto auto;
+  gap: var(--s3);
+  align-items: center;
+}
+.bar-row-name { font-weight: 500; }
+.bar-track {
+  display: block;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--light-grey);
+  overflow: hidden;
+}
+.bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px 0 0 999px;
+  background: var(--teal);
+}
+.bar-row-value { font-weight: 600; text-align: right; }
+.bar-row-pct { color: var(--muted); text-align: right; min-width: 3.5rem; }
+
+@media (max-width: 640px) {
+  .bar-row {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "name value pct" "track track track";
+    gap: var(--s1) var(--s2);
+  }
+  .bar-row-name { grid-area: name; }
+  .bar-row-value { grid-area: value; }
+  .bar-row-pct { grid-area: pct; }
+  .bar-track { grid-area: track; }
+}
+
 .result-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--s3); margin: 0 0 var(--s4); }
 .result-stats > div { background: var(--off-white); border: 1px solid var(--light-grey); border-radius: var(--radius-sm); padding: var(--s3); }
 .result-stats dt { font-size: .8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }

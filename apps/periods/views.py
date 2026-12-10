@@ -600,6 +600,7 @@ def _names(name_map, candidate_ids):
 def _summarise_single(period, method_code, outcome, name_map):
     winner_id = outcome.get("winner")
     counts = outcome.get("counts") or []
+    max_count = max((c.get("count") or 0) for c in counts) if counts else 0
     base = {
         "two_round": False,
         "winner_name": name_map.get(str(winner_id)) if winner_id else None,
@@ -611,12 +612,35 @@ def _summarise_single(period, method_code, outcome, name_map):
                 "name": name_map.get(str(c["candidate"])),
                 "count": c.get("count"),
                 "percentage": c.get("percentage"),
+                "bar_width": (
+                    round((c.get("count") or 0) / max_count * 100, 1)
+                    if max_count
+                    else 0
+                ),
             }
             for c in counts
         ],
     }
     base["detail"] = _method_detail(period, method_code, outcome, name_map)
     return base
+
+
+def _bar_rows(raw_rows, name_map):
+    """Annotate count rows with a width proportional to the group maximum."""
+    rows = [
+        {
+            "name": name_map.get(str(c["candidate"])),
+            "count": c.get("count"),
+            "percentage": c.get("percentage"),
+        }
+        for c in raw_rows
+    ]
+    max_count = max((r["count"] or 0) for r in rows) if rows else 0
+    for row in rows:
+        row["bar_width"] = (
+            round((row["count"] or 0) / max_count * 100, 1) if max_count else 0
+        )
+    return rows
 
 
 def _summarise_two_round(run, outcome, name_map):
@@ -643,26 +667,8 @@ def _summarise_two_round(run, outcome, name_map):
         "participation_change": outcome.get("participation_change"),
         "first_total": outcome.get("first_total"),
         "second_total": outcome.get("second_total"),
-        "first_candidates": [
-            {
-                "name": name_map.get(str(c["candidate"])),
-                "count": c.get("count"),
-                "percentage": c.get("percentage"),
-            }
-            for c in first
-        ],
-        "second_candidates": (
-            [
-                {
-                    "name": name_map.get(str(c["candidate"])),
-                    "count": c.get("count"),
-                    "percentage": c.get("percentage"),
-                }
-                for c in second
-            ]
-            if second
-            else None
-        ),
+        "first_candidates": _bar_rows(first, name_map),
+        "second_candidates": _bar_rows(second, name_map) if second else None,
     }
 
 

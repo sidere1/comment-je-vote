@@ -93,17 +93,22 @@
         {% if result.qualification_blocked %}
           <p class="pending-note">{% trans "Qualification bloquée : égalité non départagée." %}</p>
         {% endif %}
-        <ol class="result-ranking" start="1">
-          {% for row in result.first_candidates %}
-            <li class="result-row">
-              <span class="result-row-name">{{ row.name }}</span>
-              <span class="result-row-count">{{ row.count }}</span>
-              {% if row.percentage is not None %}
-                <span class="result-row-pct">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
+        {% if result.first_candidates %}
+          <ol class="bar-list">
+            {% for row in result.first_candidates %}
+              <li class="bar-row">
+                <span class="bar-row-name">{{ row.name }}</span>
+                <span class="bar-track" role="presentation">
+                  <span class="bar-fill" style="width: {{ row.bar_width }}%"></span>
+                </span>
+                <span class="bar-row-value tabular-nums">{{ row.count }}</span>
+                {% if row.percentage is not None %}
+                  <span class="bar-row-pct tabular-nums">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
 
         {% if result.second_candidates %}
           <h3>{% trans "Second tour" %}</h3>
@@ -114,13 +119,16 @@
           {% if result.second_round_tie %}
             <p class="pending-note">{% trans "Égalité au second tour : aucun vainqueur." %}</p>
           {% endif %}
-          <ol class="result-ranking" start="1">
+          <ol class="bar-list">
             {% for row in result.second_candidates %}
-              <li class="result-row">
-                <span class="result-row-name">{{ row.name }}</span>
-                <span class="result-row-count">{{ row.count }}</span>
+              <li class="bar-row">
+                <span class="bar-row-name">{{ row.name }}</span>
+                <span class="bar-track" role="presentation">
+                  <span class="bar-fill" style="width: {{ row.bar_width }}%"></span>
+                </span>
+                <span class="bar-row-value tabular-nums">{{ row.count }}</span>
                 {% if row.percentage is not None %}
-                  <span class="result-row-pct">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
+                  <span class="bar-row-pct tabular-nums">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
                 {% endif %}
               </li>
             {% endfor %}
@@ -151,13 +159,16 @@
         </dl>
 
         {% if result.counts %}
-          <ol class="result-ranking" start="1">
+          <ol class="bar-list">
             {% for row in result.counts %}
-              <li class="result-row">
-                <span class="result-row-name">{{ row.name }}</span>
-                <span class="result-row-count">{{ row.count }}</span>
+              <li class="bar-row">
+                <span class="bar-row-name">{{ row.name }}</span>
+                <span class="bar-track" role="presentation">
+                  <span class="bar-fill" style="width: {{ row.bar_width }}%"></span>
+                </span>
+                <span class="bar-row-value tabular-nums">{{ row.count }}</span>
                 {% if row.percentage is not None %}
-                  <span class="result-row-pct">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
+                  <span class="bar-row-pct tabular-nums">{{ row.percentage|floatformat:1 }}&thinsp;%</span>
                 {% endif %}
               </li>
             {% endfor %}
