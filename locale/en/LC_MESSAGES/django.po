@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:48+0000\n"
+"POT-Creation-Date: 2026-12-10 15:24+0000\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: Comment je vote team\n"
 "Language-Team: English <LL@li.org>\n"
@@ -78,9 +78,8 @@ msgstr "Your choice"
 msgid "Sélectionnez un candidat ou le vote blanc."
 msgstr "Select a candidate or cast a blank vote."
 
-#: apps/ballots/forms.py:50 apps/ballots/forms.py:115
-#: apps/ballots/forms.py:157 apps/ballots/forms.py:170
-#: apps/ballots/forms.py:212
+#: apps/ballots/forms.py:50 apps/ballots/forms.py:115 apps/ballots/forms.py:157
+#: apps/ballots/forms.py:170 apps/ballots/forms.py:212
 msgid "Vote blanc"
 msgstr "Blank vote"
 
@@ -457,6 +456,53 @@ msgstr "session expires at"
 msgid "participants"
 msgstr "participants"
 
+#: apps/periods/admin.py:66
+msgid "Passer en programme"
+msgstr "Set to scheduled"
+
+#: apps/periods/admin.py:71
+#, python-format
+msgid "%(count)d période(s) passée(s) en « programmée »."
+msgstr ""
+
+#: apps/periods/admin.py:75
+msgid "Ouvrir le vote"
+msgstr "Open voting"
+
+#: apps/periods/admin.py:80
+#, python-format
+msgid "%(count)d période(s) ouverte(s) au vote."
+msgstr ""
+
+#: apps/periods/admin.py:83
+msgid "Fermer les votes"
+msgstr "Close voting"
+
+#: apps/periods/admin.py:88
+#, python-format
+msgid "%(count)d période(s) fermée(s) au vote."
+msgstr ""
+
+#: apps/periods/admin.py:91
+#, fuzzy
+#| msgid "Archived"
+msgid "Archiver"
+msgstr "Archive"
+
+#: apps/periods/admin.py:96
+#, python-format
+msgid "%(count)d période(s) archivée(s)."
+msgstr ""
+
+#: apps/periods/admin.py:99
+msgid "Relancer le décompte maintenant"
+msgstr "Run recount now"
+
+#: apps/periods/admin.py:107
+#, python-format
+msgid "Relance du décompte pour %(count)d période(s)."
+msgstr "Recount run for %(count)d period(s)."
+
 #: apps/periods/methods_content.py:28
 msgid "Principe"
 msgstr "Principle"
@@ -486,19 +532,12 @@ msgid "Le participant choisit un seul candidat."
 msgstr "Each participant chooses a single candidate."
 
 #: apps/periods/methods_content.py:50
-msgid ""
-"Chaque participant sélectionne le candidat de son choix. Un vote blanc "
-"explicite est possible."
-msgstr ""
-"Each participant selects the candidate of their choice. An explicit blank "
-"vote is possible."
+msgid "Chaque participant sélectionne le candidat de son choix. Un vote blanc explicite est possible."
+msgstr "Each participant selects the candidate of their choice. An explicit blank vote is possible."
 
 #: apps/periods/methods_content.py:54
-msgid ""
-"Le candidat qui obtient le plus de voix gagne, même s'il n'atteint pas 50 % "
-"des suffrages."
-msgstr ""
-"The candidate with the most votes wins, even without an absolute majority."
+msgid "Le candidat qui obtient le plus de voix gagne, même s'il n'atteint pas 50 % des suffrages."
+msgstr "The candidate with the most votes wins, even without an absolute majority."
 
 #: apps/periods/methods_content.py:58
 msgid "Simple et rapide à exprimer."
@@ -509,12 +548,8 @@ msgid "Facile à comprendre et à dépouiller."
 msgstr "Easy to understand and to count."
 
 #: apps/periods/methods_content.py:62
-msgid ""
-"Encourage le vote stratégique : exprimer autre chose que sa préférence "
-"sincère lorsque le candidat préféré est jugé inéligible."
-msgstr ""
-"Encourages strategic voting: expressing something other than your true "
-"preference when your favourite is seen as unelectable."
+msgid "Encourage le vote stratégique : exprimer autre chose que sa préférence sincère lorsque le candidat préféré est jugé inéligible."
+msgstr "Encourages strategic voting: expressing something other than your true preference when your favourite is seen as unelectable."
 
 #: apps/periods/methods_content.py:65
 msgid "Le vainqueur peut ne recueillir qu'une minorité des voix."
@@ -529,24 +564,15 @@ msgid "Le participant peut approuver plusieurs candidats."
 msgstr "Each participant may approve several candidates."
 
 #: apps/periods/methods_content.py:74
-msgid ""
-"Le participant approuve tous les candidats qu'il juge acceptables. Il peut "
-"n'en approuver aucun (bulletin blanc explicite)."
-msgstr ""
-"Each participant approves every candidate they find acceptable. They may "
-"approve none (an explicit blank ballot)."
+msgid "Le participant approuve tous les candidats qu'il juge acceptables. Il peut n'en approuver aucun (bulletin blanc explicite)."
+msgstr "Each participant approves every candidate they find acceptable. They may approve none (an explicit blank ballot)."
 
 #: apps/periods/methods_content.py:79
-msgid ""
-"Chaque approbation rapporte un point au candidat concerné. Le candidat ayant"
-" le plus de points arrive en tête."
-msgstr ""
-"Each approval gives the candidate one point. The candidate with the most "
-"points wins."
+msgid "Chaque approbation rapporte un point au candidat concerné. Le candidat ayant le plus de points arrive en tête."
+msgstr "Each approval gives the candidate one point. The candidate with the most points wins."
 
 #: apps/periods/methods_content.py:83
-msgid ""
-"Permet d'exprimer un éventail de préférences, pas seulement un choix unique."
+msgid "Permet d'exprimer un éventail de préférences, pas seulement un choix unique."
 msgstr "Lets you express a range of preferences, not just a single choice."
 
 #: apps/periods/methods_content.py:85
@@ -554,18 +580,12 @@ msgid "Simple à formuler."
 msgstr "Simple to complete."
 
 #: apps/periods/methods_content.py:88
-msgid ""
-"Pousse au vote stratégique : approuver ou non un candidat intermédiaire pour"
-" favoriser le résultat souhaité."
-msgstr ""
-"Promotes strategic voting: approving or not approving an intermediate "
-"candidate to favour the outcome you want."
+msgid "Pousse au vote stratégique : approuver ou non un candidat intermédiaire pour favoriser le résultat souhaité."
+msgstr "Promotes strategic voting: approving or not approving an intermediate candidate to favour the outcome you want."
 
 #: apps/periods/methods_content.py:90
 msgid "Ne distingue pas le degré de préférence entre les candidats approuvés."
-msgstr ""
-"Does not distinguish the intensity of preference between the approved "
-"candidates."
+msgstr "Does not distinguish the intensity of preference between the approved candidates."
 
 #: apps/periods/methods_content.py:95
 msgid "Vote alternatif (IRV)"
@@ -576,30 +596,15 @@ msgid "Le participant classe les candidats selon ses préférences."
 msgstr "Each participant ranks the candidates by preference."
 
 #: apps/periods/methods_content.py:100
-msgid ""
-"Le participant classe les candidats de son préféré (rang 1) vers les autres."
-" Un classement partiel est possible."
-msgstr ""
-"Each participant ranks candidates from their favourite (rank 1) downwards. A"
-" partial ranking is allowed."
+msgid "Le participant classe les candidats de son préféré (rang 1) vers les autres. Un classement partiel est possible."
+msgstr "Each participant ranks candidates from their favourite (rank 1) downwards. A partial ranking is allowed."
 
 #: apps/periods/methods_content.py:104
-msgid ""
-"Le dépouillement procède par éliminations successives et transfère les voix "
-"vers la préférence suivante encore en lice. Une majorité stricte des "
-"suffrages actifs est nécessaire pour gagner. Les bulletins épuisés sont "
-"exclus du dénominateur des suffrages actifs, et les ex æquo à la dernière "
-"place sont éliminés simultanément."
-msgstr ""
-"Counting proceeds by successive eliminations, transferring votes to the next"
-" candidate still in the race. A strict majority of active ballots is needed "
-"to win. Exhausted ballots are excluded from the denominator of active votes,"
-" and ties for last place are eliminated simultaneously."
+msgid "Le dépouillement procède par éliminations successives et transfère les voix vers la préférence suivante encore en lice. Une majorité stricte des suffrages actifs est nécessaire pour gagner. Les bulletins épuisés sont exclus du dénominateur des suffrages actifs, et les ex æquo à la dernière place sont éliminés simultanément."
+msgstr "Counting proceeds by successive eliminations, transferring votes to the next candidate still in the race. A strict majority of active ballots is needed to win. Exhausted ballots are excluded from the denominator of active votes, and ties for last place are eliminated simultaneously."
 
 #: apps/periods/methods_content.py:112
-msgid ""
-"Le candidat élu dispose généralement d'une majorité après redistribution des"
-" voix."
+msgid "Le candidat élu dispose généralement d'une majorité après redistribution des voix."
 msgstr "The elected candidate generally has a majority after the transfers."
 
 #: apps/periods/methods_content.py:114
@@ -607,24 +612,16 @@ msgid "Tient compte d'une partie des préférences de second choix."
 msgstr "Takes some second-choice preferences into account."
 
 #: apps/periods/methods_content.py:117
-msgid ""
-"Le dépouillement peut être sensible au vote stratégique : le classement peut"
-" influer au-delà du premier choix."
-msgstr ""
-"Counting can be sensitive to strategic voting: the ranking can matter beyond"
-" the first choice."
+msgid "Le dépouillement peut être sensible au vote stratégique : le classement peut influer au-delà du premier choix."
+msgstr "Counting can be sensitive to strategic voting: the ranking can matter beyond the first choice."
 
 #: apps/periods/methods_content.py:119
 msgid "Exige plus d'effort de la part du participant."
 msgstr "Requires more effort from the participant."
 
 #: apps/periods/methods_content.py:120
-msgid ""
-"L'ordre du classement peut influencer le résultat plus que ne le suggère le "
-"premier choix."
-msgstr ""
-"The order of the ranking can affect the outcome more than the first choice "
-"suggests."
+msgid "L'ordre du classement peut influencer le résultat plus que ne le suggère le premier choix."
+msgstr "The order of the ranking can affect the outcome more than the first choice suggests."
 
 #: apps/periods/methods_content.py:125 apps/periods/views.py:129
 msgid "Vote par note"
@@ -635,20 +632,12 @@ msgid "Le participant attribue une note à chaque candidat."
 msgstr "Each participant gives a score to every candidate."
 
 #: apps/periods/methods_content.py:130
-msgid ""
-"Le participant attribue une note sur une échelle de 0 à 5 à chaque candidat."
-" Les notes non renseignées ne sont pas assimilées à zéro."
-msgstr ""
-"Each participant gives every candidate a score from 0 to 5. Unanswered "
-"scores are not treated as zero."
+msgid "Le participant attribue une note sur une échelle de 0 à 5 à chaque candidat. Les notes non renseignées ne sont pas assimilées à zéro."
+msgstr "Each participant gives every candidate a score from 0 to 5. Unanswered scores are not treated as zero."
 
 #: apps/periods/methods_content.py:135
-msgid ""
-"Le résultat repose sur la moyenne des notes valides reçues par chaque "
-"candidat, accompagnée du nombre de notes prises en compte."
-msgstr ""
-"The result is the average of the valid scores each candidate receives, "
-"alongside the number of scores counted."
+msgid "Le résultat repose sur la moyenne des notes valides reçues par chaque candidat, accompagnée du nombre de notes prises en compte."
+msgstr "The result is the average of the valid scores each candidate receives, alongside the number of scores counted."
 
 #: apps/periods/methods_content.py:140
 msgid "Permet d'exprimer une intensité de préférence."
@@ -659,71 +648,44 @@ msgid "Facile à comprendre pour le participant."
 msgstr "Easy for the participant to understand."
 
 #: apps/periods/methods_content.py:144
-msgid ""
-"Le vote stratégique consiste à exagérer ou à réduire ses notes pour peser "
-"davantage sur le résultat."
-msgstr ""
-"Strategic voting means exaggerating or deflating your scores to weigh more "
-"heavily on the outcome."
+msgid "Le vote stratégique consiste à exagérer ou à réduire ses notes pour peser davantage sur le résultat."
+msgstr "Strategic voting means exaggerating or deflating your scores to weigh more heavily on the outcome."
 
 #: apps/periods/methods_content.py:146
-msgid ""
-"Sensible à l'échelle de notation utilisée et à la façon dont elle est "
-"présentée."
+msgid "Sensible à l'échelle de notation utilisée et à la façon dont elle est présentée."
 msgstr "Sensitive to the scoring scale used and how it is presented."
 
 #: apps/periods/methods_content.py:148
-msgid ""
-"Les notes non renseignées ne sont pas prises en compte, ce qui limite la "
-"comparaison directe entre candidats."
-msgstr ""
-"Unanswered scores are not counted, which limits direct comparison between "
-"candidates."
+msgid "Les notes non renseignées ne sont pas prises en compte, ce qui limite la comparaison directe entre candidats."
+msgstr "Unanswered scores are not counted, which limits direct comparison between candidates."
 
 #: apps/periods/methods_content.py:153 apps/periods/views.py:130
 msgid "Jugement majoritaire"
 msgstr "Majority judgment"
 
 #: apps/periods/methods_content.py:155
-msgid ""
-"Le participant évalue chaque candidat au moyen d'une échelle de mentions."
+msgid "Le participant évalue chaque candidat au moyen d'une échelle de mentions."
 msgstr "Each participant evaluates every candidate using a scale of grades."
 
 #: apps/periods/methods_content.py:159
-msgid ""
-"Le participant attribue une mention à chaque candidat : Excellent, Très "
-"bien, Bien, Assez bien, Insuffisant ou À rejeter."
-msgstr ""
-"Each participant gives every candidate a grade: Excellent, Very good, Good, "
-"Fair, Insufficient or To reject."
+msgid "Le participant attribue une mention à chaque candidat : Excellent, Très bien, Bien, Assez bien, Insuffisant ou À rejeter."
+msgstr "Each participant gives every candidate a grade: Excellent, Very good, Good, Fair, Insufficient or To reject."
 
 #: apps/periods/methods_content.py:164
-msgid ""
-"Le classement repose sur la mention majoritaire de chaque candidat et sur "
-"les départages successifs prévus par la méthode, et non sur une moyenne "
-"numérique."
-msgstr ""
-"The ranking relies on each candidate's majority grade and the tie-breaks "
-"defined by the method, not on a numeric average."
+msgid "Le classement repose sur la mention majoritaire de chaque candidat et sur les départages successifs prévus par la méthode, et non sur une moyenne numérique."
+msgstr "The ranking relies on each candidate's majority grade and the tie-breaks defined by the method, not on a numeric average."
 
 #: apps/periods/methods_content.py:169
-msgid ""
-"Le résultat est exprimé dans un langage commun et compréhensible (les "
-"mentions)."
-msgstr ""
-"The result is expressed in a common, comprehensible language (the grades)."
+msgid "Le résultat est exprimé dans un langage commun et compréhensible (les mentions)."
+msgstr "The result is expressed in a common, comprehensible language (the grades)."
 
 #: apps/periods/methods_content.py:171
 msgid "Encourage une évaluation absolue plutôt que comparative."
 msgstr "Encourages an absolute rather than comparative evaluation."
 
 #: apps/periods/methods_content.py:174
-msgid ""
-"Peut inciter à voter stratégiquement en ajustant sa mention pour affecter la"
-" médiane du candidat."
-msgstr ""
-"May encourage strategic voting by adjusting a grade to affect the "
-"candidate's median."
+msgid "Peut inciter à voter stratégiquement en ajustant sa mention pour affecter la médiane du candidat."
+msgstr "May encourage strategic voting by adjusting a grade to affect the candidate's median."
 
 #: apps/periods/methods_content.py:176
 msgid "La construction des mentions et de la médiane peut paraître technique."
@@ -742,24 +704,12 @@ msgid "Le participant choisit un candidat à chacun des tours."
 msgstr "Each participant chooses a candidate in each round."
 
 #: apps/periods/methods_content.py:187
-msgid ""
-"Au premier tour, le participant choisit un seul candidat (il n'y a pas de "
-"vote blanc). Le second tour oppose les deux candidats arrivés en tête, si "
-"aucun n'a obtenu la majorité absolue au premier tour."
-msgstr ""
-"In the first round, each participant chooses a single candidate (there is no"
-" blank vote). The second round pits the two leading candidates against each "
-"other if none achieved an absolute majority in the first round."
+msgid "Au premier tour, le participant choisit un seul candidat (il n'y a pas de vote blanc). Le second tour oppose les deux candidats arrivés en tête, si aucun n'a obtenu la majorité absolue au premier tour."
+msgstr "In the first round, each participant chooses a single candidate (there is no blank vote). The second round pits the two leading candidates against each other if none achieved an absolute majority in the first round."
 
 #: apps/periods/methods_content.py:193
-msgid ""
-"Si un candidat obtient la majorité absolue au premier tour, il est élu sans "
-"second tour. Sinon, le candidat qui obtient le plus de voix au second tour "
-"gagne."
-msgstr ""
-"If a candidate gets an absolute majority in the first round, they are "
-"elected without a second round. Otherwise, the candidate with the most votes"
-" in the second round wins."
+msgid "Si un candidat obtient la majorité absolue au premier tour, il est élu sans second tour. Sinon, le candidat qui obtient le plus de voix au second tour gagne."
+msgstr "If a candidate gets an absolute majority in the first round, they are elected without a second round. Otherwise, the candidate with the most votes in the second round wins."
 
 #: apps/periods/methods_content.py:198
 msgid "Le vainqueur recueille souvent une majorité relative claire."
@@ -770,20 +720,12 @@ msgid "Familler pour de nombreux électeurs."
 msgstr "Familiar to many voters."
 
 #: apps/periods/methods_content.py:202
-msgid ""
-"Le vote du premier tour n'est jamais reporté : participer au second tour "
-"requiert un choix distinct."
-msgstr ""
-"The first-round vote is never carried over: taking part in the second round "
-"requires a separate choice."
+msgid "Le vote du premier tour n'est jamais reporté : participer au second tour requiert un choix distinct."
+msgstr "The first-round vote is never carried over: taking part in the second round requires a separate choice."
 
 #: apps/periods/methods_content.py:204
-msgid ""
-"Le candidat éliminé au premier tour peut inciter à voter stratégiquement "
-"pour l'un des deux finalistes qui le concurrence."
-msgstr ""
-"A candidate eliminated in the first round may encourage strategic voting for"
-" one of the two finalists who competes with him."
+msgid "Le candidat éliminé au premier tour peut inciter à voter stratégiquement pour l'un des deux finalistes qui le concurrence."
+msgstr "A candidate eliminated in the first round may encourage strategic voting for one of the two finalists who competes with him."
 
 #: apps/periods/methods_content.py:207
 msgid "Une égalité au second tour peut ne produire aucun vainqueur."
@@ -830,24 +772,16 @@ msgid "first round threshold"
 msgstr "first round threshold"
 
 #: apps/periods/models.py:46
-msgid ""
-"Minimum valid first-round ballots required before the second round can be "
-"opened."
-msgstr ""
-"Minimum valid first-round ballots required before the second round can be "
-"opened."
+msgid "Minimum valid first-round ballots required before the second round can be opened."
+msgstr "Minimum valid first-round ballots required before the second round can be opened."
 
 #: apps/periods/models.py:55
 msgid "alternative publication threshold"
 msgstr "alternative publication threshold"
 
 #: apps/periods/models.py:58
-msgid ""
-"Global publication threshold for alternative-method results based on the "
-"minimum per-method participant count."
-msgstr ""
-"Global publication threshold for alternative-method results based on the "
-"minimum per-method participant count."
+msgid "Global publication threshold for alternative-method results based on the minimum per-method participant count."
+msgstr "Global publication threshold for alternative-method results based on the minimum per-method participant count."
 
 #: apps/periods/models.py:63 apps/results/models.py:54
 msgid "published at"
@@ -946,8 +880,7 @@ msgid "Et si le mode de scrutin changeait le résultat ?"
 msgstr "What if the voting system changed the outcome?"
 
 #: templates/home.html:10 templates/periods/period_results.html:12
-msgid ""
-"Une même élection, plusieurs façons de voter, plusieurs résultats possibles."
+msgid "Une même élection, plusieurs façons de voter, plusieurs résultats possibles."
 msgstr "One election, many ways to vote, many possible outcomes."
 
 #: templates/home.html:16
@@ -959,25 +892,12 @@ msgid "Il existe d'autres manières d'exprimer ses préférences."
 msgstr "There are other ways to express your preferences."
 
 #: templates/home.html:22
-msgid ""
-"Le mode de scrutin n'est pas une simple règle technique : il détermine "
-"comment les préférences individuelles sont transformées en un résultat "
-"collectif. Il n'est pas neutre ni exempt de biais."
-msgstr ""
-"The voting system is not a mere technical rule: it determines how individual"
-" preferences become a collective outcome. It is not neutral, nor free of "
-"bias."
+msgid "Le mode de scrutin n'est pas une simple règle technique : il détermine comment les préférences individuelles sont transformées en un résultat collectif. Il n'est pas neutre ni exempt de biais."
+msgstr "The voting system is not a mere technical rule: it determines how individual preferences become a collective outcome. It is not neutral, nor free of bias."
 
 #: templates/home.html:25
-msgid ""
-"Cette expérience vous permet de voter selon plusieurs méthodes et d'observer"
-" comment elles peuvent produire des résultats différents. Les résultats ne "
-"constituent ni un sondage représentatif ni une prévision de l'élection de "
-"2027."
-msgstr ""
-"This experiment lets you vote under several systems and observe how they can"
-" produce different outcomes. The results are neither a representative poll "
-"nor a forecast of the 2027 election."
+msgid "Cette expérience vous permet de voter selon plusieurs méthodes et d'observer comment elles peuvent produire des résultats différents. Les résultats ne constituent ni un sondage représentatif ni une prévision de l'élection de 2027."
+msgstr "This experiment lets you vote under several systems and observe how they can produce different outcomes. The results are neither a representative poll nor a forecast of the 2027 election."
 
 #: templates/home.html:29
 msgid "Périodes de vote ouvertes"
@@ -1310,16 +1230,11 @@ msgid "Aucun cookie de suivi ou de publicité."
 msgstr "No tracking or advertising cookies."
 
 #: templates/info/privacy.html:20
-msgid ""
-"Gestion d'une session temporaire pour permettre la participation, sans nom "
-"ni adresse."
-msgstr ""
-"A temporary session lets you participate without providing your name or "
-"address."
+msgid "Gestion d'une session temporaire pour permettre la participation, sans nom ni adresse."
+msgstr "A temporary session lets you participate without providing your name or address."
 
 #: templates/info/privacy.html:21
-msgid ""
-"Possibilité de faire participer une autre personne sur le même appareil."
+msgid "Possibilité de faire participer une autre personne sur le même appareil."
 msgstr "Another person can participate on the same device."
 
 #: templates/info/privacy.html:22
@@ -1377,12 +1292,8 @@ msgid "Modes de scrutin"
 msgstr "Voting systems"
 
 #: templates/periods/method_detail.html:17
-msgid ""
-"Il n'est pas nécessaire de renseigner tous les candidats. Vous pouvez passer"
-" certains candidats et poursuivre rapidement votre vote."
-msgstr ""
-"You do not have to evaluate every candidate. You can skip some candidates "
-"and complete your ballot quickly."
+msgid "Il n'est pas nécessaire de renseigner tous les candidats. Vous pouvez passer certains candidats et poursuivre rapidement votre vote."
+msgstr "You do not have to evaluate every candidate. You can skip some candidates and complete your ballot quickly."
 
 #: templates/periods/method_detail.html:21
 msgid "Explication de la méthode"
@@ -1421,12 +1332,8 @@ msgid "Partager le lien de participation"
 msgstr "Share the participation link"
 
 #: templates/periods/period_detail.html:43
-msgid ""
-"Premier tour : choisissez un candidat. Le second tour s'ouvre dès que le "
-"nombre de votes valides est suffisant."
-msgstr ""
-"First round: choose a candidate. The second round opens as soon as there are"
-" enough valid votes."
+msgid "Premier tour : choisissez un candidat. Le second tour s'ouvre dès que le nombre de votes valides est suffisant."
+msgstr "First round: choose a candidate. The second round opens as soon as there are enough valid votes."
 
 #: templates/periods/period_detail.html:48
 msgid "Vous avez voté au premier tour."
@@ -1459,8 +1366,7 @@ msgstr ""
 "          "
 
 #: templates/periods/period_detail.html:88
-msgid ""
-"Le second tour attend le départage d'une égalité pour la qualification."
+msgid "Le second tour attend le départage d'une égalité pour la qualification."
 msgstr "The second round awaits resolution of a tie for qualification."
 
 #: templates/periods/period_detail.html:91
@@ -1474,9 +1380,7 @@ msgstr "You have voted in the second round."
 
 #: templates/periods/period_detail.html:101
 msgid "Le second tour oppose les deux candidats en tête du premier tour."
-msgstr ""
-"The second round pits the two candidates leading the first round against "
-"each other."
+msgstr "The second round pits the two candidates leading the first round against each other."
 
 #: templates/periods/period_detail.html:117
 msgid "Voter au second tour"
@@ -1499,11 +1403,8 @@ msgid "Approuvez autant de candidats que vous le souhaitez."
 msgstr "Approve as many candidates as you wish."
 
 #: templates/periods/period_detail.html:136
-msgid ""
-"Classez les candidats : 1 = votre premier choix. Vous pouvez ne classer "
-"qu'une partie."
-msgstr ""
-"Rank the candidates: 1 = your first choice. You may rank only some of them."
+msgid "Classez les candidats : 1 = votre premier choix. Vous pouvez ne classer qu'une partie."
+msgstr "Rank the candidates: 1 = your first choice. You may rank only some of them."
 
 #: templates/periods/period_detail.html:138
 msgid "Donnez une note à chaque candidat."
@@ -1535,25 +1436,16 @@ msgid "Résultats"
 msgstr "Results"
 
 #: templates/periods/period_results.html:17
-msgid ""
-"Les votes sont encore ouverts : les résultats ci-dessous sont provisoires et"
-" mis à jour à chaque consultation."
-msgstr ""
-"Votes are still open: the results below are provisional and updated on each "
-"visit."
+msgid "Les votes sont encore ouverts : les résultats ci-dessous sont provisoires et mis à jour à chaque consultation."
+msgstr "Votes are still open: the results below are provisional and updated on each visit."
 
 #: templates/periods/period_results.html:23
-#| msgid "Présentation des modes de scrutin"
 msgid "Comparaison des modes de scrutin"
 msgstr "Comparison of voting methods"
 
 #: templates/periods/period_results.html:25
-msgid ""
-"Le même scrutin compte avec des règles différentes : le « vainqueur » dépend"
-" de la méthode."
-msgstr ""
-"The same election is counted with different rules: the \"winner\" depends on"
-" the method."
+msgid "Le même scrutin compte avec des règles différentes : le « vainqueur » dépend de la méthode."
+msgstr "The same election is counted with different rules: the \"winner\" depends on the method."
 
 #: templates/periods/period_results.html:30
 #: templates/periods/period_results.html:209
@@ -1577,12 +1469,10 @@ msgid "Reproductibilité"
 msgstr "Data and reproducibility"
 
 #: templates/periods/period_results.html:60
-#| msgid "Résultats"
 msgid "Résultat publié"
 msgstr "Published result"
 
 #: templates/periods/period_results.html:62
-#| msgid "Résultats"
 msgid "Résultat provisoire"
 msgstr "Provisional result"
 
@@ -1674,6 +1564,7 @@ msgid "Décompte par tour (vote alternatif)"
 msgstr "Tally by round (instant-runoff)"
 
 #: templates/periods/period_results.html:170
+#, python-format
 msgid "Tour %(n)s"
 msgstr "Round %(n)s"
 
@@ -1700,6 +1591,7 @@ msgid "Détail des scores"
 msgstr "Score detail"
 
 #: templates/periods/period_results.html:202
+#, python-format
 msgid ""
 "\n"
 "              Échelle : %(lo)s à %(hi)s. La moyenne par candidat et le nombre de votes sont affichés.\n"
@@ -1714,7 +1606,6 @@ msgid "Moyenne"
 msgstr "Average"
 
 #: templates/periods/period_results.html:211
-#| msgid "Voter"
 msgid "Votes"
 msgstr "Votes"
 
@@ -1727,16 +1618,12 @@ msgid "Non noté·e (aucune mention)."
 msgstr "Not graded (no grade given)."
 
 #: templates/periods/period_results.html:232
-#| msgid "Jugement majoritaire"
 msgid "Mention majoritaire :"
 msgstr "Majority grade:"
 
 #: templates/periods/period_results.html:245
-msgid ""
-"Résultats pas encore publiés : pas assez de votes valides. Revenez plus "
-"tard."
-msgstr ""
-"Results not yet published: not enough valid votes. Please come back later."
+msgid "Résultats pas encore publiés : pas assez de votes valides. Revenez plus tard."
+msgstr "Results not yet published: not enough valid votes. Please come back later."
 
 #: templates/periods/period_results.html:250
 msgid "Aucun mode de scrutin configuré pour cette période."
@@ -1747,13 +1634,8 @@ msgid "Analyse Condorcet"
 msgstr "Condorcet analysis"
 
 #: templates/periods/period_results.html:257
-msgid ""
-"Issue des classements (vote alternatif) : compare chaque paire de candidats "
-"tête-à-tête, sans supposer quoi que ce soit des candidats non classés."
-msgstr ""
-"Derived from the rankings (instant-runoff): compares every pair of "
-"candidates head-to-head, without assuming anything about unranked "
-"candidates."
+msgid "Issue des classements (vote alternatif) : compare chaque paire de candidats tête-à-tête, sans supposer quoi que ce soit des candidats non classés."
+msgstr "Derived from the rankings (instant-runoff): compares every pair of candidates head-to-head, without assuming anything about unranked candidates."
 
 #: templates/periods/period_results.html:261
 msgid "Bulletins classés exploitables"
@@ -1775,9 +1657,7 @@ msgstr ""
 "        "
 
 #: templates/periods/period_results.html:275
-msgid ""
-"Pas de vainqueur de Condorcet : le classement s'organise en cycle de "
-"majorité."
+msgid "Pas de vainqueur de Condorcet : le classement s'organise en cycle de majorité."
 msgstr "No Condorcet winner: the preferences form a majority cycle."
 
 #: templates/periods/period_results.html:279
