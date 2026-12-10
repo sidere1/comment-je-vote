@@ -26,7 +26,7 @@ from tests.results.conftest import (
 @pytest.mark.django_db
 def test_plurality_run_stores_snapshot_and_winner():
     period = make_period("plurality-run")
-    a, b = make_candidate(period, "Alpha"), make_candidate(period, "Beta")
+    a, _b = make_candidate(period, "Alpha"), make_candidate(period, "Beta")
     p1, p2 = make_participant(period), make_participant(period)
     submit(period, p1, "plurality", entries=[{"pc": a, "selected": True}])
     submit(period, p2, "plurality", entries=[{"pc": a, "selected": True}])
@@ -79,7 +79,7 @@ def test_identical_inputs_reproduce_same_run_fields():
 @pytest.mark.django_db
 def test_non_overwrite_creates_historical_runs():
     period = make_period("non-overwrite")
-    a, b = make_candidate(period, "Alpha"), make_candidate(period, "Beta")
+    a, _b = make_candidate(period, "Alpha"), make_candidate(period, "Beta")
     p = make_participant(period)
     submit(period, p, "approval", entries=[{"pc": a, "approved": True}])
     run1 = run_count(period, "approval")
@@ -151,7 +151,7 @@ def test_publish_marks_latest_and_unpublishes_older():
 @pytest.mark.django_db
 def test_publish_calculation_run_helper():
     period = make_period("publish-helper")
-    a = make_candidate(period, "Alpha")
+    _a = make_candidate(period, "Alpha")
     p = make_participant(period)
     submit(period, p, "plurality", is_blank=True)
     run1 = run_count(period, "plurality")

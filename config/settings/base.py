@@ -138,6 +138,14 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# --- Results ----------------------------------------------------------------
+
+# Minimum number of seconds between two on-request result recounts for the
+# same voting period. Enters via ``recount_periods``; the results page uses
+# it as a debounce so repeated GETs are stable instead of appending a fresh
+# ``CalculationRun`` every time (the fixed Phase B1 behaviour).
+RESULTS_REFRESH_SECONDS = 300
+
 # --- Email ----------------------------------------------------------------
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"

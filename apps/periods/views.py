@@ -7,7 +7,9 @@ once the first-round threshold is met — a second round between the top two
 qualifiers), followed by the enabled single-stage methods.
 """
 
+from django.conf import settings
 from django.contrib import messages
+from django.core.cache import cache
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -40,8 +42,9 @@ from apps.results.publication import (
 )
 from apps.results.services import (
     current_two_round_qualifiers,
-    run_count,
+    refresh_period,
 )
+from apps.results.models import CalculationRun
 from counting.condorcet import condorcet_count
 
 
@@ -427,8 +430,15 @@ class PeriodResultsView(TemplateView):
         context = super().get_context_data(**kwargs)
         period = get_object_or_404(VotingPeriod, slug=self.kwargs["slug"])
         name_map = {str(pc.id): pc.display_name for pc in period.candidates.all()}
+
+        self._debounce_refresh(period)
+
+        runs = {
+            run.method_code: run
+            for run in self._current_runs(period)
+        }
         results = [
-            _summarise_method(period, code, run_count(period, code), name_map, _METHOD_LABELS)
+            _summarise_method(period, code, runs[code], name_map, _METHOD_LABELS)
             for code in enabled_method_codes(period)
         ]
         context.update({
@@ -437,6 +447,31 @@ class PeriodResultsView(TemplateView):
             "condorcet": _condorcet_summary(period, name_map),
         })
         return context
+
+    def _debounce_refresh(self, period):
+        """Refresh results at most once per ``RESULTS_REFRESH_SECONDS``.
+
+        On first read a recount is triggered for every enabled method; an
+        unchanged input reuses the latest ``CalculationRun`` so history does
+        not grow on every page view. Subsequent views within the debounce
+        window serve the cached runs without recounting.
+        """
+        window = getattr(settings, "RESULTS_REFRESH_SECONDS", 300)
+        cache_key = f"results:refresh:{period.slug}"
+        if cache.get(cache_key):
+            return
+        cache.set(cache_key, True, timeout=window)
+        refresh_period(period, publish=True)
+
+    def _current_runs(self, period):
+        """Latest stored run per enabled method (already refreshed/published)."""
+        return [
+            CalculationRun.objects.filter(
+                period=period, method_code=code
+            ).order_by("-created_at").first()
+            for code in enabled_method_codes(period)
+        ]
+
 
 
 def _condorcet_summary(period, name_map):

@@ -46,6 +46,7 @@ from apps.results.fingerprints import (
     sha256_text,
 )
 from apps.results.models import CalculationRun
+from apps.results.publication import enabled_method_codes, method_is_ready_for_publication
 from apps.results.serializers import serialise_result
 from counting import (
     approval_count,
@@ -65,30 +66,88 @@ _SINGLE_STAGE = StageCode.SINGLE
 
 
 def run_count(period, method_code: str, *, created_by=None, publish: bool = False) -> CalculationRun:
-    """Count one method for a period and store a reproducible run."""
+    """Count one method for a period and store a new reproducible run."""
     if method_code not in MethodCode.values:
         raise ValueError(f"unsupported method_code: {method_code!r}")
+    version, config_hash, input_hash, cutoff, payload = _prepare(period, method_code)
+    return _create_and_store(
+        period, method_code, version, config_hash, input_hash,
+        cutoff, payload, created_by=created_by, publish=publish,
+    )
 
+
+def refresh_run(period, method_code: str, *, created_by=None, publish: bool = False) -> CalculationRun:
+    """Recount a method and return its current run, avoiding write-churn.
+
+    Reuses the latest stored run when the computation is unchanged (same
+    algorithm version, configuration and input hashes), otherwise stores a
+    new immutable run. When ``publish`` and the method meets its publication
+    threshold, the returned run is marked published.
+    """
+    if method_code not in MethodCode.values:
+        raise ValueError(f"unsupported method_code: {method_code!r}")
+    version, config_hash, input_hash, cutoff, payload = _prepare(period, method_code)
+
+    latest = (
+        CalculationRun.objects.filter(period=period, method_code=method_code)
+        .order_by("-created_at")
+        .first()
+    )
+    if (
+        latest is not None
+        and latest.algorithm_version == version
+        and latest.configuration_hash == config_hash
+        and latest.input_hash == input_hash
+    ):
+        run = latest
+    else:
+        run = _create_and_store(
+            period, method_code, version, config_hash, input_hash,
+            cutoff, payload, created_by=created_by, publish=False,
+        )
+
+    if publish and method_is_ready_for_publication(period, method_code) and not run.is_published:
+        run = publish_calculation_run(run)
+    return run
+
+
+def refresh_period(period, *, created_by=None, publish: bool = False):
+    """Recount every enabled method for a period.
+
+    Returns the list of current runs, one per enabled method. With
+    ``publish=True`` a run is published when its method meets the
+    publication threshold; unchanged methods reuse their latest run.
+    """
+    return [
+        refresh_run(period, code, created_by=created_by, publish=publish)
+        for code in enabled_method_codes(period)
+    ]
+
+
+def _prepare(period, method_code):
+    """Compute the reproducible artifacts for a method without storing.
+
+    Returns ``(algorithm_version, config_hash, input_hash, cutoff, payload)``.
+    """
     cfg = _get_configuration(period, method_code)
     config_norm = normalise_configuration(method_code, cfg.configuration or {})
     algorithm_version = cfg.algorithm_version or counting.VERSION
     config_hash = configuration_fingerprint(method_code, config_norm, algorithm_version)
 
     if method_code == TWO_ROUND:
-        return _run_two_round(
-            period, method_code, config_norm, config_hash, algorithm_version,
-            created_by=created_by, publish=publish,
+        return _prepare_two_round(
+            period, method_code, config_norm, config_hash, algorithm_version
         )
 
     source = method_code
     translation = translate(period, source, _SINGLE_STAGE)
-    return _run_single(
+    return _prepare_single(
         period, method_code, source, translation, config_norm,
-        config_hash, algorithm_version, created_by=created_by, publish=publish,
+        config_hash, algorithm_version,
     )
 
 
-def _run_single(period, method_code, source, translation: TranslationResult, config_norm, config_hash, algorithm_version, *, created_by, publish) -> CalculationRun:
+def _prepare_single(period, method_code, source, translation: TranslationResult, config_norm, config_hash, algorithm_version):
     input_hash = input_fingerprint(
         method_code, translation.stage_code, translation.ballots,
         translation.candidates, translation.stats,
@@ -96,13 +155,10 @@ def _run_single(period, method_code, source, translation: TranslationResult, con
     result = _count_for(method_code, translation, config_norm)
     payload = serialise_result(method_code, result)
     cutoff = _input_cutoff(period, source, [translation.stage_code])
-    return _create_and_store(
-        period, method_code, algorithm_version, config_hash, input_hash,
-        cutoff, payload, created_by=created_by, publish=publish,
-    )
+    return algorithm_version, config_hash, input_hash, cutoff, payload
 
 
-def _run_two_round(period, method_code, config_norm, config_hash, algorithm_version, *, created_by, publish) -> CalculationRun:
+def _prepare_two_round(period, method_code, config_norm, config_hash, algorithm_version):
     round_1 = translate(period, TWO_ROUND, StageCode.ROUND_1)
     round_2 = translate(period, TWO_ROUND, StageCode.ROUND_2)
 
@@ -134,10 +190,7 @@ def _run_two_round(period, method_code, config_norm, config_hash, algorithm_vers
         payload = serialise_result(TWO_ROUND, None)
 
     cutoff = _input_cutoff(period, TWO_ROUND, [StageCode.ROUND_1, StageCode.ROUND_2])
-    return _create_and_store(
-        period, method_code, algorithm_version, config_hash, input_hash,
-        cutoff, payload, created_by=created_by, publish=publish,
-    )
+    return algorithm_version, config_hash, input_hash, cutoff, payload
 
 
 def _count_for(method_code: str, translation: TranslationResult, config_norm: dict):
