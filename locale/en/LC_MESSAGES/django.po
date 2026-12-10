@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 15:34+0000\n"
+"POT-Creation-Date: 2026-12-10 15:42+0000\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: Comment je vote team\n"
 "Language-Team: English <LL@li.org>\n"
@@ -352,21 +352,118 @@ msgstr "method configuration"
 msgid "method configurations"
 msgstr "method configurations"
 
-#: apps/demographics/models.py:18
+#: apps/demographics/forms.py:13
+msgid "Moins de 18 ans"
+msgstr "Under 18"
+
+#: apps/demographics/forms.py:14
+msgid "18 - 24 ans"
+msgstr "18 – 24"
+
+#: apps/demographics/forms.py:15
+msgid "25 - 34 ans"
+msgstr "25 – 34"
+
+#: apps/demographics/forms.py:16
+msgid "35 - 44 ans"
+msgstr "35 – 44"
+
+#: apps/demographics/forms.py:17
+msgid "45 - 54 ans"
+msgstr "45 – 54"
+
+#: apps/demographics/forms.py:18
+msgid "55 - 64 ans"
+msgstr "55 – 64"
+
+#: apps/demographics/forms.py:19
+msgid "65 ans et plus"
+msgstr "65 and over"
+
+#: apps/demographics/forms.py:23
+msgid "Auvergne-Rhône-Alpes"
+msgstr "Auvergne-Rhône-Alpes"
+
+#: apps/demographics/forms.py:24
+msgid "Bourgogne-Franche-Comté"
+msgstr "Bourgogne-Franche-Comté"
+
+#: apps/demographics/forms.py:25
+msgid "Bretagne"
+msgstr "Brittany"
+
+#: apps/demographics/forms.py:26
+msgid "Centre-Val de Loire"
+msgstr "Centre-Val de Loire"
+
+#: apps/demographics/forms.py:27
+msgid "Corse"
+msgstr "Corsica"
+
+#: apps/demographics/forms.py:28
+msgid "Grand Est"
+msgstr "Grand Est"
+
+#: apps/demographics/forms.py:29
+msgid "Hauts-de-France"
+msgstr "Hauts-de-France"
+
+#: apps/demographics/forms.py:30
+msgid "Île-de-France"
+msgstr "Île-de-France"
+
+#: apps/demographics/forms.py:31
+msgid "Normandie"
+msgstr "Normandy"
+
+#: apps/demographics/forms.py:32
+msgid "Nouvelle-Aquitaine"
+msgstr "Nouvelle-Aquitaine"
+
+#: apps/demographics/forms.py:33
+msgid "Occitanie"
+msgstr "Occitanie"
+
+#: apps/demographics/forms.py:34
+msgid "Pays de la Loire"
+msgstr "Pays de la Loire"
+
+#: apps/demographics/forms.py:35
+msgid "Provence-Alpes-Côte d'Azur"
+msgstr "Provence-Alpes-Côte d'Azur"
+
+#: apps/demographics/forms.py:36
+msgid "Outre-mer / hors de France"
+msgstr "Overseas / outside France"
+
+#: apps/demographics/forms.py:46
+msgid "Tranche d'âge"
+msgstr "Age group"
+
+#: apps/demographics/forms.py:48 apps/demographics/forms.py:54
+#: apps/demographics/forms.py:61 apps/demographics/models.py:21
+msgid "Je ne souhaite pas répondre"
+msgstr "Prefer not to answer"
+
+#: apps/demographics/forms.py:52
+msgid "Région"
+msgstr "Region"
+
+#: apps/demographics/forms.py:58
+msgid "Genre"
+msgstr "Gender"
+
+#: apps/demographics/forms.py:62 apps/demographics/models.py:18
 msgid "Femme"
 msgstr "Woman"
 
-#: apps/demographics/models.py:19
+#: apps/demographics/forms.py:63 apps/demographics/models.py:19
 msgid "Homme"
 msgstr "Man"
 
-#: apps/demographics/models.py:20
+#: apps/demographics/forms.py:64 apps/demographics/models.py:20
 msgid "Non binaire"
 msgstr "Non-binary"
-
-#: apps/demographics/models.py:21
-msgid "Je ne souhaite pas répondre"
-msgstr "Prefer not to say"
 
 #: apps/demographics/models.py:24
 msgid "age group"
@@ -399,6 +496,16 @@ msgstr "demographic response"
 #: apps/demographics/models.py:43
 msgid "demographic responses"
 msgstr "demographic responses"
+
+#: apps/demographics/views.py:28
+#, fuzzy
+#| msgid "Votre vote a bien été enregistré."
+msgid "Merci, votre réponse a bien été enregistrée."
+msgstr "Thank you, your response has been recorded."
+
+#: apps/demographics/views.py:33
+msgid "Merci de vérifier les informations saisies."
+msgstr "Please check the information entered."
 
 #: apps/notifications/forms.py:15
 msgid "Adresse e-mail"
@@ -465,7 +572,12 @@ msgid ""
 "Les résultats du sondage « %(title)s » sont désormais publiés. Merci d'avoir participé !\n"
 "\n"
 "— comment-je-vote"
-msgstr "Hello,\n\nThe results of the survey “%(title)s” are now published. Thank you for participating!\n\n— comment-je-vote"
+msgstr ""
+"Hello,\n"
+"\n"
+"The results of the survey “%(title)s” are now published. Thank you for participating!\n"
+"\n"
+"— comment-je-vote"
 
 #: apps/notifications/views.py:23
 msgid "Vous serez notifié(e) par e-mail à la publication des résultats."
@@ -834,27 +946,27 @@ msgstr "First-past-the-post (one round)"
 msgid "Vote alternatif (second choix)"
 msgstr "Instant-runoff (second choice)"
 
-#: apps/periods/views.py:131 templates/periods/period_detail.html:41
+#: apps/periods/views.py:131 templates/periods/period_detail.html:59
 msgid "Scrutin à deux tours"
 msgstr "Two-round ballot"
 
-#: apps/periods/views.py:346
+#: apps/periods/views.py:353
 msgid "Vous avez déjà voté pour cette méthode."
 msgstr "You have already voted using this method."
 
-#: apps/periods/views.py:348 apps/periods/views.py:404
+#: apps/periods/views.py:355 apps/periods/views.py:411
 msgid "La période n'accepte plus de votes."
 msgstr "This period is no longer accepting votes."
 
-#: apps/periods/views.py:352 apps/periods/views.py:415
+#: apps/periods/views.py:359 apps/periods/views.py:422
 msgid "Votre vote a bien été enregistré."
 msgstr "Your vote has been recorded."
 
-#: apps/periods/views.py:375 apps/periods/views.py:380
+#: apps/periods/views.py:382 apps/periods/views.py:387
 msgid "Le second tour n'est pas encore ouvert."
 msgstr "The second round is not open yet."
 
-#: apps/periods/views.py:402
+#: apps/periods/views.py:409
 msgid "Vous avez déjà voté à ce tour."
 msgstr "You have already voted in this round."
 
@@ -1362,19 +1474,31 @@ msgstr "Encourage another person to take part in this experiment."
 msgid "Partager le lien de participation"
 msgstr "Share the participation link"
 
-#: templates/periods/period_detail.html:43
+#: templates/periods/period_detail.html:36
+msgid "Questionnaire facultatif"
+msgstr "Optional questionnaire"
+
+#: templates/periods/period_detail.html:38
+msgid "Pour mieux comprendre la composition de l'échantillon, vous pouvez répondre à quelques questions anonymes (facultatif). Ces réponses ne sont jamais reliées à votre vote."
+msgstr "To better understand the make-up of the sample, you may answer a few anonymous questions (optional). These answers are never linked to your vote."
+
+#: templates/periods/period_detail.html:50
+msgid "Envoyer"
+msgstr "Submit"
+
+#: templates/periods/period_detail.html:61
 msgid "Premier tour : choisissez un candidat. Le second tour s'ouvre dès que le nombre de votes valides est suffisant."
 msgstr "First round: choose a candidate. The second round opens as soon as there are enough valid votes."
 
-#: templates/periods/period_detail.html:48
+#: templates/periods/period_detail.html:66
 msgid "Vous avez voté au premier tour."
 msgstr "You have voted in the first round."
 
-#: templates/periods/period_detail.html:69
+#: templates/periods/period_detail.html:87
 msgid "Voter au premier tour"
 msgstr "Vote in the first round"
 
-#: templates/periods/period_detail.html:76
+#: templates/periods/period_detail.html:94
 #, python-format
 msgid ""
 "\n"
@@ -1385,7 +1509,7 @@ msgstr ""
 "            Second round not open yet: %(have)s/%(need)s valid first-round ballots.\n"
 "          "
 
-#: templates/periods/period_detail.html:82
+#: templates/periods/period_detail.html:100
 #, python-format
 msgid ""
 "\n"
@@ -1396,76 +1520,76 @@ msgstr ""
 "            %(name)s is elected in the first round (absolute majority). There is no second round.\n"
 "          "
 
-#: templates/periods/period_detail.html:88
+#: templates/periods/period_detail.html:106
 msgid "Le second tour attend le départage d'une égalité pour la qualification."
 msgstr "The second round awaits resolution of a tie for qualification."
 
-#: templates/periods/period_detail.html:91
+#: templates/periods/period_detail.html:109
 #: templates/periods/period_results.html:108
 msgid "Second tour"
 msgstr "Second round"
 
-#: templates/periods/period_detail.html:93
+#: templates/periods/period_detail.html:111
 msgid "Vous avez voté au second tour."
 msgstr "You have voted in the second round."
 
-#: templates/periods/period_detail.html:101
+#: templates/periods/period_detail.html:119
 msgid "Le second tour oppose les deux candidats en tête du premier tour."
 msgstr "The second round pits the two candidates leading the first round against each other."
 
-#: templates/periods/period_detail.html:117
+#: templates/periods/period_detail.html:135
 msgid "Voter au second tour"
 msgstr "Vote in the second round"
 
-#: templates/periods/period_detail.html:125
+#: templates/periods/period_detail.html:143
 msgid "Modes de scrutin alternatifs"
 msgstr "Alternative voting systems"
 
-#: templates/periods/period_detail.html:129
+#: templates/periods/period_detail.html:147
 msgid "Comment fonctionne cette méthode ?"
 msgstr "How does this method work?"
 
-#: templates/periods/period_detail.html:132
+#: templates/periods/period_detail.html:150
 msgid "Choisissez un seul candidat, ou votez blanc."
 msgstr "Choose a single candidate, or cast a blank vote."
 
-#: templates/periods/period_detail.html:134
+#: templates/periods/period_detail.html:152
 msgid "Approuvez autant de candidats que vous le souhaitez."
 msgstr "Approve as many candidates as you wish."
 
-#: templates/periods/period_detail.html:136
+#: templates/periods/period_detail.html:154
 msgid "Classez les candidats : 1 = votre premier choix. Vous pouvez ne classer qu'une partie."
 msgstr "Rank the candidates: 1 = your first choice. You may rank only some of them."
 
-#: templates/periods/period_detail.html:138
+#: templates/periods/period_detail.html:156
 msgid "Donnez une note à chaque candidat."
 msgstr "Give a score to each candidate."
 
-#: templates/periods/period_detail.html:140
+#: templates/periods/period_detail.html:158
 msgid "Donnez une mention à chaque candidat."
 msgstr "Give a grade to each candidate."
 
-#: templates/periods/period_detail.html:169
+#: templates/periods/period_detail.html:187
 msgid "Voter"
 msgstr "Vote"
 
-#: templates/periods/period_detail.html:175
+#: templates/periods/period_detail.html:193
 msgid "Aucun mode de scrutin n'est actuellement ouvert au vote."
 msgstr "No voting system is currently open for voting."
 
-#: templates/periods/period_detail.html:181
+#: templates/periods/period_detail.html:199
 msgid "Être notifié(e) à la publication des résultats"
 msgstr "Get notified when the results are published"
 
-#: templates/periods/period_detail.html:183
+#: templates/periods/period_detail.html:201
 msgid "Laissez-nous votre adresse e-mail : vous serez averti(e) dès que les résultats de ce sondage seront publiés. Votre adresse est chiffrée et supprimée après l'envoi."
 msgstr "Leave us your email address: you will be alerted as soon as this survey's results are published. Your address is encrypted and deleted after sending."
 
-#: templates/periods/period_detail.html:196
+#: templates/periods/period_detail.html:214
 msgid "M'avertir par e-mail"
 msgstr "Notify me by email"
 
-#: templates/periods/period_detail.html:201
+#: templates/periods/period_detail.html:219
 msgid "Voir les résultats"
 msgstr "See the results"
 

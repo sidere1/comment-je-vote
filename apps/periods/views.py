@@ -296,6 +296,7 @@ class PeriodDetailView(TemplateView):
         base_url = reverse("periods:period_detail", kwargs={"slug": self.get_period().slug})
         context["encourage_link"] = base_url
         context["notify_form"] = self._notify_form()
+        context["demographics_form"] = self._demographics_form()
         return context
 
     def _notify_form(self):
@@ -303,6 +304,12 @@ class PeriodDetailView(TemplateView):
         from apps.notifications.forms import NotifyMeForm
 
         return NotifyMeForm()
+
+    def _demographics_form(self):
+        """Optional anonymous demographics form (C3b)."""
+        from apps.demographics.forms import DemographicsForm
+
+        return DemographicsForm()
 
     # -- GET ------------------------------------------------------------
     def get(self, request, *args, **kwargs):

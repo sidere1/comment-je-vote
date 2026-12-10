@@ -32,6 +32,24 @@
       <a class="primary-action" href="{{ encourage_link }}">{% trans "Partager le lien de participation" %}</a>
     </div>
   </aside>
+  <section class="demographics-block" aria-labelledby="demographics-title">
+    <h2 id="demographics-title">{% trans "Questionnaire facultatif" %}</h2>
+    <p class="hint">
+      {% trans "Pour mieux comprendre la composition de l'échantillon, vous pouvez répondre à quelques questions anonymes (facultatif). Ces réponses ne sont jamais reliées à votre vote." %}
+    </p>
+    <form method="post" action="{% url 'demographics:submit_demographics' period.slug %}">
+      {% csrf_token %}
+      <input type="hidden" name="demographics" value="1">
+      <fieldset>
+        {% for field in demographics_form %}
+          <div class="form-field">
+            {{ field.label_tag }}{{ field }}
+          </div>
+        {% endfor %}
+      </fieldset>
+      <button type="submit" class="primary-action">{% trans "Envoyer" %}</button>
+    </form>
+  </section>
 {% endif %}
 
 {% if period.is_accepting_new_ballots %}
