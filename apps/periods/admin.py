@@ -2,6 +2,11 @@ from django.contrib import admin
 from django.utils.translation import gettext as _
 
 from apps.audit.services import record, summarise
+from apps.ballots.abuse import (
+    COUNTER_HONEYPOT,
+    COUNTER_RATE_LIMITED,
+    read_counter,
+)
 from apps.candidates.models import PeriodCandidate
 from apps.counting.models import MethodConfiguration
 from apps.results.services import refresh_period
@@ -62,6 +67,8 @@ class VotingPeriodAdmin(admin.ModelAdmin):
         "first_round_threshold",
         "alternative_publication_threshold",
         "published_at",
+        "honeypot_count",
+        "rate_limited_count",
         "created_at",
     )
     list_filter = ("status", "created_at")
@@ -74,6 +81,18 @@ class VotingPeriodAdmin(admin.ModelAdmin):
         "mark_archived",
         "run_recount_now",
     )
+
+    def honeypot_count(self, obj):
+        return read_counter(obj, COUNTER_HONEYPOT)
+
+    honeypot_count.short_description = _("Honeypots détectés")
+    honeypot_count.admin_order_field = None
+
+    def rate_limited_count(self, obj):
+        return read_counter(obj, COUNTER_RATE_LIMITED)
+
+    rate_limited_count.short_description = _("Tentatives limitées")
+    rate_limited_count.admin_order_field = None
 
     def save_model(self, request, obj, form, change):
         # Capture the pre-save state (old period fields and old inlines) so

@@ -61,6 +61,19 @@ templates/     # Gabarits FR/EN
 static/        # CSS / JS
 ```
 
+## Abus et mesures de protection
+
+- **Limitation de débit** des soumissions de bulletin via `django-ratelimit`,
+  **clé basée sur le participant lié à la session** (jamais l'adresse IP), afin
+  de ne pas pénaliser plusieurs personnes partageant un même appareil. Seuil
+  configurable via `BALLOT_RATELIMIT_RATE` (défaut : `20/m`).
+- **Champ honeypot** invisible sur chaque formulaire de vote : s'il est rempli,
+  la soumission est ignorée silencieusement (aucun bulletin ni décompte).
+- **Compteurs de surveillance** (sans donnée personnelle) exposés dans
+  l'admin (colonnes du changelist des périodes) : honeypots détectés et
+  tentatives limitées.
+
+
 ## Tâches planifiées (cron / systemd)
 
 Deux commandes de gestion sont conçues pour être appelées par le planificateur

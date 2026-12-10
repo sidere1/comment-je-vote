@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 15:42+0000\n"
+"POT-Creation-Date: 2026-12-10 15:56+0000\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: Comment je vote team\n"
 "Language-Team: English <LL@li.org>\n"
@@ -70,61 +70,65 @@ msgstr "audit event"
 msgid "audit events"
 msgstr "audit events"
 
-#: apps/ballots/forms.py:41 apps/ballots/forms.py:73
+#: apps/ballots/abuse.py:119
+msgid "Trop de tentatives de vote sur cet appareil pour le moment. Veuillez patienter quelques instants puis réessayer."
+msgstr "Too many voting attempts from this device right now. Please wait a moment and try again."
+
+#: apps/ballots/forms.py:51 apps/ballots/forms.py:86
 msgid "Votre choix"
 msgstr "Your choice"
 
-#: apps/ballots/forms.py:42
+#: apps/ballots/forms.py:52
 msgid "Sélectionnez un candidat ou le vote blanc."
 msgstr "Select a candidate or cast a blank vote."
 
-#: apps/ballots/forms.py:50 apps/ballots/forms.py:115 apps/ballots/forms.py:157
-#: apps/ballots/forms.py:170 apps/ballots/forms.py:212
+#: apps/ballots/forms.py:63 apps/ballots/forms.py:128 apps/ballots/forms.py:170
+#: apps/ballots/forms.py:183 apps/ballots/forms.py:225
 msgid "Vote blanc"
 msgstr "Blank vote"
 
-#: apps/ballots/forms.py:74
+#: apps/ballots/forms.py:87
 msgid "Sélectionnez un candidat."
 msgstr "Select a candidate."
 
-#: apps/ballots/forms.py:103
+#: apps/ballots/forms.py:116
 msgid "Candidats que vous approuvez"
 msgstr "Candidates you approve"
 
-#: apps/ballots/forms.py:126
+#: apps/ballots/forms.py:139
 msgid "Rang"
 msgstr "Rank"
 
-#: apps/ballots/forms.py:127
+#: apps/ballots/forms.py:140
 msgid "1 = votre premier choix"
 msgstr "1 = your first choice"
 
-#: apps/ballots/forms.py:139
+#: apps/ballots/forms.py:152
 msgid "Chaque rang ne doit être utilisé qu'une seule fois."
 msgstr "Each rank must be used only once."
 
-#: apps/ballots/forms.py:185
+#: apps/ballots/forms.py:198
 #, python-format
 msgid "Note entre %(lo)s et %(hi)s"
 msgstr "Score between %(lo)s and %(hi)s"
 
-#: apps/ballots/forms.py:201
+#: apps/ballots/forms.py:214
 msgid "À rejeter"
 msgstr "To reject"
 
-#: apps/ballots/forms.py:202
+#: apps/ballots/forms.py:215
 msgid "Insuffisant"
 msgstr "Insufficient"
 
-#: apps/ballots/forms.py:203
+#: apps/ballots/forms.py:216
 msgid "Passable"
 msgstr "Fair"
 
-#: apps/ballots/forms.py:204
+#: apps/ballots/forms.py:217
 msgid "Bien"
 msgstr "Good"
 
-#: apps/ballots/forms.py:205
+#: apps/ballots/forms.py:218
 msgid "Très bien"
 msgstr "Very good"
 
@@ -599,49 +603,59 @@ msgstr "session expires at"
 msgid "participants"
 msgstr "participants"
 
-#: apps/periods/admin.py:116
+#: apps/periods/admin.py:88
+msgid "Honeypots détectés"
+msgstr "Honeypots detected"
+
+#: apps/periods/admin.py:94
+#, fuzzy
+#| msgid "Principales limites"
+msgid "Tentatives limitées"
+msgstr "Rate-limited attempts"
+
+#: apps/periods/admin.py:135
 msgid "Passer en programme"
 msgstr "Set to scheduled"
 
-#: apps/periods/admin.py:121
+#: apps/periods/admin.py:140
 #, python-format
 msgid "%(count)d période(s) passée(s) en « programmée »."
 msgstr "%(count)d period(s) set to “scheduled”."
 
-#: apps/periods/admin.py:125
+#: apps/periods/admin.py:144
 msgid "Ouvrir le vote"
 msgstr "Open voting"
 
-#: apps/periods/admin.py:130
+#: apps/periods/admin.py:149
 #, python-format
 msgid "%(count)d période(s) ouverte(s) au vote."
 msgstr "%(count)d period(s) opened to voting."
 
-#: apps/periods/admin.py:133
+#: apps/periods/admin.py:152
 msgid "Fermer les votes"
 msgstr "Close voting"
 
-#: apps/periods/admin.py:138
+#: apps/periods/admin.py:157
 #, python-format
 msgid "%(count)d période(s) fermée(s) au vote."
 msgstr "%(count)d period(s) closed to voting."
 
-#: apps/periods/admin.py:141
+#: apps/periods/admin.py:160
 #, fuzzy
 #| msgid "Archived"
 msgid "Archiver"
 msgstr "Archive"
 
-#: apps/periods/admin.py:146
+#: apps/periods/admin.py:165
 #, python-format
 msgid "%(count)d période(s) archivée(s)."
 msgstr "%(count)d period(s) archived."
 
-#: apps/periods/admin.py:149
+#: apps/periods/admin.py:168
 msgid "Relancer le décompte maintenant"
 msgstr "Run recount now"
 
-#: apps/periods/admin.py:164
+#: apps/periods/admin.py:183
 #, python-format
 msgid "Relance du décompte pour %(count)d période(s)."
 msgstr "Recount run for %(count)d period(s)."
@@ -698,7 +712,7 @@ msgstr "Encourages strategic voting: expressing something other than your true p
 msgid "Le vainqueur peut ne recueillir qu'une minorité des voix."
 msgstr "The winner may receive only a minority of the votes."
 
-#: apps/periods/methods_content.py:69 apps/periods/views.py:127
+#: apps/periods/methods_content.py:69 apps/periods/views.py:136
 msgid "Vote par approbation"
 msgstr "Approval voting"
 
@@ -766,7 +780,7 @@ msgstr "Requires more effort from the participant."
 msgid "L'ordre du classement peut influencer le résultat plus que ne le suggère le premier choix."
 msgstr "The order of the ranking can affect the outcome more than the first choice suggests."
 
-#: apps/periods/methods_content.py:125 apps/periods/views.py:129
+#: apps/periods/methods_content.py:125 apps/periods/views.py:138
 msgid "Vote par note"
 msgstr "Score voting"
 
@@ -802,7 +816,7 @@ msgstr "Sensitive to the scoring scale used and how it is presented."
 msgid "Les notes non renseignées ne sont pas prises en compte, ce qui limite la comparaison directe entre candidats."
 msgstr "Unanswered scores are not counted, which limits direct comparison between candidates."
 
-#: apps/periods/methods_content.py:153 apps/periods/views.py:130
+#: apps/periods/methods_content.py:153 apps/periods/views.py:139
 msgid "Jugement majoritaire"
 msgstr "Majority judgment"
 
@@ -938,35 +952,35 @@ msgstr "created by"
 msgid "voting periods"
 msgstr "voting periods"
 
-#: apps/periods/views.py:126
+#: apps/periods/views.py:135
 msgid "Vote uninominal (un tour)"
 msgstr "First-past-the-post (one round)"
 
-#: apps/periods/views.py:128
+#: apps/periods/views.py:137
 msgid "Vote alternatif (second choix)"
 msgstr "Instant-runoff (second choice)"
 
-#: apps/periods/views.py:131 templates/periods/period_detail.html:59
+#: apps/periods/views.py:140 templates/periods/period_detail.html:59
 msgid "Scrutin à deux tours"
 msgstr "Two-round ballot"
 
-#: apps/periods/views.py:353
+#: apps/periods/views.py:376
 msgid "Vous avez déjà voté pour cette méthode."
 msgstr "You have already voted using this method."
 
-#: apps/periods/views.py:355 apps/periods/views.py:411
+#: apps/periods/views.py:378 apps/periods/views.py:434
 msgid "La période n'accepte plus de votes."
 msgstr "This period is no longer accepting votes."
 
-#: apps/periods/views.py:359 apps/periods/views.py:422
+#: apps/periods/views.py:382 apps/periods/views.py:445
 msgid "Votre vote a bien été enregistré."
 msgstr "Your vote has been recorded."
 
-#: apps/periods/views.py:382 apps/periods/views.py:387
+#: apps/periods/views.py:405 apps/periods/views.py:410
 msgid "Le second tour n'est pas encore ouvert."
 msgstr "The second round is not open yet."
 
-#: apps/periods/views.py:409
+#: apps/periods/views.py:432
 msgid "Vous avez déjà voté à ce tour."
 msgstr "You have already voted in this round."
 

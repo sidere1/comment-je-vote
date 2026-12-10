@@ -16,6 +16,15 @@ from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
+from apps.ballots.abuse import (
+    COUNTER_HONEYPOT,
+    COUNTER_RATE_LIMITED,
+    _RATE_LIMITED_MSG,
+    bump_counter,
+    honeypot_filled,
+    is_ballot_limited,
+)
+
 from apps.ballots.forms import (
     ApprovalBallotForm,
     IRVBallotForm,
@@ -318,6 +327,20 @@ class PeriodDetailView(TemplateView):
     # -- POST -----------------------------------------------------------
     def post(self, request, *args, **kwargs):
         period = self.get_period()
+
+        # Honeypot filled -> silent drop: no ballot, no recount, no message.
+        if honeypot_filled(request.POST):
+            bump_counter(period, COUNTER_HONEYPOT)
+            return self.render_to_response(self._page_context())
+
+        # Rate limit keyed on the session participant (never IP). Called
+        # directly (not via the class-decorator form, which binds ``self``).
+        limited = is_ballot_limited(request, period)
+        if limited:
+            bump_counter(period, COUNTER_RATE_LIMITED)
+            messages.error(request, _RATE_LIMITED_MSG)
+            return self.render_to_response(self._page_context())
+
         method_code = request.POST.get("method", "")
         if method_code == "two_round":
             return self._post_two_round(request, period)

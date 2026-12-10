@@ -161,3 +161,10 @@ NOTIFICATION_ENCRYPTION_KEY = env("NOTIFICATION_ENCRYPTION_KEY", "")
 # a failed request is retained before being deleted.
 NOTIFY_MAX_ATTEMPTS = 5
 NOTIFY_DELETE_AFTER_DAYS = 7
+
+# --- Abuse controls (app: ballots) -----------------------------------------
+
+# Ballot-submission rate limit, keyed on the session participant (not IP),
+# applied to POSTs on the ballot page. Format "N/period" with period in
+# s/m/h/d.
+BALLOT_RATELIMIT_RATE = "20/m"

@@ -11,6 +11,7 @@ from __future__ import annotations
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from apps.ballots.abuse import HONEYPOT_FIELD
 from apps.ballots.validation import BallotValidationError
 
 # Sentinel choice value for an explicit blank plurality vote.
@@ -24,6 +25,15 @@ class _CandidateBallotFormMixin:
         super().__init__(*args, **kwargs)
         self._candidates = list(candidates or [])
         self.method_code = method_code
+        self._add_honeypot()
+
+    def _add_honeypot(self):
+        """Hidden honeypot field: a bot filling it is silently dropped."""
+        self.fields[HONEYPOT_FIELD] = forms.CharField(
+            widget=forms.HiddenInput,
+            required=False,
+            label="",
+        )
 
     def id_choices(self):
         return [(str(c.id), c.display_name) for c in self._candidates]
@@ -46,6 +56,9 @@ class PluralityBallotForm(forms.Form):
         super().__init__(*args, **kwargs)
         self._candidates = list(candidates or [])
         self.method_code = method_code
+        self.fields[HONEYPOT_FIELD] = forms.CharField(
+            widget=forms.HiddenInput, required=False, label="",
+        )
         choices = [(str(c.id), c.display_name) for c in self._candidates]
         choices.append((BLANK_CHOICE_VALUE, _("Vote blanc")))
         self.fields["choices"].choices = choices
