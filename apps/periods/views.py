@@ -445,6 +445,7 @@ class PeriodResultsView(TemplateView):
             "period": period,
             "results": results,
             "condorcet": _condorcet_summary(period, name_map),
+            "cross_method": _cross_method_table(results, name_map, period),
         })
         return context
 
@@ -521,7 +522,7 @@ def _summarise_method(period, method_code, run, name_map, labels):
     if method_code == "two_round":
         base = _summarise_two_round(run, outcome, name_map)
     else:
-        base = _summarise_single(run, outcome, name_map)
+        base = _summarise_single(period, method_code, outcome, name_map)
     base["method_code"] = method_code
     base["label"] = labels.get(method_code, method_code)
     base["ready"] = method_is_ready_for_publication(period, method_code)
@@ -534,6 +535,7 @@ def _summarise_method(period, method_code, run, name_map, labels):
         "run_at": run.created_at,
         "published_at": run.published_at,
     }
+    base["cells"] = _cells_for(period, method_code, outcome, name_map)
     base["run"] = run
     return base
 
@@ -542,10 +544,10 @@ def _names(name_map, candidate_ids):
     return [name_map.get(str(i), str(i)) for i in (candidate_ids or [])]
 
 
-def _summarise_single(run, outcome, name_map):
+def _summarise_single(period, method_code, outcome, name_map):
     winner_id = outcome.get("winner")
     counts = outcome.get("counts") or []
-    return {
+    base = {
         "two_round": False,
         "winner_name": name_map.get(str(winner_id)) if winner_id else None,
         "valid_ballots": outcome.get("valid_ballots"),
@@ -560,6 +562,8 @@ def _summarise_single(run, outcome, name_map):
             for c in counts
         ],
     }
+    base["detail"] = _method_detail(period, method_code, outcome, name_map)
+    return base
 
 
 def _summarise_two_round(run, outcome, name_map):
@@ -606,4 +610,203 @@ def _summarise_two_round(run, outcome, name_map):
             if second
             else None
         ),
+    }
+
+
+def _method_detail(period, method_code, outcome, name_map):
+    """Per-method detailed sections beyond the shared totals (B3)."""
+    if method_code == "irv":
+        return _irv_detail(outcome, name_map)
+    if method_code == "majority_judgment":
+        return _mj_detail(outcome, name_map)
+    if method_code == "score":
+        return _score_detail(outcome, name_map)
+    return {"kind": "counts"}
+
+
+def _irv_detail(outcome, name_map):
+    all_rounds = outcome.get("rounds") or []
+    n_rounds = len(all_rounds)
+    rounds = []
+    for r in all_rounds:
+        tally = sorted(
+            (
+                {"name": name_map.get(str(k), str(k)), "count": v}
+                for k, v in (r.get("tally") or {}).items()
+            ),
+            key=lambda row: -row["count"],
+        )
+        transfers = []
+        for key, count in (r.get("transfers") or {}).items():
+            parts = str(key).split("|")
+            src = parts[0] if parts else ""
+            dst = parts[1] if len(parts) > 1 else ""
+            transfers.append({
+                "from": name_map.get(str(src), str(src)),
+                "to": name_map.get(str(dst), str(dst)),
+                "count": count,
+            })
+        rounds.append({
+            "number": r.get("round_number"),
+            "active_votes": r.get("active_votes"),
+            "threshold": r.get("threshold"),
+            "exhausted": r.get("exhausted"),
+            "eliminated": [
+                name_map.get(str(c), str(c)) for c in (r.get("eliminated") or [])
+            ],
+            "tally": tally,
+            "transfers": transfers,
+            "is_final": r.get("round_number") == n_rounds,
+        })
+    return {
+        "kind": "irv",
+        "rounds": rounds,
+        "exhausted_ballots": outcome.get("exhausted_ballots"),
+        "terminal_tie": bool(outcome.get("terminal_tie")),
+    }
+
+
+def _mj_detail(outcome, name_map):
+    grade_levels = outcome.get("grade_levels") or []
+    candidates = []
+    for c in outcome.get("candidates") or []:
+        tally = list(c.get("tally") or [])
+        if grade_levels:
+            distribution = [
+                {
+                    "grade": str(g),
+                    "count": tally[i] if i < len(tally) else 0,
+                }
+                for i, g in enumerate(grade_levels)
+            ]
+        else:
+            distribution = [
+                {"grade": str(i), "count": v} for i, v in enumerate(tally)
+            ]
+        candidates.append({
+            "name": name_map.get(str(c.get("candidate")), str(c.get("candidate"))),
+            "ungraded": bool(c.get("ungraded")),
+            "median_grade": c.get("median_grade_code"),
+            "total": c.get("total"),
+            "distribution": distribution,
+        })
+    return {
+        "kind": "majority_judgment",
+        "candidates": candidates,
+        "grade_levels": [str(g) for g in grade_levels],
+    }
+
+
+def _score_detail(outcome, name_map):
+    return {
+        "kind": "score",
+        "candidates": [
+            {
+                "name": name_map.get(str(c.get("candidate")), str(c.get("candidate"))),
+                "average": c.get("average"),
+                "n_scores": c.get("n_scores"),
+                "total": c.get("total"),
+            }
+            for c in outcome.get("candidates") or []
+        ],
+        "scale_min": outcome.get("scale_min"),
+        "scale_max": outcome.get("scale_max"),
+    }
+
+
+def _irv_ranks(outcome):
+    """Final placement per candidate for IRV (winner = 1)."""
+    winner = outcome.get("winner")
+    eliminated = [
+        str(c)
+        for r in (outcome.get("rounds") or [])
+        for c in (r.get("eliminated") or [])
+    ]
+    rank = {}
+    if winner is not None:
+        rank[str(winner)] = 1
+    place = 2
+    # Last eliminated placed best among the losers.
+    for cid in reversed(eliminated):
+        if cid not in rank:
+            rank[cid] = place
+            place += 1
+    return rank
+
+
+def _cells_for(period, method_code, outcome, name_map):
+    """Per-candidate comparable cells for the cross-method table."""
+    ids = [str(pc.id) for pc in period.candidates.all()]
+    empty = {"value": None, "text": "—", "winner": False}
+    winner_id = str(outcome["winner"]) if outcome.get("winner") else None
+    cells = {}
+
+    if method_code in ("plurality", "approval"):
+        for c in outcome.get("counts") or []:
+            cid = str(c.get("candidate"))
+            pct = c.get("percentage")
+            cells[cid] = {
+                "value": pct if pct is not None else c.get("count"),
+                "text": f"{pct:.1f}%" if pct is not None else str(c.get("count", 0)),
+                "winner": cid == winner_id,
+            }
+    elif method_code == "score":
+        for c in outcome.get("candidates") or []:
+            cid = str(c.get("candidate"))
+            avg = c.get("average")
+            cells[cid] = {
+                "value": avg,
+                "text": f"{avg:.2f}" if avg is not None else "—",
+                "winner": cid == winner_id,
+            }
+    elif method_code == "majority_judgment":
+        for c in outcome.get("candidates") or []:
+            cid = str(c.get("candidate"))
+            cells[cid] = {
+                "value": c.get("median_index"),
+                "text": c.get("median_grade_code") if not c.get("ungraded") else "—",
+                "winner": cid == winner_id,
+            }
+    elif method_code == "irv":
+        for cid, rank in _irv_ranks(outcome).items():
+            cells[cid] = {
+                "value": rank,
+                "text": {1: "1", 2: "2", 3: "3"}.get(rank, str(rank)),
+                "winner": cid == winner_id,
+            }
+    elif method_code == "two_round":
+        first_winner = (
+            str(outcome["first_round_winner"]) if outcome.get("first_round_winner") else None
+        )
+        second_round = {str(c) for c in (outcome.get("second_round_candidates") or [])}
+        has_second = bool(outcome.get("second_round_candidates"))
+        for cid in ids:
+            if cid == winner_id:
+                text = "Élu(e)"
+            elif first_winner and cid == first_winner and not has_second:
+                text = "Élu(e)"
+            elif cid in second_round:
+                text = "2e tour"
+            else:
+                text = "—"
+            cells[cid] = {"value": None, "text": text, "winner": cid == winner_id}
+
+    return {cid: cells.get(cid, empty) for cid in ids}
+
+
+def _cross_method_table(results, name_map, period):
+    """Candidate-centred comparison table across all enabled methods."""
+    ids = [str(pc.id) for pc in period.candidates.all()]
+    return {
+        "methods": results,
+        "rows": [
+            {
+                "name": name_map.get(cid, cid),
+                "cells": [
+                    r["cells"].get(cid) or {"text": "—", "value": None, "winner": False}
+                    for r in results
+                ],
+            }
+            for cid in ids
+        ],
     }

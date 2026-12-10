@@ -18,6 +18,37 @@
   </p>
 {% endif %}
 
+{% if cross_method.rows %}
+<section class="cross-method" aria-labelledby="cross-method-title">
+  <h2 id="cross-method-title">{% trans "Comparaison des modes de scrutin" %}</h2>
+  <p class="hint">
+    {% trans "Le même scrutin compte avec des règles différentes : le « vainqueur » dépend de la méthode." %}
+  </p>
+  <table class="cross-method-table">
+    <thead>
+      <tr>
+        <th scope="col">{% trans "Candidat" %}</th>
+        {% for m in cross_method.methods %}
+          <th scope="col">{{ m.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in cross_method.rows %}
+        <tr>
+          <th scope="row">{{ row.name }}</th>
+          {% for cell in row.cells %}
+            <td class="{% if cell.winner %}cell-winner{% endif %}">
+              {% if cell.winner %}<span class="sr-only">{% trans "gagnant" %} — </span>{% endif %}{{ cell.text }}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
 <section class="results-list" aria-label="{% trans 'Résultats par mode de scrutin' %}">
   {% for result in results %}
     <article class="result-card {% if not result.ready %}result-pending{% endif %}">
@@ -130,6 +161,84 @@
               </li>
             {% endfor %}
           </ol>
+        {% endif %}
+
+        {% if result.detail.kind == "irv" %}
+          <h3>{% trans "Décompte par tour (vote alternatif)" %}</h3>
+          {% for round in result.detail.rounds %}
+            <div class="irv-round">
+              <h4>{% blocktrans with n=round.number %}Tour {{ n }}{% endblocktrans %}</h4>
+              <p class="hint">
+                {% trans "Votes actifs :" %} {{ round.active_votes }} —
+                {% trans "majorité :" %} {{ round.threshold }}
+                {% if round.exhausted %}&nbsp;·&nbsp;{% trans "épuisés :" %} {{ round.exhausted }}{% endif %}
+              </p>
+              <ol class="result-ranking" start="1">
+                {% for row in round.tally %}
+                  <li class="result-row">
+                    <span class="result-row-name">{{ row.name }}</span>
+                    <span class="result-row-count">{{ row.count }}</span>
+                  </li>
+                {% endfor %}
+              </ol>
+              {% if round.eliminated and not round.is_final %}
+                <p class="pending-note">{% trans "Éliminé·e·s :" %} {{ round.eliminated|join:", " }}</p>
+              {% endif %}
+              {% if round.transfers %}
+                <ul class="transfer-list">
+                  {% for t in round.transfers %}
+                    <li>{{ t.from }} &rarr; {{ t.to }} : {{ t.count }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if round.is_final and result.winner_name %}
+                <p class="winner">{% trans "Vainqueur :" %} <strong>{{ result.winner_name }}</strong></p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% elif result.detail.kind == "score" %}
+          <h3>{% trans "Détail des scores" %}</h3>
+          <p class="hint">
+            {% blocktrans with lo=result.detail.scale_min hi=result.detail.scale_max %}
+              Échelle : {{ lo }} à {{ hi }}. La moyenne par candidat et le nombre de votes sont affichés.
+            {% endblocktrans %}
+          </p>
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th scope="col">{% trans "Candidat" %}</th>
+                <th scope="col">{% trans "Moyenne" %}</th>
+                <th scope="col">{% trans "Votes" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in result.detail.candidates %}
+                <tr>
+                  <th scope="row">{{ c.name }}</th>
+                  <td>{{ c.average|default:"—" }}</td>
+                  <td>{{ c.n_scores }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% elif result.detail.kind == "majority_judgment" %}
+          <h3>{% trans "Distribution des mentions" %}</h3>
+          {% for c in result.detail.candidates %}
+            <h4>{{ c.name }}</h4>
+            {% if c.ungraded %}
+              <p class="pending-note">{% trans "Non noté·e (aucune mention)." %}</p>
+            {% else %}
+              <p class="hint">
+                {% trans "Mention majoritaire :" %}
+                <strong>{{ c.median_grade }}</strong>
+              </p>
+            {% endif %}
+            <ul class="mj-distribution">
+              {% for d in c.distribution %}
+                <li>{{ d.grade }} : {{ d.count }}</li>
+              {% endfor %}
+            </ul>
+          {% endfor %}
         {% endif %}
       {% else %}
         <p class="pending-note">
