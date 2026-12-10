@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ period.title }}{% endblock %}
+
+{% block content %}
+<div class="period-header">
+  <p class="breadcrumb"><a href="{% url 'periods:home' %}">&larr; {% trans "Accueil" %}</a></p>
+  <h1>{{ period.title }}</h1>
+  {% if period.is_accepting_new_ballots %}
+    <p class="badge badge-open">{% trans "Votes ouverts" %}</p>
+  {% else %}
+    <p class="badge badge-closed">{% trans "Votes fermés" %}</p>
+  {% endif %}
+</div>
+
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% if period.is_accepting_new_ballots %}
+  <section class="vote-block" aria-labelledby="plurality-title">
+    <h2 id="plurality-title">{% trans "Vote uninominal (un tour)" %}</h2>
+    <p class="hint">{% trans "Choisissez un seul candidat, ou votez blanc." %}</p>
+
+    {% if form.errors %}
+      <div class="form-errors" role="alert">
+        {% for error in form.choices.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'periods:period_detail' period.slug %}">
+      {% csrf_token %}
+      <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
+      <fieldset>
+        <legend class="sr-only">{{ form.choices.label }}</legend>
+        {% for radio in form.choices %}
+          <label class="candidate-option">
+            {{ radio.tag }}
+            <span>{{ radio.choice_label }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <button type="submit" class="primary-action">{% trans "Voter" %}</button>
+    </form>
+  </section>
+{% endif %}
+{% endblock %}

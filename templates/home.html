@@ -9,6 +9,20 @@
   <p class="subtitle">
     {% trans "Une même élection, plusieurs façons de voter, plusieurs résultats possibles." %}
   </p>
-  <a class="primary-action" href="#">{% trans "Participer à l'expérience" %}</a>
 </div>
+
+<section class="period-list" aria-label="{% trans 'Périodes de vote ouvertes' %}">
+  <h2>{% trans "Périodes de vote" %}</h2>
+  {% if periods %}
+    <ul>
+      {% for period in periods %}
+        <li>
+          <a href="{% url 'periods:period_detail' period.slug %}">{{ period.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{% trans "Aucune période de vote ouverte pour le moment." %}</p>
+  {% endif %}
+</section>
 {% endblock %}
