@@ -177,6 +177,26 @@
   </section>
 {% endif %}
 
+<section class="notify-block" aria-labelledby="notify-title">
+  <h2 id="notify-title">{% trans "Être notifié(e) à la publication des résultats" %}</h2>
+  <p class="hint">
+    {% trans "Laissez-nous votre adresse e-mail : vous serez averti(e) dès que les résultats de ce sondage seront publiés. Votre adresse est chiffrée et supprimée après l'envoi." %}
+  </p>
+  {% if notify_form.non_field_errors %}
+    <div class="form-errors" role="alert">
+      {% for error in notify_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+  <form method="post" action="{% url 'notifications:create_notification_request' period.slug %}">
+    {% csrf_token %}
+    <div class="form-field">
+      {% if notify_form.email.errors %}{{ notify_form.email.errors }}{% endif %}
+      {{ notify_form.email.label_tag }}{{ notify_form.email }}
+    </div>
+    <button type="submit" class="primary-action">{% trans "M'avertir par e-mail" %}</button>
+  </form>
+</section>
+
 <p class="results-link">
   <a class="primary-action" href="{% url 'periods:period_results' period.slug %}">{% trans "Voir les résultats" %}</a>
 </p>

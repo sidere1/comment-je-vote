@@ -295,7 +295,14 @@ class PeriodDetailView(TemplateView):
         context["just_voted"] = "voted" in self.request.GET
         base_url = reverse("periods:period_detail", kwargs={"slug": self.get_period().slug})
         context["encourage_link"] = base_url
+        context["notify_form"] = self._notify_form()
         return context
+
+    def _notify_form(self):
+        """Optional \"notify me when results publish\" form (C3a)."""
+        from apps.notifications.forms import NotifyMeForm
+
+        return NotifyMeForm()
 
     # -- GET ------------------------------------------------------------
     def get(self, request, *args, **kwargs):

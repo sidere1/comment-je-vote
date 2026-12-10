@@ -14,6 +14,7 @@ urlpatterns = [
 urlpatterns += i18n_patterns(
     path("", include("apps.periods.urls", namespace="periods")),
     path("", include("apps.candidates.urls", namespace="candidates")),
+    path("", include("apps.notifications.urls", namespace="notifications")),
 )
 
 if settings.DEBUG:

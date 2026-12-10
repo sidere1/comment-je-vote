@@ -150,3 +150,14 @@ RESULTS_REFRESH_SECONDS = 300
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "noreply@example.invalid")
+
+# --- Publication notifications (app: notifications) ------------------------
+
+# Optional base64-encoded 32-byte key for AES-GCM encryption of stored
+# notification emails. When unset, derive from SECRET_KEY (dev/test default).
+NOTIFICATION_ENCRYPTION_KEY = env("NOTIFICATION_ENCRYPTION_KEY", "")
+
+# Retries before a notification request is scheduled for purge, and how long
+# a failed request is retained before being deleted.
+NOTIFY_MAX_ATTEMPTS = 5
+NOTIFY_DELETE_AFTER_DAYS = 7

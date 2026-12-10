@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 15:24+0000\n"
+"POT-Creation-Date: 2026-12-10 15:34+0000\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: Comment je vote team\n"
 "Language-Team: English <LL@li.org>\n"
@@ -400,6 +400,18 @@ msgstr "demographic response"
 msgid "demographic responses"
 msgstr "demographic responses"
 
+#: apps/notifications/forms.py:15
+msgid "Adresse e-mail"
+msgstr "Email address"
+
+#: apps/notifications/forms.py:17
+msgid "votre@adresse.fr"
+msgstr "your@address.fr"
+
+#: apps/notifications/forms.py:19 apps/notifications/views.py:26
+msgid "Merci de saisir une adresse e-mail valide."
+msgstr "Please enter a valid email address."
+
 #: apps/notifications/models.py:21
 msgid "Sending"
 msgstr "Sending"
@@ -440,6 +452,25 @@ msgstr "notification request"
 msgid "notification requests"
 msgstr "notification requests"
 
+#: apps/notifications/sending.py:146
+#, python-format
+msgid "Les résultats de « %(title)s » sont publiés"
+msgstr "The results of “%(title)s” are published"
+
+#: apps/notifications/sending.py:153
+#, python-format
+msgid ""
+"Bonjour,\n"
+"\n"
+"Les résultats du sondage « %(title)s » sont désormais publiés. Merci d'avoir participé !\n"
+"\n"
+"— comment-je-vote"
+msgstr "Hello,\n\nThe results of the survey “%(title)s” are now published. Thank you for participating!\n\n— comment-je-vote"
+
+#: apps/notifications/views.py:23
+msgid "Vous serez notifié(e) par e-mail à la publication des résultats."
+msgstr "You will be notified by email when the results are published."
+
 #: apps/participants/models.py:26
 msgid "created at"
 msgstr "created at"
@@ -456,49 +487,49 @@ msgstr "session expires at"
 msgid "participants"
 msgstr "participants"
 
-#: apps/periods/admin.py:66
+#: apps/periods/admin.py:116
 msgid "Passer en programme"
 msgstr "Set to scheduled"
 
-#: apps/periods/admin.py:71
+#: apps/periods/admin.py:121
 #, python-format
 msgid "%(count)d période(s) passée(s) en « programmée »."
-msgstr ""
+msgstr "%(count)d period(s) set to “scheduled”."
 
-#: apps/periods/admin.py:75
+#: apps/periods/admin.py:125
 msgid "Ouvrir le vote"
 msgstr "Open voting"
 
-#: apps/periods/admin.py:80
+#: apps/periods/admin.py:130
 #, python-format
 msgid "%(count)d période(s) ouverte(s) au vote."
-msgstr ""
+msgstr "%(count)d period(s) opened to voting."
 
-#: apps/periods/admin.py:83
+#: apps/periods/admin.py:133
 msgid "Fermer les votes"
 msgstr "Close voting"
 
-#: apps/periods/admin.py:88
+#: apps/periods/admin.py:138
 #, python-format
 msgid "%(count)d période(s) fermée(s) au vote."
-msgstr ""
+msgstr "%(count)d period(s) closed to voting."
 
-#: apps/periods/admin.py:91
+#: apps/periods/admin.py:141
 #, fuzzy
 #| msgid "Archived"
 msgid "Archiver"
 msgstr "Archive"
 
-#: apps/periods/admin.py:96
+#: apps/periods/admin.py:146
 #, python-format
 msgid "%(count)d période(s) archivée(s)."
-msgstr ""
+msgstr "%(count)d period(s) archived."
 
-#: apps/periods/admin.py:99
+#: apps/periods/admin.py:149
 msgid "Relancer le décompte maintenant"
 msgstr "Run recount now"
 
-#: apps/periods/admin.py:107
+#: apps/periods/admin.py:164
 #, python-format
 msgid "Relance du décompte pour %(count)d période(s)."
 msgstr "Recount run for %(count)d period(s)."
@@ -807,23 +838,23 @@ msgstr "Instant-runoff (second choice)"
 msgid "Scrutin à deux tours"
 msgstr "Two-round ballot"
 
-#: apps/periods/views.py:339
+#: apps/periods/views.py:346
 msgid "Vous avez déjà voté pour cette méthode."
 msgstr "You have already voted using this method."
 
-#: apps/periods/views.py:341 apps/periods/views.py:397
+#: apps/periods/views.py:348 apps/periods/views.py:404
 msgid "La période n'accepte plus de votes."
 msgstr "This period is no longer accepting votes."
 
-#: apps/periods/views.py:345 apps/periods/views.py:408
+#: apps/periods/views.py:352 apps/periods/views.py:415
 msgid "Votre vote a bien été enregistré."
 msgstr "Your vote has been recorded."
 
-#: apps/periods/views.py:368 apps/periods/views.py:373
+#: apps/periods/views.py:375 apps/periods/views.py:380
 msgid "Le second tour n'est pas encore ouvert."
 msgstr "The second round is not open yet."
 
-#: apps/periods/views.py:395
+#: apps/periods/views.py:402
 msgid "Vous avez déjà voté à ce tour."
 msgstr "You have already voted in this round."
 
@@ -1423,6 +1454,18 @@ msgid "Aucun mode de scrutin n'est actuellement ouvert au vote."
 msgstr "No voting system is currently open for voting."
 
 #: templates/periods/period_detail.html:181
+msgid "Être notifié(e) à la publication des résultats"
+msgstr "Get notified when the results are published"
+
+#: templates/periods/period_detail.html:183
+msgid "Laissez-nous votre adresse e-mail : vous serez averti(e) dès que les résultats de ce sondage seront publiés. Votre adresse est chiffrée et supprimée après l'envoi."
+msgstr "Leave us your email address: you will be alerted as soon as this survey's results are published. Your address is encrypted and deleted after sending."
+
+#: templates/periods/period_detail.html:196
+msgid "M'avertir par e-mail"
+msgstr "Notify me by email"
+
+#: templates/periods/period_detail.html:201
 msgid "Voir les résultats"
 msgstr "See the results"
 

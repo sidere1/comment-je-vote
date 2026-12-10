@@ -60,3 +60,31 @@ counting/      # Moteur de dépouillement pur (sans Django)
 templates/     # Gabarits FR/EN
 static/        # CSS / JS
 ```
+
+## Tâches planifiées (cron / systemd)
+
+Deux commandes de gestion sont conçues pour être appelées par le planificateur
+(par exemple `crontab`, une timer `systemd`, ou le périphérique CI/CD que vous
+choisissez) :
+
+```
+# Actualiser et publier les résultats (débouché : aucun si entrée inchangée).
+* * * * *  cd /chemin/vers/le-projet && .venv/bin/python manage.py recount_periods
+
+# Envoyer les notifications e-mail des périodes publiées et purger les
+# demandes expirées. Provider e-mail choisi au déploiement (Phase E).
+* * * * *  cd /chemin/vers/le-projet && .venv/bin/python manage.py send_notifications
+```
+
+`send_notifications` :
+
+- n'envoie que si la période a déjà des résultats publiés,
+- **supprime** immédiatement l'enregistrement après l'envoi (auto-delete),
+- en cas d'échec, incrémente `attempt_count` ; après `NOTIFY_MAX_ATTEMPTS`
+  (défaut : 5) l'enregistrement est conservé puis purgé après
+  `NOTIFY_DELETE_AFTER_DAYS` (défaut : 7 jours),
+- décrypte l'adresse uniquement au moment de l'envoi ; l'enregistrement ne
+  contient aucun identifiant de participant, de bulletin ou de session.
+
+`--dry-run` affiche combien de demandes seraient envoyées, sans rien écrire ni
+envoyer.
