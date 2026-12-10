@@ -1,0 +1,221 @@
+"""Counting runner.
+
+Application service that turns stored ballots into a reproducible
+``CalculationRun``:
+
+1. load and validate the method configuration,
+2. resolve the candidate universe and translate ballots into canonical
+   counting inputs,
+3. compute ``input_hash`` and ``configuration_hash``,
+4. run the pure counting function at a pinned ``algorithm_version``,
+5. serialise the result and store a **new** run (never overwriting an
+   earlier one) with optional publication.
+
+Reproducibility: identical inputs + configuration + algorithm version
+produce an identical ``result_payload`` and identical fingerprints. A
+correction to the algorithm bumps ``counting.VERSION``, which changes the
+configuration fingerprint and therefore always yields a distinct run.
+"""
+
+from __future__ import annotations
+
+from typing import List, Optional
+
+from django.db import transaction
+from django.utils import timezone
+
+import counting
+from apps.ballots.models import MethodCode, StageCode
+from apps.ballots.translation import (
+    CONDORCET,
+    IRV,
+    PLURALITY,
+    APPROVAL,
+    SCORE,
+    MAJORITY_JUDGMENT,
+    TWO_ROUND,
+    TranslationResult,
+    translate,
+)
+from apps.counting.models import MethodConfiguration
+from apps.counting.validation import (
+    ConfigurationError,
+    normalise_configuration,
+)
+from apps.results.fingerprints import (
+    configuration_fingerprint,
+    input_fingerprint,
+    sha256_text,
+)
+from apps.results.serializers import serialise_result
+from apps.results.models import CalculationRun
+
+from counting import (  # noqa: F401  (re-exported for the dispatcher)
+    approval_count,
+    condorcet_count,
+    irv_count,
+    mj_count,
+    plural_count,
+    score_count,
+    two_round_count,
+)
+
+# Condorcet is available in the counting engine and the translator, but the
+# persisted method codes (tech spec 4.4 and the model choices) enumerate only
+# the six ballot-collecting methods, so it is not a runner target.
+
+_SINGLE_STAGE = StageCode.SINGLE
+
+
+def run_count(period, method_code: str, *, created_by=None, publish: bool = False) -> CalculationRun:
+    """Count one method for a period and store a reproducible run."""
+    if method_code not in MethodCode.values:
+        raise ValueError(f"unsupported method_code: {method_code!r}")
+
+    cfg = _get_configuration(period, method_code)
+    config_norm = normalise_configuration(method_code, cfg.configuration or {})
+    algorithm_version = cfg.algorithm_version or counting.VERSION
+    config_hash = configuration_fingerprint(method_code, config_norm, algorithm_version)
+
+    if method_code == TWO_ROUND:
+        return _run_two_round(
+            period, method_code, config_norm, config_hash, algorithm_version,
+            created_by=created_by, publish=publish,
+        )
+
+    source = method_code
+    translation = translate(period, source, _SINGLE_STAGE)
+    return _run_single(
+        period, method_code, source, translation, config_norm,
+        config_hash, algorithm_version, created_by=created_by, publish=publish,
+    )
+
+
+def _run_single(period, method_code, source, translation: TranslationResult, config_norm, config_hash, algorithm_version, *, created_by, publish) -> CalculationRun:
+    input_hash = input_fingerprint(
+        method_code, translation.stage_code, translation.ballots,
+        translation.candidates, translation.stats,
+    )
+    result = _count_for(method_code, translation, config_norm)
+    payload = serialise_result(method_code, result)
+    cutoff = _input_cutoff(period, source, [translation.stage_code])
+    return _create_and_store(
+        period, method_code, algorithm_version, config_hash, input_hash,
+        cutoff, payload, created_by=created_by, publish=publish,
+    )
+
+
+def _run_two_round(period, method_code, config_norm, config_hash, algorithm_version, *, created_by, publish) -> CalculationRun:
+    round_1 = translate(period, TWO_ROUND, StageCode.ROUND_1)
+    round_2 = translate(period, TWO_ROUND, StageCode.ROUND_2)
+
+    first_ballots = list(round_1.ballots)
+    second_ballots = list(round_2.ballots)
+
+    # Input fingerprint covers both stages so it uniquely pins the run.
+    input_hash = sha256_text(
+        {
+            "method_code": method_code,
+            "stage_code": [StageCode.ROUND_1, StageCode.ROUND_2],
+            "first_ballots": first_ballots,
+            "second_ballots": second_ballots,
+            "candidates": round_1.candidates,
+            "stats": {"round_1": round_1.stats, "round_2": round_2.stats},
+        }
+    )
+
+    if first_ballots:
+        result = two_round_count(
+            first_ballots,
+            second_ballots or None,
+            candidates=list(round_1.candidates),
+            qualifying_places=config_norm["qualifying_places"],
+        )
+        payload = serialise_result(TWO_ROUND, result)
+    else:
+        # No first-round ballots at all: store an explicitly empty outcome.
+        payload = serialise_result(TWO_ROUND, None)
+
+    cutoff = _input_cutoff(period, TWO_ROUND, [StageCode.ROUND_1, StageCode.ROUND_2])
+    return _create_and_store(
+        period, method_code, algorithm_version, config_hash, input_hash,
+        cutoff, payload, created_by=created_by, publish=publish,
+    )
+
+
+def _count_for(method_code: str, translation: TranslationResult, config_norm: dict):
+    ballots = translation.ballots
+    candidates = translation.candidates
+    if method_code == PLURALITY:
+        return plural_count(ballots)
+    if method_code == APPROVAL:
+        return approval_count(ballots)
+    if method_code == IRV:
+        return irv_count(ballots, candidates=candidates)
+    if method_code == CONDORCET:
+        return condorcet_count(ballots, candidates=candidates)
+    if method_code == SCORE:
+        return score_count(
+            ballots,
+            scale_min=config_norm["scale_min"],
+            scale_max=config_norm["scale_max"],
+            candidates=candidates,
+        )
+    if method_code == MAJORITY_JUDGMENT:
+        return mj_count(
+            ballots,
+            config_norm["grade_levels"],
+            candidates=candidates,
+            favor_contestation=config_norm["favor_contestation"],
+        )
+    raise ConfigurationError(f"cannot count method {method_code!r}")
+
+
+def _get_configuration(period, method_code) -> MethodConfiguration:
+    """Return the method's configuration or create the default (unpersisted
+    callers always have one after ``get_or_create``)."""
+    cfg, _ = MethodConfiguration.objects.get_or_create(
+        period=period, method_code=method_code, defaults={"enabled": True}
+    )
+    return cfg
+
+
+def _input_cutoff(period, method_code, stage_codes) :
+    from apps.ballots.models import Ballot
+    latest = Ballot.objects.filter(
+        period=period, method_code=method_code, stage_code__in=stage_codes
+    )
+    last = latest.order_by("-submitted_at").values_list("submitted_at", flat=True).first()
+    return last if last is not None else timezone.now()
+
+
+@transaction.atomic
+def _create_and_store(period, method_code, algorithm_version, config_hash, input_hash, cutoff, payload, *, created_by, publish) -> CalculationRun:
+    if publish:
+        CalculationRun.objects.filter(period=period, method_code=method_code, is_published=True).update(is_published=False, published_at=None)
+    return CalculationRun.objects.create(
+        period=period,
+        method_code=method_code,
+        algorithm_version=algorithm_version,
+        configuration_hash=config_hash,
+        input_hash=input_hash,
+        input_cutoff_at=cutoff,
+        result_payload=payload,
+        created_by=created_by,
+        is_published=publish,
+        published_at=timezone.now() if publish else None,
+    )
+
+
+def publish_calculation_run(run: CalculationRun) -> CalculationRun:
+    """Mark ``run`` as the published result for its method, unpublishing
+    any earlier published run for the same method. Historical runs are
+    never deleted or rewritten."""
+    with transaction.atomic():
+        CalculationRun.objects.filter(
+            period=run.period, method_code=run.method_code, is_published=True
+        ).exclude(pk=run.pk).update(is_published=False, published_at=None)
+        run.is_published = True
+        run.published_at = timezone.now()
+        run.save(update_fields=["is_published", "published_at", "updated_at"])
+    return run
