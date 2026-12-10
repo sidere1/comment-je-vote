@@ -31,7 +31,8 @@ def test_plurality_vote_persists_and_redirects(client):
     period = make_period_open()
     c = make_candidate(period, "Alpha")
     response = client.post(
-        _detail_url(period), {"choices": str(c.id), "idempotency_key": "key-1"}
+        _detail_url(period),
+        {"method": "plurality", "choices": str(c.id), "idempotency_key": "key-1"},
     )
     assert response.status_code == 302
     assert Ballot.objects.filter(period=period, method_code="plurality").count() == 1
@@ -48,7 +49,7 @@ def test_plurality_blank_vote(client):
     make_candidate(period, "Alpha")
     response = client.post(
         _detail_url(period),
-        {"choices": "__blank__", "idempotency_key": "key-blank"},
+        {"method": "plurality", "choices": "__blank__", "idempotency_key": "key-blank"},
     )
     assert response.status_code == 302
     ballot = Ballot.objects.get(period=period, method_code="plurality")
@@ -56,16 +57,50 @@ def test_plurality_blank_vote(client):
 
 
 @pytest.mark.django_db
+def test_approval_vote_persists(client):
+    period = make_period_open()
+    alpha = make_candidate(period, "Alpha")
+    bravo = make_candidate(period, "Bravo")
+    response = client.post(
+        _detail_url(period),
+        {
+            "method": "approval",
+            "approved": [str(alpha.id), str(bravo.id)],
+            "idempotency_key": "key-approval",
+        },
+    )
+    assert response.status_code == 302
+    ballot = Ballot.objects.get(period=period, method_code="approval")
+    assert ballot.is_blank is False
+    approved = {str(e.period_candidate_id) for e in ballot.entries.all()}
+    assert approved == {str(alpha.id), str(bravo.id)}
+
+
+@pytest.mark.django_db
+def test_period_page_renders_each_method_block(client):
+    period = make_period_open()
+    make_candidate(period, "Alpha")
+    body = _text(client.get(_detail_url(period)))
+    assert "Vote par approbation" in body
+    assert "Jugement majoritaire" in body
+    # Each block carries its method in a hidden field.
+    assert 'name="method" value="plurality"' in body
+    assert 'name="method" value="majority_judgment"' in body
+
+
+@pytest.mark.django_db
 def test_second_vote_shows_messages_without_duplicate(client):
     period = make_period_open()
     c = make_candidate(period, "Alpha")
     first = client.post(
-        _detail_url(period), {"choices": str(c.id), "idempotency_key": "key-1"}
+        _detail_url(period),
+        {"method": "plurality", "choices": str(c.id), "idempotency_key": "key-1"},
     )
     assert first.status_code == 302
     # A retry with the same idempotency key is idempotent.
     retry = client.post(
-        _detail_url(period), {"choices": str(c.id), "idempotency_key": "key-1"}
+        _detail_url(period),
+        {"method": "plurality", "choices": str(c.id), "idempotency_key": "key-1"},
     )
     assert retry.status_code == 302
     assert Ballot.objects.filter(period=period, method_code="plurality").count() == 1

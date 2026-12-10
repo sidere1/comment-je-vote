@@ -23,32 +23,57 @@
 {% endif %}
 
 {% if period.is_accepting_new_ballots %}
-  <section class="vote-block" aria-labelledby="plurality-title">
-    <h2 id="plurality-title">{% trans "Vote uninominal (un tour)" %}</h2>
-    <p class="hint">{% trans "Choisissez un seul candidat, ou votez blanc." %}</p>
+  <section class="vote-blocks" aria-label="{% trans 'Modes de scrutin' %}">
+    {% for block in ballot_blocks %}
+      <div class="vote-block" aria-labelledby="method-{{ block.method_code }}-title">
+        <h2 id="method-{{ block.method_code }}-title">{{ block.label }}</h2>
+        <p class="hint">
+          {% if block.method_code == "plurality" %}
+            {% trans "Choisissez un seul candidat, ou votez blanc." %}
+          {% elif block.method_code == "approval" %}
+            {% trans "Approuvez autant de candidats que vous le souhaitez." %}
+          {% elif block.method_code == "irv" %}
+            {% trans "Classez les candidats : 1 = votre premier choix. Vous pouvez ne classer qu'une partie." %}
+          {% elif block.method_code == "score" %}
+            {% trans "Donnez une note à chaque candidat." %}
+          {% elif block.method_code == "majority_judgment" %}
+            {% trans "Donnez une mention à chaque candidat." %}
+          {% endif %}
+        </p>
 
-    {% if form.errors %}
-      <div class="form-errors" role="alert">
-        {% for error in form.choices.errors %}
-          <p>{{ error }}</p>
-        {% endfor %}
+        {% if block.form.non_field_errors %}
+          <div class="form-errors" role="alert">
+            {% for error in block.form.non_field_errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'periods:period_detail' period.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="method" value="{{ block.method_code }}">
+          <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
+          <fieldset>
+            {% for field in block.form %}
+              <div class="form-field {% if field.errors %}field-error{% endif %}">
+                {% if field.errors %}{{ field.errors }}{% endif %}
+                {% if field.field.widget.input_type == "checkbox" and field.name == "blank" %}
+                  <label class="blank-option">{{ field }} {{ field.label }}</label>
+                {% else %}
+                  {{ field.label_tag }}{{ field }}
+                {% endif %}
+                {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
+              </div>
+            {% endfor %}
+          </fieldset>
+          <button type="submit" class="primary-action">{% trans "Voter" %}</button>
+        </form>
       </div>
-    {% endif %}
+    {% endfor %}
 
-    <form method="post" action="{% url 'periods:period_detail' period.slug %}">
-      {% csrf_token %}
-      <input type="hidden" name="idempotency_key" value="{{ request.session.id }}">
-      <fieldset>
-        <legend class="sr-only">{{ form.choices.label }}</legend>
-        {% for radio in form.choices %}
-          <label class="candidate-option">
-            {{ radio.tag }}
-            <span>{{ radio.choice_label }}</span>
-          </label>
-        {% endfor %}
-      </fieldset>
-      <button type="submit" class="primary-action">{% trans "Voter" %}</button>
-    </form>
+    {% if not ballot_blocks %}
+      <p>{% trans "Aucun mode de scrutin n'est actuellement ouvert au vote." %}</p>
+    {% endif %}
   </section>
 {% endif %}
 
