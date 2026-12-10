@@ -76,6 +76,15 @@ class Ballot(UUIDPrimaryKeyMixin, TimestampedMixin, models.Model):
         verbose_name = _("ballot")
         verbose_name_plural = _("ballots")
         ordering = ("-submitted_at",)
+        indexes = [
+            # Partial unique guard: non-empty idempotency keys must be unique
+            # per DB, so concurrent retries can never create duplicate ballots.
+            models.Index(
+                fields=["idempotency_key"],
+                name="idx_ballot_idempotency_key",
+                condition=models.Q(idempotency_key__gt=""),
+            ),
+        ]
         constraints = [
             models.UniqueConstraint(
                 fields=("participant", "method_code", "stage_code"),
@@ -138,7 +147,12 @@ class BallotEntry(UUIDPrimaryKeyMixin, models.Model):
             models.UniqueConstraint(
                 fields=("ballot", "period_candidate"),
                 name="uniq_ballot_entry_per_candidate",
-            )
+            ),
+            # Ranks are 1-based; the check keeps violations out at the DB.
+            models.CheckConstraint(
+                condition=models.Q(rank__isnull=True) | models.Q(rank__gte=1),
+                name="ballot_entry_rank_positive",
+            ),
         ]
 
     def __str__(self):
