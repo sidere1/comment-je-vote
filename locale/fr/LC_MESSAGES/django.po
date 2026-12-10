@@ -1,0 +1,1705 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:02+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Français <LL@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/audit/models.py:19
+msgid "Success"
+msgstr "Success"
+
+#: apps/audit/models.py:20
+msgid "Failure"
+msgstr "Failure"
+
+#: apps/audit/models.py:27
+msgid "administrator"
+msgstr "administrator"
+
+#: apps/audit/models.py:29
+msgid "action"
+msgstr "action"
+
+#: apps/audit/models.py:30
+msgid "object type"
+msgstr "object type"
+
+#: apps/audit/models.py:31
+msgid "object ID"
+msgstr "object ID"
+
+#: apps/audit/models.py:32
+msgid "timestamp"
+msgstr "timestamp"
+
+#: apps/audit/models.py:34
+msgid "outcome"
+msgstr "outcome"
+
+#: apps/audit/models.py:39
+msgid "before summary"
+msgstr "before summary"
+
+#: apps/audit/models.py:40
+msgid "after summary"
+msgstr "after summary"
+
+#: apps/audit/models.py:41
+msgid "request ID"
+msgstr "request ID"
+
+#: apps/audit/models.py:44
+msgid "audit event"
+msgstr "audit event"
+
+#: apps/audit/models.py:45
+msgid "audit events"
+msgstr "audit events"
+
+#: apps/ballots/forms.py:41 apps/ballots/forms.py:73
+msgid "Votre choix"
+msgstr "Votre choix"
+
+#: apps/ballots/forms.py:42
+msgid "Sélectionnez un candidat ou le vote blanc."
+msgstr "Sélectionnez un candidat ou le vote blanc."
+
+#: apps/ballots/forms.py:50 apps/ballots/forms.py:115
+#: apps/ballots/forms.py:157 apps/ballots/forms.py:170
+#: apps/ballots/forms.py:212
+msgid "Vote blanc"
+msgstr "Vote blanc"
+
+#: apps/ballots/forms.py:74
+msgid "Sélectionnez un candidat."
+msgstr "Sélectionnez un candidat."
+
+#: apps/ballots/forms.py:103
+msgid "Candidats que vous approuvez"
+msgstr "Candidats que vous approuvez"
+
+#: apps/ballots/forms.py:126
+msgid "Rang"
+msgstr "Rang"
+
+#: apps/ballots/forms.py:127
+msgid "1 = votre premier choix"
+msgstr "1 = votre premier choix"
+
+#: apps/ballots/forms.py:139
+msgid "Chaque rang ne doit être utilisé qu'une seule fois."
+msgstr "Chaque rang ne doit être utilisé qu'une seule fois."
+
+#: apps/ballots/forms.py:185
+#, python-format
+msgid "Note entre %(lo)s et %(hi)s"
+msgstr "Note entre %(lo)s et %(hi)s"
+
+#: apps/ballots/forms.py:201
+msgid "À rejeter"
+msgstr "À rejeter"
+
+#: apps/ballots/forms.py:202
+msgid "Insuffisant"
+msgstr "Insuffisant"
+
+#: apps/ballots/forms.py:203
+msgid "Passable"
+msgstr "Passable"
+
+#: apps/ballots/forms.py:204
+msgid "Bien"
+msgstr "Bien"
+
+#: apps/ballots/forms.py:205
+msgid "Très bien"
+msgstr "Très bien"
+
+#: apps/ballots/models.py:22
+msgid "Plurality"
+msgstr "Plurality"
+
+#: apps/ballots/models.py:23
+msgid "Approval"
+msgstr "Approval"
+
+#: apps/ballots/models.py:24
+msgid "Instant-runoff voting"
+msgstr "Instant-runoff voting"
+
+#: apps/ballots/models.py:25
+msgid "Score voting"
+msgstr "Score voting"
+
+#: apps/ballots/models.py:26
+msgid "Majority judgment"
+msgstr "Majority judgment"
+
+#: apps/ballots/models.py:27
+msgid "Two-round election"
+msgstr "Two-round election"
+
+#: apps/ballots/models.py:31
+msgid "Single"
+msgstr "Single"
+
+#: apps/ballots/models.py:32
+msgid "First round"
+msgstr "First round"
+
+#: apps/ballots/models.py:33
+msgid "Second round"
+msgstr "Second round"
+
+#: apps/ballots/models.py:43 apps/candidates/models.py:53
+#: apps/counting/models.py:23 apps/notifications/models.py:29
+#: apps/participants/models.py:24 apps/periods/models.py:74
+#: apps/results/models.py:24
+msgid "voting period"
+msgstr "voting period"
+
+#: apps/ballots/models.py:49 apps/participants/models.py:31
+msgid "participant"
+msgstr "participant"
+
+#: apps/ballots/models.py:52
+msgid "method"
+msgstr "method"
+
+#: apps/ballots/models.py:58
+msgid "stage"
+msgstr "stage"
+
+#: apps/ballots/models.py:65
+msgid "explicit blank outcome"
+msgstr "explicit blank outcome"
+
+#: apps/ballots/models.py:67 apps/demographics/models.py:39
+msgid "submitted at"
+msgstr "submitted at"
+
+#: apps/ballots/models.py:69
+msgid "validation version"
+msgstr "validation version"
+
+#: apps/ballots/models.py:72
+msgid "idempotency key"
+msgstr "idempotency key"
+
+#: apps/ballots/models.py:76 apps/ballots/models.py:110
+msgid "ballot"
+msgstr "ballot"
+
+#: apps/ballots/models.py:77
+msgid "ballots"
+msgstr "ballots"
+
+#: apps/ballots/models.py:116 apps/candidates/models.py:91
+msgid "period candidate"
+msgstr "period candidate"
+
+#: apps/ballots/models.py:120
+msgid "selected"
+msgstr "selected"
+
+#: apps/ballots/models.py:122
+msgid "Candidate selected in a single-choice ballot."
+msgstr "Candidate selected in a single-choice ballot."
+
+#: apps/ballots/models.py:125
+msgid "approved"
+msgstr "approved"
+
+#: apps/ballots/models.py:127
+msgid "Approval response."
+msgstr "Approval response."
+
+#: apps/ballots/models.py:130
+msgid "rank"
+msgstr "rank"
+
+#: apps/ballots/models.py:130
+msgid "IRV rank, nullable."
+msgstr "IRV rank, nullable."
+
+#: apps/ballots/models.py:133
+msgid "score"
+msgstr "score"
+
+#: apps/ballots/models.py:133
+msgid "Score response, nullable."
+msgstr "Score response, nullable."
+
+#: apps/ballots/models.py:136
+msgid "grade code"
+msgstr "grade code"
+
+#: apps/ballots/models.py:140
+msgid "Majority-judgment grade, nullable."
+msgstr "Majority-judgment grade, nullable."
+
+#: apps/ballots/models.py:144
+msgid "ballot entry"
+msgstr "ballot entry"
+
+#: apps/ballots/models.py:145
+msgid "ballot entries"
+msgstr "ballot entries"
+
+#: apps/candidates/models.py:22
+msgid "internal reference"
+msgstr "internal reference"
+
+#: apps/candidates/models.py:33 apps/candidates/models.py:59
+msgid "candidate"
+msgstr "candidate"
+
+#: apps/candidates/models.py:34
+msgid "candidates"
+msgstr "candidates"
+
+#: apps/candidates/models.py:44
+msgid "Active"
+msgstr "Active"
+
+#: apps/candidates/models.py:45
+msgid "Inactive"
+msgstr "Inactive"
+
+#: apps/candidates/models.py:46
+msgid "Withdrawn"
+msgstr "Withdrawn"
+
+#: apps/candidates/models.py:47 apps/notifications/models.py:20
+msgid "Pending"
+msgstr "Pending"
+
+#: apps/candidates/models.py:62
+msgid "display name"
+msgstr "display name"
+
+#: apps/candidates/models.py:65
+msgid "surname sort key"
+msgstr "surname sort key"
+
+#: apps/candidates/models.py:71
+msgid "biography"
+msgstr "biography"
+
+#: apps/candidates/models.py:74
+msgid "source URL"
+msgstr "source URL"
+
+#: apps/candidates/models.py:77
+msgid "image reference"
+msgstr "image reference"
+
+#: apps/candidates/models.py:80 apps/notifications/models.py:36
+#: apps/periods/models.py:30
+msgid "status"
+msgstr "status"
+
+#: apps/candidates/models.py:87
+msgid "display order"
+msgstr "display order"
+
+#: apps/candidates/models.py:92
+msgid "period candidates"
+msgstr "period candidates"
+
+#: apps/counting/models.py:26 apps/results/models.py:27
+msgid "method code"
+msgstr "method code"
+
+#: apps/counting/models.py:31
+msgid "enabled"
+msgstr "enabled"
+
+#: apps/counting/models.py:32
+msgid "opens at"
+msgstr "opens at"
+
+#: apps/counting/models.py:33
+msgid "closes at"
+msgstr "closes at"
+
+#: apps/counting/models.py:37
+msgid "configuration"
+msgstr "configuration"
+
+#: apps/counting/models.py:39 apps/results/models.py:32
+msgid "algorithm version"
+msgstr "algorithm version"
+
+#: apps/counting/models.py:43
+msgid "method configuration"
+msgstr "method configuration"
+
+#: apps/counting/models.py:44
+msgid "method configurations"
+msgstr "method configurations"
+
+#: apps/demographics/models.py:18
+msgid "Femme"
+msgstr "Femme"
+
+#: apps/demographics/models.py:19
+msgid "Homme"
+msgstr "Homme"
+
+#: apps/demographics/models.py:20
+msgid "Non binaire"
+msgstr "Non binaire"
+
+#: apps/demographics/models.py:21
+msgid "Je ne souhaite pas répondre"
+msgstr "Je ne souhaite pas répondre"
+
+#: apps/demographics/models.py:24
+msgid "age group"
+msgstr "age group"
+
+#: apps/demographics/models.py:24
+msgid "Optional age range."
+msgstr "Optional age range."
+
+#: apps/demographics/models.py:27
+msgid "region code"
+msgstr "region code"
+
+#: apps/demographics/models.py:30
+msgid "Optional French administrative region."
+msgstr "Optional French administrative region."
+
+#: apps/demographics/models.py:33
+msgid "gender"
+msgstr "gender"
+
+#: apps/demographics/models.py:37
+msgid "Optional gender, with a 'prefer not to say' option."
+msgstr "Optional gender, with a 'prefer not to say' option."
+
+#: apps/demographics/models.py:42
+msgid "demographic response"
+msgstr "demographic response"
+
+#: apps/demographics/models.py:43
+msgid "demographic responses"
+msgstr "demographic responses"
+
+#: apps/notifications/models.py:21
+msgid "Sending"
+msgstr "Sending"
+
+#: apps/notifications/models.py:22
+msgid "Sent"
+msgstr "Sent"
+
+#: apps/notifications/models.py:23
+msgid "Failed"
+msgstr "Failed"
+
+#: apps/notifications/models.py:33
+msgid "encrypted email"
+msgstr "encrypted email"
+
+#: apps/notifications/models.py:42
+msgid "attempt count"
+msgstr "attempt count"
+
+#: apps/notifications/models.py:43
+msgid "last attempt at"
+msgstr "last attempt at"
+
+#: apps/notifications/models.py:44
+msgid "sent at"
+msgstr "sent at"
+
+#: apps/notifications/models.py:45
+msgid "delete after"
+msgstr "delete after"
+
+#: apps/notifications/models.py:48
+msgid "notification request"
+msgstr "notification request"
+
+#: apps/notifications/models.py:49
+msgid "notification requests"
+msgstr "notification requests"
+
+#: apps/participants/models.py:26
+msgid "created at"
+msgstr "created at"
+
+#: apps/participants/models.py:27
+msgid "last activity at"
+msgstr "last activity at"
+
+#: apps/participants/models.py:28
+msgid "session expires at"
+msgstr "session expires at"
+
+#: apps/participants/models.py:32
+msgid "participants"
+msgstr "participants"
+
+#: apps/periods/methods_content.py:28
+msgid "Principe"
+msgstr "Principe"
+
+#: apps/periods/methods_content.py:29
+msgid "Fonctionnement du vote"
+msgstr "Fonctionnement du vote"
+
+#: apps/periods/methods_content.py:30
+msgid "Règle de dépouillement"
+msgstr "Règle de dépouillement"
+
+#: apps/periods/methods_content.py:31
+msgid "Principaux avantages"
+msgstr "Principaux avantages"
+
+#: apps/periods/methods_content.py:32
+msgid "Principales limites"
+msgstr "Principales limites"
+
+#: apps/periods/methods_content.py:45
+msgid "Vote uninominal majoritaire à un tour"
+msgstr "Vote uninominal majoritaire à un tour"
+
+#: apps/periods/methods_content.py:47
+msgid "Le participant choisit un seul candidat."
+msgstr "Le participant choisit un seul candidat."
+
+#: apps/periods/methods_content.py:50
+msgid ""
+"Chaque participant sélectionne le candidat de son choix. Un vote blanc "
+"explicite est possible."
+msgstr ""
+"Chaque participant sélectionne le candidat de son choix. Un vote blanc "
+"explicite est possible."
+
+#: apps/periods/methods_content.py:54
+msgid ""
+"Le candidat qui obtient le plus de voix gagne, même s'il n'atteint pas 50 % "
+"des suffrages."
+msgstr ""
+"Le candidat qui obtient le plus de voix gagne, même s'il n'atteint pas 50 % "
+"des suffrages."
+
+#: apps/periods/methods_content.py:58
+msgid "Simple et rapide à exprimer."
+msgstr "Simple et rapide à exprimer."
+
+#: apps/periods/methods_content.py:59
+msgid "Facile à comprendre et à dépouiller."
+msgstr "Facile à comprendre et à dépouiller."
+
+#: apps/periods/methods_content.py:62
+msgid ""
+"Encourage le vote stratégique : exprimer autre chose que sa préférence "
+"sincère lorsque le candidat préféré est jugé inéligible."
+msgstr ""
+"Encourage le vote stratégique : exprimer autre chose que sa préférence "
+"sincère lorsque le candidat préféré est jugé inéligible."
+
+#: apps/periods/methods_content.py:65
+msgid "Le vainqueur peut ne recueillir qu'une minorité des voix."
+msgstr "Le vainqueur peut ne recueillir qu'une minorité des voix."
+
+#: apps/periods/methods_content.py:69 apps/periods/views.py:124
+msgid "Vote par approbation"
+msgstr "Vote par approbation"
+
+#: apps/periods/methods_content.py:71
+msgid "Le participant peut approuver plusieurs candidats."
+msgstr "Le participant peut approuver plusieurs candidats."
+
+#: apps/periods/methods_content.py:74
+msgid ""
+"Le participant approuve tous les candidats qu'il juge acceptables. Il peut "
+"n'en approuver aucun (bulletin blanc explicite)."
+msgstr ""
+"Le participant approuve tous les candidats qu'il juge acceptables. Il peut "
+"n'en approuver aucun (bulletin blanc explicite)."
+
+#: apps/periods/methods_content.py:79
+msgid ""
+"Chaque approbation rapporte un point au candidat concerné. Le candidat ayant"
+" le plus de points arrive en tête."
+msgstr ""
+"Chaque approbation rapporte un point au candidat concerné. Le candidat ayant"
+" le plus de points arrive en tête."
+
+#: apps/periods/methods_content.py:83
+msgid ""
+"Permet d'exprimer un éventail de préférences, pas seulement un choix unique."
+msgstr ""
+"Permet d'exprimer un éventail de préférences, pas seulement un choix unique."
+
+#: apps/periods/methods_content.py:85
+msgid "Simple à formuler."
+msgstr "Simple à formuler."
+
+#: apps/periods/methods_content.py:88
+msgid ""
+"Pousse au vote stratégique : approuver ou non un candidat intermédiaire pour"
+" favoriser le résultat souhaité."
+msgstr ""
+"Pousse au vote stratégique : approuver ou non un candidat intermédiaire pour"
+" favoriser le résultat souhaité."
+
+#: apps/periods/methods_content.py:90
+msgid "Ne distingue pas le degré de préférence entre les candidats approuvés."
+msgstr ""
+"Ne distingue pas le degré de préférence entre les candidats approuvés."
+
+#: apps/periods/methods_content.py:95
+msgid "Vote alternatif (IRV)"
+msgstr "Vote alternatif (IRV)"
+
+#: apps/periods/methods_content.py:97
+msgid "Le participant classe les candidats selon ses préférences."
+msgstr "Le participant classe les candidats selon ses préférences."
+
+#: apps/periods/methods_content.py:100
+msgid ""
+"Le participant classe les candidats de son préféré (rang 1) vers les autres."
+" Un classement partiel est possible."
+msgstr ""
+"Le participant classe les candidats de son préféré (rang 1) vers les autres."
+" Un classement partiel est possible."
+
+#: apps/periods/methods_content.py:104
+msgid ""
+"Le dépouillement procède par éliminations successives et transfère les voix "
+"vers la préférence suivante encore en lice. Une majorité stricte des "
+"suffrages actifs est nécessaire pour gagner. Les bulletins épuisés sont "
+"exclus du dénominateur des suffrages actifs, et les ex æquo à la dernière "
+"place sont éliminés simultanément."
+msgstr ""
+"Le dépouillement procède par éliminations successives et transfère les voix "
+"vers la préférence suivante encore en lice. Une majorité stricte des "
+"suffrages actifs est nécessaire pour gagner. Les bulletins épuisés sont "
+"exclus du dénominateur des suffrages actifs, et les ex æquo à la dernière "
+"place sont éliminés simultanément."
+
+#: apps/periods/methods_content.py:112
+msgid ""
+"Le candidat élu dispose généralement d'une majorité après redistribution des"
+" voix."
+msgstr ""
+"Le candidat élu dispose généralement d'une majorité après redistribution des"
+" voix."
+
+#: apps/periods/methods_content.py:114
+msgid "Tient compte d'une partie des préférences de second choix."
+msgstr "Tient compte d'une partie des préférences de second choix."
+
+#: apps/periods/methods_content.py:117
+msgid ""
+"Le dépouillement peut être sensible au vote stratégique : le classement peut"
+" influer au-delà du premier choix."
+msgstr ""
+"Le dépouillement peut être sensible au vote stratégique : le classement peut"
+" influer au-delà du premier choix."
+
+#: apps/periods/methods_content.py:119
+msgid "Exige plus d'effort de la part du participant."
+msgstr "Exige plus d'effort de la part du participant."
+
+#: apps/periods/methods_content.py:120
+msgid ""
+"L'ordre du classement peut influencer le résultat plus que ne le suggère le "
+"premier choix."
+msgstr ""
+"L'ordre du classement peut influencer le résultat plus que ne le suggère le "
+"premier choix."
+
+#: apps/periods/methods_content.py:125 apps/periods/views.py:126
+msgid "Vote par note"
+msgstr "Vote par note"
+
+#: apps/periods/methods_content.py:127
+msgid "Le participant attribue une note à chaque candidat."
+msgstr "Le participant attribue une note à chaque candidat."
+
+#: apps/periods/methods_content.py:130
+msgid ""
+"Le participant attribue une note sur une échelle de 0 à 5 à chaque candidat."
+" Les notes non renseignées ne sont pas assimilées à zéro."
+msgstr ""
+"Le participant attribue une note sur une échelle de 0 à 5 à chaque candidat."
+" Les notes non renseignées ne sont pas assimilées à zéro."
+
+#: apps/periods/methods_content.py:135
+msgid ""
+"Le résultat repose sur la moyenne des notes valides reçues par chaque "
+"candidat, accompagnée du nombre de notes prises en compte."
+msgstr ""
+"Le résultat repose sur la moyenne des notes valides reçues par chaque "
+"candidat, accompagnée du nombre de notes prises en compte."
+
+#: apps/periods/methods_content.py:140
+msgid "Permet d'exprimer une intensité de préférence."
+msgstr "Permet d'exprimer une intensité de préférence."
+
+#: apps/periods/methods_content.py:141
+msgid "Facile à comprendre pour le participant."
+msgstr "Facile à comprendre pour le participant."
+
+#: apps/periods/methods_content.py:144
+msgid ""
+"Le vote stratégique consiste à exagérer ou à réduire ses notes pour peser "
+"davantage sur le résultat."
+msgstr ""
+"Le vote stratégique consiste à exagérer ou à réduire ses notes pour peser "
+"davantage sur le résultat."
+
+#: apps/periods/methods_content.py:146
+msgid ""
+"Sensible à l'échelle de notation utilisée et à la façon dont elle est "
+"présentée."
+msgstr ""
+"Sensible à l'échelle de notation utilisée et à la façon dont elle est "
+"présentée."
+
+#: apps/periods/methods_content.py:148
+msgid ""
+"Les notes non renseignées ne sont pas prises en compte, ce qui limite la "
+"comparaison directe entre candidats."
+msgstr ""
+"Les notes non renseignées ne sont pas prises en compte, ce qui limite la "
+"comparaison directe entre candidats."
+
+#: apps/periods/methods_content.py:153 apps/periods/views.py:127
+msgid "Jugement majoritaire"
+msgstr "Jugement majoritaire"
+
+#: apps/periods/methods_content.py:155
+msgid ""
+"Le participant évalue chaque candidat au moyen d'une échelle de mentions."
+msgstr ""
+"Le participant évalue chaque candidat au moyen d'une échelle de mentions."
+
+#: apps/periods/methods_content.py:159
+msgid ""
+"Le participant attribue une mention à chaque candidat : Excellent, Très "
+"bien, Bien, Assez bien, Insuffisant ou À rejeter."
+msgstr ""
+"Le participant attribue une mention à chaque candidat : Excellent, Très "
+"bien, Bien, Assez bien, Insuffisant ou À rejeter."
+
+#: apps/periods/methods_content.py:164
+msgid ""
+"Le classement repose sur la mention majoritaire de chaque candidat et sur "
+"les départages successifs prévus par la méthode, et non sur une moyenne "
+"numérique."
+msgstr ""
+"Le classement repose sur la mention majoritaire de chaque candidat et sur "
+"les départages successifs prévus par la méthode, et non sur une moyenne "
+"numérique."
+
+#: apps/periods/methods_content.py:169
+msgid ""
+"Le résultat est exprimé dans un langage commun et compréhensible (les "
+"mentions)."
+msgstr ""
+"Le résultat est exprimé dans un langage commun et compréhensible (les "
+"mentions)."
+
+#: apps/periods/methods_content.py:171
+msgid "Encourage une évaluation absolue plutôt que comparative."
+msgstr "Encourage une évaluation absolue plutôt que comparative."
+
+#: apps/periods/methods_content.py:174
+msgid ""
+"Peut inciter à voter stratégiquement en ajustant sa mention pour affecter la"
+" médiane du candidat."
+msgstr ""
+"Peut inciter à voter stratégiquement en ajustant sa mention pour affecter la"
+" médiane du candidat."
+
+#: apps/periods/methods_content.py:176
+msgid "La construction des mentions et de la médiane peut paraître technique."
+msgstr ""
+"La construction des mentions et de la médiane peut paraître technique."
+
+#: apps/periods/methods_content.py:178
+msgid "Sensible à la formulation de l'échelle de mentions."
+msgstr "Sensible à la formulation de l'échelle de mentions."
+
+#: apps/periods/methods_content.py:182
+msgid "Élection à deux tours"
+msgstr "Élection à deux tours"
+
+#: apps/periods/methods_content.py:184
+msgid "Le participant choisit un candidat à chacun des tours."
+msgstr "Le participant choisit un candidat à chacun des tours."
+
+#: apps/periods/methods_content.py:187
+msgid ""
+"Au premier tour, le participant choisit un seul candidat (il n'y a pas de "
+"vote blanc). Le second tour oppose les deux candidats arrivés en tête, si "
+"aucun n'a obtenu la majorité absolue au premier tour."
+msgstr ""
+"Au premier tour, le participant choisit un seul candidat (il n'y a pas de "
+"vote blanc). Le second tour oppose les deux candidats arrivés en tête, si "
+"aucun n'a obtenu la majorité absolue au premier tour."
+
+#: apps/periods/methods_content.py:193
+msgid ""
+"Si un candidat obtient la majorité absolue au premier tour, il est élu sans "
+"second tour. Sinon, le candidat qui obtient le plus de voix au second tour "
+"gagne."
+msgstr ""
+"Si un candidat obtient la majorité absolue au premier tour, il est élu sans "
+"second tour. Sinon, le candidat qui obtient le plus de voix au second tour "
+"gagne."
+
+#: apps/periods/methods_content.py:198
+msgid "Le vainqueur recueille souvent une majorité relative claire."
+msgstr "Le vainqueur recueille souvent une majorité relative claire."
+
+#: apps/periods/methods_content.py:199
+msgid "Familler pour de nombreux électeurs."
+msgstr "Familler pour de nombreux électeurs."
+
+#: apps/periods/methods_content.py:202
+msgid ""
+"Le vote du premier tour n'est jamais reporté : participer au second tour "
+"requiert un choix distinct."
+msgstr ""
+"Le vote du premier tour n'est jamais reporté : participer au second tour "
+"requiert un choix distinct."
+
+#: apps/periods/methods_content.py:204
+msgid ""
+"Le candidat éliminé au premier tour peut inciter à voter stratégiquement "
+"pour l'un des deux finalistes qui le concurrence."
+msgstr ""
+"Le candidat éliminé au premier tour peut inciter à voter stratégiquement "
+"pour l'un des deux finalistes qui le concurrence."
+
+#: apps/periods/methods_content.py:207
+msgid "Une égalité au second tour peut ne produire aucun vainqueur."
+msgstr "Une égalité au second tour peut ne produire aucun vainqueur."
+
+#: apps/periods/models.py:20
+msgid "Draft"
+msgstr "Draft"
+
+#: apps/periods/models.py:21
+msgid "Scheduled"
+msgstr "Scheduled"
+
+#: apps/periods/models.py:22
+msgid "Open"
+msgstr "Open"
+
+#: apps/periods/models.py:23
+msgid "Closed"
+msgstr "Closed"
+
+#: apps/periods/models.py:24
+msgid "Archived"
+msgstr "Archived"
+
+#: apps/periods/models.py:26
+msgid "slug"
+msgstr "slug"
+
+#: apps/periods/models.py:27
+msgid "title"
+msgstr "title"
+
+#: apps/periods/models.py:37
+msgid "starts at"
+msgstr "starts at"
+
+#: apps/periods/models.py:38
+msgid "ends at"
+msgstr "ends at"
+
+#: apps/periods/models.py:43
+msgid "first round threshold"
+msgstr "first round threshold"
+
+#: apps/periods/models.py:46
+msgid ""
+"Minimum valid first-round ballots required before the second round can be "
+"opened."
+msgstr ""
+"Minimum valid first-round ballots required before the second round can be "
+"opened."
+
+#: apps/periods/models.py:55
+msgid "alternative publication threshold"
+msgstr "alternative publication threshold"
+
+#: apps/periods/models.py:58
+msgid ""
+"Global publication threshold for alternative-method results based on the "
+"minimum per-method participant count."
+msgstr ""
+"Global publication threshold for alternative-method results based on the "
+"minimum per-method participant count."
+
+#: apps/periods/models.py:63 apps/results/models.py:54
+msgid "published at"
+msgstr "published at"
+
+#: apps/periods/models.py:70 apps/results/models.py:47
+msgid "created by"
+msgstr "created by"
+
+#: apps/periods/models.py:75
+msgid "voting periods"
+msgstr "voting periods"
+
+#: apps/periods/views.py:123
+msgid "Vote uninominal (un tour)"
+msgstr "Vote uninominal (un tour)"
+
+#: apps/periods/views.py:125
+msgid "Vote alternatif (second choix)"
+msgstr "Vote alternatif (second choix)"
+
+#: apps/periods/views.py:128 templates/periods/period_detail.html:41
+msgid "Scrutin à deux tours"
+msgstr "Scrutin à deux tours"
+
+#: apps/periods/views.py:336
+msgid "Vous avez déjà voté pour cette méthode."
+msgstr "Vous avez déjà voté pour cette méthode."
+
+#: apps/periods/views.py:338 apps/periods/views.py:394
+msgid "La période n'accepte plus de votes."
+msgstr "La période n'accepte plus de votes."
+
+#: apps/periods/views.py:342 apps/periods/views.py:405
+msgid "Votre vote a bien été enregistré."
+msgstr "Votre vote a bien été enregistré."
+
+#: apps/periods/views.py:365 apps/periods/views.py:370
+msgid "Le second tour n'est pas encore ouvert."
+msgstr "Le second tour n'est pas encore ouvert."
+
+#: apps/periods/views.py:392
+msgid "Vous avez déjà voté à ce tour."
+msgstr "Vous avez déjà voté à ce tour."
+
+#: apps/results/models.py:33
+msgid "configuration hash"
+msgstr "configuration hash"
+
+#: apps/results/models.py:34
+msgid "input hash"
+msgstr "input hash"
+
+#: apps/results/models.py:36
+msgid "input cutoff at"
+msgstr "input cutoff at"
+
+#: apps/results/models.py:39
+msgid "result payload"
+msgstr "result payload"
+
+#: apps/results/models.py:50
+msgid "published"
+msgstr "published"
+
+#: apps/results/models.py:57
+msgid "calculation run"
+msgstr "calculation run"
+
+#: apps/results/models.py:58
+msgid "calculation runs"
+msgstr "calculation runs"
+
+#: templates/base.html:16 templates/info/about.html:8
+#: templates/info/limitations.html:8 templates/info/methodology.html:8
+#: templates/info/privacy.html:8 templates/periods/method_detail.html:9
+#: templates/periods/period_detail.html:8
+msgid "Accueil"
+msgstr "Accueil"
+
+#: templates/base.html:17
+msgid "À propos"
+msgstr "À propos"
+
+#: templates/base.html:18 templates/info/methodology.html:4
+#: templates/info/methodology.html:9
+msgid "Méthodologie"
+msgstr "Méthodologie"
+
+#: templates/base.html:19 templates/info/privacy.html:4
+msgid "Confidentialité"
+msgstr "Confidentialité"
+
+#: templates/home.html:4 templates/home.html:8
+msgid "Et si le mode de scrutin changeait le résultat ?"
+msgstr "Et si le mode de scrutin changeait le résultat ?"
+
+#: templates/home.html:10 templates/periods/period_results.html:12
+msgid ""
+"Une même élection, plusieurs façons de voter, plusieurs résultats possibles."
+msgstr ""
+"Une même élection, plusieurs façons de voter, plusieurs résultats possibles."
+
+#: templates/home.html:16
+msgid "Le système électoral français repose sur le scrutin à deux tours."
+msgstr "Le système électoral français repose sur le scrutin à deux tours."
+
+#: templates/home.html:19
+msgid "Il existe d'autres manières d'exprimer ses préférences."
+msgstr "Il existe d'autres manières d'exprimer ses préférences."
+
+#: templates/home.html:22
+msgid ""
+"Le mode de scrutin n'est pas une simple règle technique : il détermine "
+"comment les préférences individuelles sont transformées en un résultat "
+"collectif. Il n'est pas neutre ni exempt de biais."
+msgstr ""
+"Le mode de scrutin n'est pas une simple règle technique : il détermine "
+"comment les préférences individuelles sont transformées en un résultat "
+"collectif. Il n'est pas neutre ni exempt de biais."
+
+#: templates/home.html:25
+msgid ""
+"Cette expérience vous permet de voter selon plusieurs méthodes et d'observer"
+" comment elles peuvent produire des résultats différents. Les résultats ne "
+"constituent ni un sondage représentatif ni une prévision de l'élection de "
+"2027."
+msgstr ""
+"Cette expérience vous permet de voter selon plusieurs méthodes et d'observer"
+" comment elles peuvent produire des résultats différents. Les résultats ne "
+"constituent ni un sondage représentatif ni une prévision de l'élection de "
+"2027."
+
+#: templates/home.html:29
+msgid "Périodes de vote ouvertes"
+msgstr "Périodes de vote ouvertes"
+
+#: templates/home.html:30
+msgid "Périodes de vote"
+msgstr "Périodes de vote"
+
+#: templates/home.html:40
+msgid "Aucune période de vote ouverte pour le moment."
+msgstr "Aucune période de vote ouverte pour le moment."
+
+#: templates/info/about.html:4 templates/info/about.html:9
+msgid "À propos de l'expérience"
+msgstr "À propos de l'expérience"
+
+#: templates/info/about.html:13
+msgid "Pourquoi cette expérience ?"
+msgstr "Pourquoi cette expérience ?"
+
+#: templates/info/about.html:15
+msgid ""
+"\n"
+"      Ce projet est une démarche pédagogique qui vise à expliquer différents\n"
+"      modes de scrutin, leur fonctionnement et leurs limites. Il ne cherche\n"
+"      pas à déterminer le meilleur candidat ni à établir quel mode de\n"
+"      scrutin serait objectivement supérieur.\n"
+"    "
+msgstr ""
+"\n"
+"      Ce projet est une démarche pédagogique qui vise à expliquer différents\n"
+"      modes de scrutin, leur fonctionnement et leurs limites. Il ne cherche\n"
+"      pas à déterminer le meilleur candidat ni à établir quel mode de\n"
+"      scrutin serait objectivement supérieur.\n"
+"    "
+
+#: templates/info/about.html:23
+msgid ""
+"\n"
+"      Le site s'appuie sur le contexte de l'élection présidentielle\n"
+"      française de 2027 pour permettre aux participants d'exprimer leurs\n"
+"      préférences selon plusieurs méthodes et d'observer comment des règles\n"
+"      de dépouillement différentes peuvent produire des résultats\n"
+"      différents à partir des mêmes préférences.\n"
+"    "
+msgstr ""
+"\n"
+"      Le site s'appuie sur le contexte de l'élection présidentielle\n"
+"      française de 2027 pour permettre aux participants d'exprimer leurs\n"
+"      préférences selon plusieurs méthodes et d'observer comment des règles\n"
+"      de dépouillement différentes peuvent produire des résultats\n"
+"      différents à partir des mêmes préférences.\n"
+"    "
+
+#: templates/info/about.html:34
+msgid "Participer"
+msgstr "Participer"
+
+#: templates/info/about.html:36
+msgid ""
+"\n"
+"      La participation est volontaire et anonyme (sans compte utilisateur).\n"
+"      Vous pouvez voter pour la même élection selon plusieurs modes de\n"
+"      scrutin, dans l'ordre de votre choix. Le parcours commence par\n"
+"      l'élection à deux tours.\n"
+"    "
+msgstr ""
+"\n"
+"      La participation est volontaire et anonyme (sans compte utilisateur).\n"
+"      Vous pouvez voter pour la même élection selon plusieurs modes de\n"
+"      scrutin, dans l'ordre de votre choix. Le parcours commence par\n"
+"      l'élection à deux tours.\n"
+"    "
+
+#: templates/info/about.html:46
+msgid "Interpréter les résultats"
+msgstr "Interpréter les résultats"
+
+#: templates/info/about.html:48
+msgid ""
+"\n"
+"      Les résultats ne constituent ni un sondage représentatif ni une\n"
+"      prévision de l'élection de 2027.\n"
+"    "
+msgstr ""
+"\n"
+"      Les résultats ne constituent ni un sondage représentatif ni une\n"
+"      prévision de l'élection de 2027.\n"
+"    "
+
+#: templates/info/about.html:54
+msgid "En savoir plus sur la"
+msgstr "En savoir plus sur la"
+
+#: templates/info/about.html:55
+msgid "méthodologie"
+msgstr "méthodologie"
+
+#: templates/info/about.html:56
+msgid "et sur les"
+msgstr "et sur les"
+
+#: templates/info/about.html:57
+msgid "limites"
+msgstr "limites"
+
+#: templates/info/about.html:58
+msgid "de l'expérimentation."
+msgstr "de l'expérimentation."
+
+#: templates/info/limitations.html:4 templates/info/limitations.html:9
+msgid "Limites de l'expérimentation"
+msgstr "Limites de l'expérimentation"
+
+#: templates/info/limitations.html:14
+msgid ""
+"\n"
+"      Les résultats de cette expérience sont influencés par plusieurs\n"
+"      facteurs propres à un échantillon volontaire en ligne : le recrutement,\n"
+"      l'auto-sélection des participants, le nombre de participants, le moment\n"
+"      de participation et les effets de présentation ou d'ordre.\n"
+"    "
+msgstr ""
+"\n"
+"      Les résultats de cette expérience sont influencés par plusieurs\n"
+"      facteurs propres à un échantillon volontaire en ligne : le recrutement,\n"
+"      l'auto-sélection des participants, le nombre de participants, le moment\n"
+"      de participation et les effets de présentation ou d'ordre.\n"
+"    "
+
+#: templates/info/limitations.html:22
+msgid ""
+"\n"
+"      L'échantillon n'est pas représentatif de la population française. Les\n"
+"      résultats ne constituent ni un sondage représentatif ni une prévision de\n"
+"      l'élection de 2027.\n"
+"    "
+msgstr ""
+"\n"
+"      L'échantillon n'est pas représentatif de la population française. Les\n"
+"      résultats ne constituent ni un sondage représentatif ni une prévision de\n"
+"      l'élection de 2027.\n"
+"    "
+
+#: templates/info/limitations.html:31
+msgid "Differences entre méthodes"
+msgstr "Differences entre méthodes"
+
+#: templates/info/limitations.html:33
+msgid ""
+"\n"
+"      Les méthodes ne recueillent pas toutes le même type d'information.\n"
+"      Certaines demandent un choix unique, d'autres des approbations, un\n"
+"      classement, des notes ou des mentions. Les différences de résultats\n"
+"      reflètent donc à la fois les règles de dépouillement et la manière dont\n"
+"      les participants expriment leurs préférences. Ces résultats ne doivent\n"
+"      pas être présentés comme directement équivalents.\n"
+"    "
+msgstr ""
+"\n"
+"      Les méthodes ne recueillent pas toutes le même type d'information.\n"
+"      Certaines demandent un choix unique, d'autres des approbations, un\n"
+"      classement, des notes ou des mentions. Les différences de résultats\n"
+"      reflètent donc à la fois les règles de dépouillement et la manière dont\n"
+"      les participants expriment leurs préférences. Ces résultats ne doivent\n"
+"      pas être présentés comme directement équivalents.\n"
+"    "
+
+#: templates/info/limitations.html:45
+msgid "Vote stratégique"
+msgstr "Vote stratégique"
+
+#: templates/info/limitations.html:47
+msgid ""
+"\n"
+"      Selon la méthode, un participant peut être incité à exprimer autre chose\n"
+"      que sa préférence sincère afin d'améliorer le résultat qu'il souhaite\n"
+"      obtenir. Ce vote stratégique (ou vote tactique) est le premier élément\n"
+"      présenté dans les limites de chaque méthode.\n"
+"    "
+msgstr ""
+"\n"
+"      Selon la méthode, un participant peut être incité à exprimer autre chose\n"
+"      que sa préférence sincère afin d'améliorer le résultat qu'il souhaite\n"
+"      obtenir. Ce vote stratégique (ou vote tactique) est le premier élément\n"
+"      présenté dans les limites de chaque méthode.\n"
+"    "
+
+#: templates/info/methodology.html:13
+msgid "Présentation des modes de scrutin"
+msgstr "Présentation des modes de scrutin"
+
+#: templates/info/methodology.html:15
+msgid ""
+"\n"
+"      Chaque mode de scrutin est présenté de manière homogène : principe,\n"
+"      fonctionnement du vote, règle de dépouillement, principaux avantages\n"
+"      et principales limites.\n"
+"    "
+msgstr ""
+"\n"
+"      Chaque mode de scrutin est présenté de manière homogène : principe,\n"
+"      fonctionnement du vote, règle de dépouillement, principaux avantages\n"
+"      et principales limites.\n"
+"    "
+
+#: templates/info/methodology.html:20
+msgid "Chaque méthode dispose d'une"
+msgstr "Chaque méthode dispose d'une"
+
+#: templates/info/methodology.html:21
+msgid "page d'explication dédiée"
+msgstr "page d'explication dédiée"
+
+#: templates/info/methodology.html:26
+msgid "Mêmes participants, plusieurs méthodes"
+msgstr "Mêmes participants, plusieurs méthodes"
+
+#: templates/info/methodology.html:28
+msgid ""
+"\n"
+"      Les mêmes participants peuvent voter selon plusieurs modes de\n"
+"      scrutin pour la même élection. C'est ce qui permet de comparer, à\n"
+"      partir des mêmes préférences exprimées, comment des règles de\n"
+"      dépouillement différentes produisent des résultats différents.\n"
+"    "
+msgstr ""
+"\n"
+"      Les mêmes participants peuvent voter selon plusieurs modes de\n"
+"      scrutin pour la même élection. C'est ce qui permet de comparer, à\n"
+"      partir des mêmes préférences exprimées, comment des règles de\n"
+"      dépouillement différentes produisent des résultats différents.\n"
+"    "
+
+#: templates/info/methodology.html:36
+msgid ""
+"\n"
+"      Les méthodes ne recueillent pas toutes le même type d'information :\n"
+"      certaines demandent un choix, d'autres des approbations, un\n"
+"      classement, des notes ou des mentions. Les différences de résultats\n"
+"      reflètent donc à la fois les règles de dépouillement et la manière\n"
+"      dont les participants expriment leurs préférences.\n"
+"    "
+msgstr ""
+"\n"
+"      Les méthodes ne recueillent pas toutes le même type d'information :\n"
+"      certaines demandent un choix, d'autres des approbations, un\n"
+"      classement, des notes ou des mentions. Les différences de résultats\n"
+"      reflètent donc à la fois les règles de dépouillement et la manière\n"
+"      dont les participants expriment leurs préférences.\n"
+"    "
+
+#: templates/info/methodology.html:47
+msgid "Ordre des méthodes"
+msgstr "Ordre des méthodes"
+
+#: templates/info/methodology.html:49
+msgid ""
+"\n"
+"      L'ordre de présentation des méthodes alternatives est randomisé afin\n"
+"      de limiter les effets d'ordre. La randomisation réduit ces effets\n"
+"      mais ne peut pas éliminer tous les effets de l'interface ou du\n"
+"      contexte de vote.\n"
+"    "
+msgstr ""
+"\n"
+"      L'ordre de présentation des méthodes alternatives est randomisé afin\n"
+"      de limiter les effets d'ordre. La randomisation réduit ces effets\n"
+"      mais ne peut pas éliminer tous les effets de l'interface ou du\n"
+"      contexte de vote.\n"
+"    "
+
+#: templates/info/methodology.html:59
+msgid "Dépouillement et publication"
+msgstr "Dépouillement et publication"
+
+#: templates/info/methodology.html:61
+msgid ""
+"\n"
+"      Les bulletins sont dépouillés selon des règles déterministes propres à\n"
+"      chaque méthode. Les résultats ne sont publiés qu'à partir d'un seuil de\n"
+"      participation défini. Les dénominateurs et les bulletins pris en compte\n"
+"      sont indiqués pour chaque résultat.\n"
+"    "
+msgstr ""
+"\n"
+"      Les bulletins sont dépouillés selon des règles déterministes propres à\n"
+"      chaque méthode. Les résultats ne sont publiés qu'à partir d'un seuil de\n"
+"      participation défini. Les dénominateurs et les bulletins pris en compte\n"
+"      sont indiqués pour chaque résultat.\n"
+"    "
+
+#: templates/info/methodology.html:71
+msgid "Données et reproductibilité"
+msgstr "Données et reproductibilité"
+
+#: templates/info/methodology.html:73
+msgid ""
+"\n"
+"      Les bulletins originaux sont conservés de manière à permettre la\n"
+"      reproduction des résultats. Les algorithmes sont déterministes, documentés\n"
+"      et testés sur des cas de référence, notamment les ex æquo et les bulletins\n"
+"      incomplets.\n"
+"    "
+msgstr ""
+"\n"
+"      Les bulletins originaux sont conservés de manière à permettre la\n"
+"      reproduction des résultats. Les algorithmes sont déterministes, documentés\n"
+"      et testés sur des cas de référence, notamment les ex æquo et les bulletins\n"
+"      incomplets.\n"
+"    "
+
+#: templates/info/privacy.html:9
+msgid "Confidentialité et données"
+msgstr "Confidentialité et données"
+
+#: templates/info/privacy.html:14
+msgid "Cette expérience respecte les principes suivants :"
+msgstr "Cette expérience respecte les principes suivants :"
+
+#: templates/info/privacy.html:17
+msgid "Aucun compte utilisateur."
+msgstr "Aucun compte utilisateur."
+
+#: templates/info/privacy.html:18
+msgid "Aucune restriction de vote fondée sur l'adresse IP."
+msgstr "Aucune restriction de vote fondée sur l'adresse IP."
+
+#: templates/info/privacy.html:19
+msgid "Aucun cookie de suivi ou de publicité."
+msgstr "Aucun cookie de suivi ou de publicité."
+
+#: templates/info/privacy.html:20
+msgid ""
+"Gestion d'une session temporaire pour permettre la participation, sans nom "
+"ni adresse."
+msgstr ""
+"Gestion d'une session temporaire pour permettre la participation, sans nom "
+"ni adresse."
+
+#: templates/info/privacy.html:21
+msgid ""
+"Possibilité de faire participer une autre personne sur le même appareil."
+msgstr ""
+"Possibilité de faire participer une autre personne sur le même appareil."
+
+#: templates/info/privacy.html:22
+msgid "Des données démographiques facultatives, séparées des bulletins."
+msgstr "Des données démographiques facultatives, séparées des bulletins."
+
+#: templates/info/privacy.html:23
+msgid "Aucune vérification de l'adresse électronique n'est prévue."
+msgstr "Aucune vérification de l'adresse électronique n'est prévue."
+
+#: templates/info/privacy.html:28
+msgid "Vos bulletins"
+msgstr "Vos bulletins"
+
+#: templates/info/privacy.html:30
+msgid ""
+"\n"
+"      Les bulletins sont pseudonymes : un identifiant temporaire et aléatoire\n"
+"      associe vos votes au sein d'une même période de vote. Ils ne sont pas\n"
+"      liés à un compte ou à un nom. Les bulletins sont conservés de manière à\n"
+"      permettre la reproduction des résultats.\n"
+"    "
+msgstr ""
+"\n"
+"      Les bulletins sont pseudonymes : un identifiant temporaire et aléatoire\n"
+"      associe vos votes au sein d'une même période de vote. Ils ne sont pas\n"
+"      liés à un compte ou à un nom. Les bulletins sont conservés de manière à\n"
+"      permettre la reproduction des résultats.\n"
+"    "
+
+#: templates/info/privacy.html:40
+msgid "Notification par courriel (facultative)"
+msgstr "Notification par courriel (facultative)"
+
+#: templates/info/privacy.html:42
+msgid ""
+"\n"
+"      Votre adresse électronique sera utilisée exclusivement pour cette\n"
+"      notification. Elle ne sera jamais associée à vos bulletins de vote ni\n"
+"      utilisée à d'autres fins. Une fois la notification envoyée, votre\n"
+"      adresse électronique et l'enregistrement associé seront automatiquement\n"
+"      supprimés. Pas de newsletter, pas de publicité, aucun autre e-mail.\n"
+"    "
+msgstr ""
+"\n"
+"      Votre adresse électronique sera utilisée exclusivement pour cette\n"
+"      notification. Elle ne sera jamais associée à vos bulletins de vote ni\n"
+"      utilisée à d'autres fins. Une fois la notification envoyée, votre\n"
+"      adresse électronique et l'enregistrement associé seront automatiquement\n"
+"      supprimés. Pas de newsletter, pas de publicité, aucun autre e-mail.\n"
+"    "
+
+#: templates/periods/method_detail.html:10
+msgid "Modes de scrutin"
+msgstr "Modes de scrutin"
+
+#: templates/periods/method_detail.html:17
+msgid ""
+"Il n'est pas nécessaire de renseigner tous les candidats. Vous pouvez passer"
+" certains candidats et poursuivre rapidement votre vote."
+msgstr ""
+"Il n'est pas nécessaire de renseigner tous les candidats. Vous pouvez passer"
+" certains candidats et poursuivre rapidement votre vote."
+
+#: templates/periods/method_detail.html:21
+msgid "Explication de la méthode"
+msgstr "Explication de la méthode"
+
+#: templates/periods/method_detail.html:34
+msgid "Autres modes de scrutin"
+msgstr "Autres modes de scrutin"
+
+#: templates/periods/method_detail.html:35
+msgid "Les autres modes de scrutin"
+msgstr "Les autres modes de scrutin"
+
+#: templates/periods/period_detail.html:11
+msgid "Votes ouverts"
+msgstr "Votes ouverts"
+
+#: templates/periods/period_detail.html:13
+msgid "Votes fermés"
+msgstr "Votes fermés"
+
+#: templates/periods/period_detail.html:26
+msgid "Encourager une autre personne"
+msgstr "Encourager une autre personne"
+
+#: templates/periods/period_detail.html:28
+msgid "Merci pour votre vote !"
+msgstr "Merci pour votre vote !"
+
+#: templates/periods/period_detail.html:29
+msgid "Encouragez une autre personne à participer à cette expérience."
+msgstr "Encouragez une autre personne à participer à cette expérience."
+
+#: templates/periods/period_detail.html:32
+msgid "Partager le lien de participation"
+msgstr "Partager le lien de participation"
+
+#: templates/periods/period_detail.html:43
+msgid ""
+"Premier tour : choisissez un candidat. Le second tour s'ouvre dès que le "
+"nombre de votes valides est suffisant."
+msgstr ""
+"Premier tour : choisissez un candidat. Le second tour s'ouvre dès que le "
+"nombre de votes valides est suffisant."
+
+#: templates/periods/period_detail.html:48
+msgid "Vous avez voté au premier tour."
+msgstr "Vous avez voté au premier tour."
+
+#: templates/periods/period_detail.html:69
+msgid "Voter au premier tour"
+msgstr "Voter au premier tour"
+
+#: templates/periods/period_detail.html:76
+#, python-format
+msgid ""
+"\n"
+"            Second tour pas encore ouvert : %(have)s/%(need)s votes valides au premier tour.\n"
+"          "
+msgstr ""
+"\n"
+"            Second tour pas encore ouvert : %(have)s/%(need)s votes valides au premier tour.\n"
+"          "
+
+#: templates/periods/period_detail.html:82
+#, python-format
+msgid ""
+"\n"
+"            %(name)s est élu(e) dès le premier tour (majorité absolue). Il n'y a pas de second tour.\n"
+"          "
+msgstr ""
+"\n"
+"            %(name)s est élu(e) dès le premier tour (majorité absolue). Il n'y a pas de second tour.\n"
+"          "
+
+#: templates/periods/period_detail.html:88
+msgid ""
+"Le second tour attend le départage d'une égalité pour la qualification."
+msgstr ""
+"Le second tour attend le départage d'une égalité pour la qualification."
+
+#: templates/periods/period_detail.html:91
+#: templates/periods/period_results.html:58
+msgid "Second tour"
+msgstr "Second tour"
+
+#: templates/periods/period_detail.html:93
+msgid "Vous avez voté au second tour."
+msgstr "Vous avez voté au second tour."
+
+#: templates/periods/period_detail.html:101
+msgid "Le second tour oppose les deux candidats en tête du premier tour."
+msgstr "Le second tour oppose les deux candidats en tête du premier tour."
+
+#: templates/periods/period_detail.html:117
+msgid "Voter au second tour"
+msgstr "Voter au second tour"
+
+#: templates/periods/period_detail.html:125
+msgid "Modes de scrutin alternatifs"
+msgstr "Modes de scrutin alternatifs"
+
+#: templates/periods/period_detail.html:129
+msgid "Comment fonctionne cette méthode ?"
+msgstr "Comment fonctionne cette méthode ?"
+
+#: templates/periods/period_detail.html:132
+msgid "Choisissez un seul candidat, ou votez blanc."
+msgstr "Choisissez un seul candidat, ou votez blanc."
+
+#: templates/periods/period_detail.html:134
+msgid "Approuvez autant de candidats que vous le souhaitez."
+msgstr "Approuvez autant de candidats que vous le souhaitez."
+
+#: templates/periods/period_detail.html:136
+msgid ""
+"Classez les candidats : 1 = votre premier choix. Vous pouvez ne classer "
+"qu'une partie."
+msgstr ""
+"Classez les candidats : 1 = votre premier choix. Vous pouvez ne classer "
+"qu'une partie."
+
+#: templates/periods/period_detail.html:138
+msgid "Donnez une note à chaque candidat."
+msgstr "Donnez une note à chaque candidat."
+
+#: templates/periods/period_detail.html:140
+msgid "Donnez une mention à chaque candidat."
+msgstr "Donnez une mention à chaque candidat."
+
+#: templates/periods/period_detail.html:169
+msgid "Voter"
+msgstr "Voter"
+
+#: templates/periods/period_detail.html:175
+msgid "Aucun mode de scrutin n'est actuellement ouvert au vote."
+msgstr "Aucun mode de scrutin n'est actuellement ouvert au vote."
+
+#: templates/periods/period_detail.html:181
+msgid "Voir les résultats"
+msgstr "Voir les résultats"
+
+#: templates/periods/period_results.html:4
+#, python-format
+msgid "Résultats — %(title)s"
+msgstr "Résultats — %(title)s"
+
+#: templates/periods/period_results.html:11
+msgid "Résultats"
+msgstr "Résultats"
+
+#: templates/periods/period_results.html:17
+msgid ""
+"Les votes sont encore ouverts : les résultats ci-dessous sont provisoires et"
+" mis à jour à chaque consultation."
+msgstr ""
+"Les votes sont encore ouverts : les résultats ci-dessous sont provisoires et"
+" mis à jour à chaque consultation."
+
+#: templates/periods/period_results.html:21
+msgid "Résultats par mode de scrutin"
+msgstr "Résultats par mode de scrutin"
+
+#: templates/periods/period_results.html:29
+#: templates/periods/period_results.html:90
+msgid "Vainqueur :"
+msgstr "Vainqueur :"
+
+#: templates/periods/period_results.html:35
+#, python-format
+msgid ""
+"\n"
+"              %(name)s est élu(e) dès le premier tour (majorité absolue).\n"
+"            "
+msgstr ""
+"\n"
+"              %(name)s est élu(e) dès le premier tour (majorité absolue).\n"
+"            "
+
+#: templates/periods/period_results.html:41
+msgid "Premier tour"
+msgstr "Premier tour"
+
+#: templates/periods/period_results.html:43
+msgid "Qualification bloquée : égalité non départagée."
+msgstr "Qualification bloquée : égalité non départagée."
+
+#: templates/periods/period_results.html:60
+msgid "Qualifiés :"
+msgstr "Qualifiés :"
+
+#: templates/periods/period_results.html:64
+msgid "Égalité au second tour : aucun vainqueur."
+msgstr "Égalité au second tour : aucun vainqueur."
+
+#: templates/periods/period_results.html:81
+msgid "Participation 1er tour"
+msgstr "Participation 1er tour"
+
+#: templates/periods/period_results.html:82
+msgid "Participation 2e tour"
+msgstr "Participation 2e tour"
+
+#: templates/periods/period_results.html:83
+msgid "Écart de participation"
+msgstr "Écart de participation"
+
+#: templates/periods/period_results.html:93
+msgid "Pas encore de vainqueur (égalité ou aucun bulletin)."
+msgstr "Pas encore de vainqueur (égalité ou aucun bulletin)."
+
+#: templates/periods/period_results.html:97
+msgid "Bulletins"
+msgstr "Bulletins"
+
+#: templates/periods/period_results.html:98
+msgid "Valides"
+msgstr "Valides"
+
+#: templates/periods/period_results.html:99
+msgid "Blancs"
+msgstr "Blancs"
+
+#: templates/periods/period_results.html:117
+msgid ""
+"Résultats pas encore publiés : pas assez de votes valides. Revenez plus "
+"tard."
+msgstr ""
+"Résultats pas encore publiés : pas assez de votes valides. Revenez plus "
+"tard."
+
+#: templates/periods/period_results.html:122
+msgid "Aucun mode de scrutin configuré pour cette période."
+msgstr "Aucun mode de scrutin configuré pour cette période."
+
+#: templates/periods/period_results.html:127
+msgid "Analyse Condorcet"
+msgstr "Analyse Condorcet"
+
+#: templates/periods/period_results.html:129
+msgid ""
+"Issue des classements (vote alternatif) : compare chaque paire de candidats "
+"tête-à-tête, sans supposer quoi que ce soit des candidats non classés."
+msgstr ""
+"Issue des classements (vote alternatif) : compare chaque paire de candidats "
+"tête-à-tête, sans supposer quoi que ce soit des candidats non classés."
+
+#: templates/periods/period_results.html:133
+msgid "Bulletins classés exploitables"
+msgstr "Bulletins classés exploitables"
+
+#: templates/periods/period_results.html:135
+msgid "Couverture des comparaisons"
+msgstr "Couverture des comparaisons"
+
+#: templates/periods/period_results.html:141
+#, python-format
+msgid ""
+"\n"
+"          Vainqueur de Condorcet : <strong>%(name)s</strong> (bat chaque autre candidat tête-à-tête).\n"
+"        "
+msgstr ""
+"\n"
+"          Vainqueur de Condorcet : <strong>%(name)s</strong> (bat chaque autre candidat tête-à-tête).\n"
+"        "
+
+#: templates/periods/period_results.html:147
+msgid ""
+"Pas de vainqueur de Condorcet : le classement s'organise en cycle de "
+"majorité."
+msgstr ""
+"Pas de vainqueur de Condorcet : le classement s'organise en cycle de "
+"majorité."
+
+#: templates/periods/period_results.html:151
+msgid "Ensemble de Smith (groupe en tête) :"
+msgstr "Ensemble de Smith (groupe en tête) :"
+
+#: templates/periods/period_results.html:156
+msgid "Aucun vainqueur de Condorcet (égalité ou données insuffisantes)."
+msgstr "Aucun vainqueur de Condorcet (égalité ou données insuffisantes)."
+
+#: templates/periods/period_results.html:160
+msgid "Duels tête-à-tête"
+msgstr "Duels tête-à-tête"
+
+#: templates/periods/period_results.html:164
+msgid "Paire"
+msgstr "Paire"
+
+#: templates/periods/period_results.html:167
+msgid "Vainqueur du duel"
+msgstr "Vainqueur du duel"
+
+#: templates/periods/period_results.html:176
+msgid "égalité"
+msgstr "égalité"
+
+#: templates/periods/period_results.html:184
+msgid "Pas encore de classements disponibles pour une analyse Condorcet."
+msgstr "Pas encore de classements disponibles pour une analyse Condorcet."
+
+#: templates/periods/period_results.html:190
+msgid "Retour au vote"
+msgstr "Retour au vote"
